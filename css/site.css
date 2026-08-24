@@ -46,6 +46,8 @@ a { color: inherit; text-decoration: none; }
 img { max-width: 100%; height: auto; display: block; }
 
 ul, ol { list-style: none; }
+/* Safari keeps display:list-item on li / role=listitem, which drops them out of flex and grid. */
+li { display: block; }
 
 .skip-link {
     position: absolute;
@@ -319,14 +321,16 @@ body.nav-open { overflow: hidden; }
 /* ===== KPIs ===== */
 .kpis {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
     background: var(--paper-2);
     border: 1px solid var(--paper-2);
 }
-.kpis.is-three { grid-template-columns: repeat(3, 1fr); }
+.kpis.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .kpi {
+    display: block;
+    min-width: 0;
     background: var(--paper);
     padding: 20px 18px 18px;
 }
@@ -490,6 +494,8 @@ body.nav-open { overflow: hidden; }
     max-width: 720px;
 }
 .marks li {
+    display: block;
+    flex: 0 0 auto;
     padding: 10px 16px;
     border: 1px solid var(--hairline);
     font-size: 15px;
@@ -640,6 +646,8 @@ pre.attach code {
 }
 
 pre.attach {
+    display: block;
+    max-width: 100%;
     background: var(--paper);
     padding: 16px 18px;
     font-size: 12.5px;
