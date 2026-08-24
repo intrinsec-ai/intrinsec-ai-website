@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plato · Intrinsec AI · Anomaly detection on AI agent inference traffic</title>
-    <meta name="description" content="Plato, from Intrinsec AI, watches the layer where the action happens: the computation inside the model behind your agent. It baselines how that model fires on normal traffic, then surfaces and tags what doesn't match, from prompt injection and rogue tool calls to broken tool calls and hallucination.">
+    <title>Plato · Intrinsec AI · Snaps onto the engine you already run</title>
+    <meta name="description" content="Plato snaps onto the engine you already run. One extra flag on vLLM. Off the request path. Your baseline, from your traffic. We never see the prompt.">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#F3EFE4">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta property="og:title" content="Plato · Anomaly detection on AI agent inference traffic">
-    <meta property="og:description" content="One baseline of how your model normally computes, and every deviation tagged the way DLP tagged data. Detection runs off the request path: no extra pass over your traffic, no added latency.">
+    <meta property="og:title" content="Plato · Snaps onto the engine you already run">
+    <meta property="og:description" content="One extra flag. Off the request path. Your baseline, from your traffic. Detection reads the computation, not the prompt.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="intrinsec-ai-logo-dark-on-bg.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="intrinsec-ai-logo-dark-on-bg.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -51,13 +51,13 @@
     <section class="hero">
         <div class="container">
             <p class="kicker">Intrinsec AI · Product</p>
-            <h1>Plato.<br><em>Anomaly detection on inference traffic.</em></h1>
-            <p class="hero-sub">Plato baselines how the model behind your agent computes, then tags what doesn't match — off the request path.</p>
+            <h1>Plato.<br><em>Snaps onto the engine you already run.</em></h1>
+            <p class="hero-sub">One extra flag. Off the request path. Your baseline, from your traffic.</p>
             <div class="hero-cta">
                 <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
                 <a href="#demo" class="btn-secondary">Watch the 2-minute demo</a>
             </div>
-            <p class="proof">No added latency. Your engine or gateway. Qwen, GLM, Llama.</p>
+            <p class="proof">No added latency. We never see the prompt.</p>
 
             <div class="media" id="demo">
                 <div class="media-frame">
@@ -74,98 +74,107 @@
         </div>
     </section>
 
-    <section class="section is-band" id="architecture">
+    <section class="section is-band" id="attach">
         <div class="container">
             <header class="section-head">
-                <p class="kicker">How it fits</p>
-                <h2>Sits next to the engine you already run.</h2>
+                <p class="kicker">How it attaches</p>
+                <h2>One extra flag on the engine you already run.</h2>
             </header>
-            <ul class="names" aria-label="Where Plato integrates">
+            <ul class="marks" aria-label="Where Plato integrates">
                 <li>vLLM</li>
                 <li>SGLang</li>
                 <li>Inference gateways</li>
                 <li>On-prem or cloud</li>
             </ul>
-            <p class="footnote">Off the request path. No added latency.</p>
+            <pre class="attach" tabindex="0"><code>vllm serve $MODEL --kv-transfer-config '{
+  "kv_connector": "PlatonicKVConnector",
+  "kv_connector_module_path": "platonic_tap.engines.vllm_connector",
+  "kv_role": "kv_both",
+  "kv_connector_extra_config": {
+    "endpoint": "https://api.intrinsec.ai",
+    "api_key": "pk_ingest_...",
+    "model_id": "$MODEL"
+  }
+}'</code></pre>
         </div>
     </section>
 
-    <section class="section" id="what-it-catches">
-        <div class="container">
-            <header class="section-head">
-                <p class="kicker">What it catches</p>
-                <h2>One baseline. Every failure mode.</h2>
-            </header>
-            <ul class="names" aria-label="Failure modes one baseline surfaces">
-                <li>Prompt injection</li>
-                <li>Jailbreaks</li>
-                <li>Sensitive-data exposure</li>
-                <li>Rogue tool calls</li>
-                <li>Broken tool calls</li>
-                <li>Hallucination</li>
-                <li>Drift and off-domain use</li>
-                <li>Multimodal (image, audio, video)</li>
-            </ul>
-        </div>
-    </section>
-
-    <section class="section is-band" id="traffic-view">
+    <section class="section" id="traffic-view">
         <div class="container">
             <header class="section-head">
                 <p class="kicker">The operator view</p>
-                <h2>What your security team sees.</h2>
+                <h2>What operators see.</h2>
             </header>
             <figure class="media media-still">
                 <img src="ui-zoom-hq.png"
-                     alt="Plato's traffic view: detections over live inference, scored and tagged per page, with no prompt or response text."
+                     alt="Plato's traffic view: detections over live inference, scored and labeled per page, with no prompt or response text."
                      width="3074" height="2254" loading="lazy">
-                <figcaption class="media-caption">Live inference, scored and tagged per page. No prompt or response text on the wire.</figcaption>
+                <figcaption class="media-caption">Scores and labels. No prompt content.</figcaption>
             </figure>
         </div>
     </section>
 
-    <section class="section" id="also">
+    <section class="section is-band" id="coverage">
         <div class="container">
             <header class="section-head">
-                <p class="kicker">Also from Intrinsec AI</p>
-                <h2>The same idea, one level up.</h2>
+                <p class="kicker">What it covers</p>
+                <h2>One baseline.</h2>
+                <p class="lede">Attacks and ordinary breakage look the same from the outside. Both are deviations from how your workload normally computes.</p>
             </header>
+            <ul class="cover" aria-label="What one baseline surfaces">
+                <li>Prompt injection, jailbreaks, advanced adversarial attacks</li>
+                <li>Sensitive-data exposure</li>
+                <li>Rogue and broken tool calls</li>
+                <li>Hallucination, drift, image, audio, video</li>
+            </ul>
+        </div>
+    </section>
 
-            <div class="pair">
-                <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Identity%20Plane%20%C2%B7%20Intrinsec%20AI">
-                    <p class="kicker">Per-agent</p>
-                    <h3>Identity Plane.</h3>
-                    <p>Drift from a stated role, across sessions.</p>
-                    <span class="text-link">Ask about Identity Plane</span>
-                </a>
-                <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Fleet%20Memory%20%C2%B7%20Intrinsec%20AI">
-                    <p class="kicker">Fleet-wide</p>
-                    <h3>Fleet Memory.</h3>
-                    <p>Campaigns that look normal request by request.</p>
-                    <span class="text-link">Ask about Fleet Memory</span>
-                </a>
-            </div>
-
-            <div class="media">
-                <div class="media-frame">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/iqptIpBljnY"
-                        title="Intrinsec AI: message-level monitoring across agents and fleets"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen></iframe>
-                </div>
-                <p class="media-caption">Watch · message-level monitoring, catching attacks composed across requests</p>
-            </div>
+    <section class="section" id="compare">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">Against guardrails</p>
+                <h2>Different signal. Not a bake-off.</h2>
+            </header>
+            <table class="compare">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Guardrails</th>
+                        <th>Plato</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Reads</th>
+                        <td data-label="Guardrails">Prompt and response text</td>
+                        <td data-label="Plato">Computation</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Sees the prompt?</th>
+                        <td data-label="Guardrails">Yes</td>
+                        <td data-label="Plato">Never</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Per tenant</th>
+                        <td data-label="Guardrails">Point-in-time</td>
+                        <td data-label="Plato">Own baseline from the traffic</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Surfaces</th>
+                        <td data-label="Guardrails">A new rule per modality and failure</td>
+                        <td data-label="Plato">One baseline. Point of convergence.</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </section>
 
     <section class="cta-band">
         <div class="container">
             <p class="kicker">Design partners</p>
-            <h2>Running agents in production?</h2>
-            <p>A small number of design partners. You bring a workload; we sit with your team until it proves itself, or doesn't.</p>
+            <h2>A small number of design partners.</h2>
+            <p>You bring a workload; we sit with your team until it proves itself, or doesn't.</p>
             <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
         </div>
     </section>
@@ -179,16 +188,16 @@
                     <a href="index.html" class="brand" aria-label="Intrinsec AI home">
                         <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
                     </a>
-                    <p class="footer-tag">Anomaly detection on AI agent inference traffic. Baseline how your model computes, tag what doesn't match.</p>
+                    <p class="footer-tag">Anomaly detection on AI agent inference traffic. Catch attacks and breakage in one place, on the model you already run.</p>
                 </div>
                 <div class="footer-col" aria-label="Product">
                     <h2>Product</h2>
                     <a href="products.html">Products</a>
+                    <a href="products.html#traffic-view">The operator view</a>
                     <a href="https://github.com/intrinsec-ai/openclaw-identity-plane" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
                 <div class="footer-col" aria-label="Company">
                     <h2>Company</h2>
-                    <a href="index.html">Home</a>
                     <a href="blog/index.html">Research</a>
                     <a href="mailto:ari.azarafrooz@intrinsec.ai">Contact</a>
                 </div>
