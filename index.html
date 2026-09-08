@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intrinsec AI · Anomaly detection on AI agent inference traffic</title>
-    <meta name="description" content="Anomaly detection on AI agent inference traffic. Catch attacks and breakage in one place, on the model you already run, without reading the prompt. 80–90% precision of the top ten you open. No added latency.">
+    <title>Intrinsec AI · Securing the foundation of the inference stack</title>
+    <meta name="description" content="Tessera is the KV cache discovery layer for LLM inference. Plato acts on what doesn't fit your inference traffic. We never see the prompt.">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#F3EFE4">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta property="og:title" content="Intrinsec AI · Anomaly detection on AI agent inference traffic">
-    <meta property="og:description" content="Catch attacks and breakage in one place, on the model you already run, without reading the prompt.">
+    <meta property="og:title" content="Intrinsec AI · Securing the foundation of the inference stack">
+    <meta property="og:description" content="Tessera: KV cache discovery for LLM inference. Plato: acts on what doesn't fit your inference traffic.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="intrinsec-ai-logo-dark-on-bg.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -49,33 +49,36 @@
     <main id="main">
 
     <section class="hero is-tight">
-        <div class="container hero-split is-compact">
-            <div class="hero-copy">
-                <p class="kicker">For agentic applications</p>
-                <h1>Anomaly detection on AI agent <em>inference traffic.</em></h1>
-                <p class="hero-sub">Catch attacks and breakage in one place, on the model you already run, without reading the prompt.</p>
-                <div class="hero-cta">
-                    <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
-                    <a href="products.html" class="btn-secondary">See the product</a>
-                </div>
-                <p class="proof">Learned from your inference traffic. We never see the prompt.</p>
+        <div class="container">
+            <p class="kicker">For production LLM inference</p>
+            <h1>Securing the foundation of the <em>inference stack.</em></h1>
+            <ul class="pills" aria-label="How we sit">
+                <li>KV cache first</li>
+                <li>We never see the prompt</li>
+            </ul>
+            <div class="hero-cta">
+                <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
+                <a href="products.html" class="btn-secondary">See the products</a>
             </div>
-            <figure class="hero-figure">
-                <img class="photo" src="ui-zoom-hq.png"
-                     alt="Plato's traffic view: detections over live inference, scored and labeled per page, with no prompt or response text."
-                     width="3074" height="2254">
-                <figcaption class="media-caption">Scores and labels.</figcaption>
-            </figure>
         </div>
     </section>
 
-    <section class="section is-flush" id="proof">
+    <section class="section is-flush" id="products">
         <div class="container">
-            <ul class="kpis is-three">
-                <li class="kpi"><div class="n">80–90%</div><div class="l">precision of the top ten you open</div></li>
-                <li class="kpi"><div class="n">Any</div><div class="l">model you serve</div></li>
-                <li class="kpi"><div class="n">0</div><div class="l">added latency</div></li>
-            </ul>
+            <div class="pair">
+                <a href="products.html#tessera">
+                    <p class="kicker">KV cache</p>
+                    <h3>Tessera</h3>
+                    <p>KV cache discovery layer for LLM inference.</p>
+                    <span class="text-link">Learn more</span>
+                </a>
+                <a href="products.html#plato">
+                    <p class="kicker">Design partners</p>
+                    <h3>Plato</h3>
+                    <p>Acts on what doesn't fit your inference traffic.</p>
+                    <span class="text-link">Learn more</span>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -84,16 +87,17 @@
             <header class="section-head">
                 <p class="kicker">Why it matters</p>
                 <h2>The list of things that go wrong keeps growing.</h2>
+                <p class="lede">A detector per threat, per modality, does not scale.</p>
             </header>
             <div class="split why-split">
-                <ul class="cover" aria-label="Surfaces that affect agent workflows">
+                <ul class="cover" aria-label="What shows up in inference traffic">
                     <li>Prompt injection, jailbreaks, advanced adversarial attacks</li>
                     <li>Rogue tool calls, broken tool calls, sensitive-data exposure</li>
                     <li>Hallucination, drift, image, audio, video</li>
                 </ul>
                 <div class="note why-takeaway">
-                    <h3>Learn what computation looks like on your traffic.</h3>
-                    <p>Observe and enforce at one place: inside the model, where the action happens.</p>
+                    <h3>So we watch KV pages.</h3>
+                    <p>Those failures already share one place: the model's internal computations. Text, voice, tools, and agents land there. That is the view.</p>
                 </div>
             </div>
         </div>
@@ -117,13 +121,13 @@
                     <a href="index.html" class="brand" aria-label="Intrinsec AI home">
                         <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
                     </a>
-                    <p class="footer-tag">Anomaly detection on AI agent inference traffic. Catch attacks and breakage in one place, on the model you already run.</p>
+                    <p class="footer-tag">Securing the foundation of the inference stack.</p>
                 </div>
                 <div class="footer-col" aria-label="Product">
                     <h2>Product</h2>
                     <a href="products.html">Products</a>
-                    <a href="products.html#traffic-view">The operator view</a>
-                    <a href="https://github.com/intrinsec-ai/openclaw-identity-plane" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="products.html#tessera">Tessera</a>
+                    <a href="products.html#plato">Plato</a>
                 </div>
                 <div class="footer-col" aria-label="Company">
                     <h2>Company</h2>

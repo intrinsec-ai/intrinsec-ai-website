@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plato · Intrinsec AI · Snaps onto the engine you already run</title>
-    <meta name="description" content="Plato snaps onto the engine you already run. One extra flag on vLLM. Off the request path. Your baseline, from your traffic. We never see the prompt.">
+    <title>Tessera and Plato · Intrinsec AI</title>
+    <meta name="description" content="Tessera is the KV cache discovery layer for LLM inference. Plato acts on what doesn't fit your inference traffic.">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#F3EFE4">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta property="og:title" content="Plato · Snaps onto the engine you already run">
-    <meta property="og:description" content="One extra flag. Off the request path. Your baseline, from your traffic. Detection reads the computation, not the prompt.">
+    <meta property="og:title" content="Tessera and Plato · Intrinsec AI">
+    <meta property="og:description" content="KV cache discovery for LLM inference. Plato acts on what doesn't fit your inference traffic.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="intrinsec-ai-logo-dark-on-bg.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -48,17 +48,104 @@
 
     <main id="main">
 
-    <section class="hero">
+    <section class="hero is-tight">
         <div class="container">
-            <p class="kicker">Intrinsec AI · Product</p>
-            <h1>Plato.<br><em>Snaps onto the engine you already run.</em></h1>
-            <p class="hero-sub">One extra flag. Off the request path. Your baseline, from your traffic.</p>
+            <p class="kicker">Intrinsec AI · Products</p>
+            <h1>Securing the foundation of the <em>inference stack.</em></h1>
+            <ul class="pills" aria-label="How we sit">
+                <li>KV cache first</li>
+                <li>We never see the prompt</li>
+            </ul>
+            <div class="hero-cta">
+                <a href="#tessera" class="btn-secondary">Tessera</a>
+                <a href="#plato" class="btn-primary">Plato</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section is-flush" id="where">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">Where they sit</p>
+            </header>
+            <div class="sits" style="margin-top: 8px;" aria-label="Plato attaches to the engine; Tessera attaches to the KV lake">
+                <div class="sits-box is-engine">
+                    <span class="sits-label">Engine</span>
+                    <span class="sits-name">vLLM · SGLang</span>
+                </div>
+                <div class="sits-arrow" aria-hidden="true"></div>
+                <div class="sits-box is-lake">
+                    <span class="sits-label">KV lake</span>
+                    <span class="sits-name">LMCache</span>
+                </div>
+                <a class="sits-tap is-plato" href="#plato">
+                    <span class="sits-tick" aria-hidden="true"></span>
+                    <span class="sits-name">Plato</span>
+                    <span class="sits-note">Acts on what doesn't fit. Integrates at the engine.</span>
+                </a>
+                <a class="sits-tap is-tessera" href="#tessera">
+                    <span class="sits-tick" aria-hidden="true"></span>
+                    <span class="sits-name">Tessera</span>
+                    <span class="sits-note">KV cache discovery layer. Integrates at the lake.</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section is-band" id="tessera">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">KV cache</p>
+                <h2>Tessera.<br><em>KV cache discovery layer for LLM inference.</em></h2>
+                <p class="lede">Watch the KV you already keep. Unusual computations surface themselves. Batteries included, and customizable.</p>
+            </header>
+            <ul class="marks" aria-label="Where Tessera runs">
+                <li>LMCache</li>
+                <li>vLLM Production Stack</li>
+                <li>Dynamo</li>
+                <li>llm-d</li>
+            </ul>
+            <pre class="attach" tabindex="0"><code>lmcache server --l2-adapter '{
+  "type": "plugin",
+  "module_path": "tessera.taps.lmcache_l2",
+  "class_name": "TesseraL2Adapter"
+}'</code></pre>
+        </div>
+    </section>
+
+    <section class="section" id="plato">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">Design partners</p>
+                <h2>Plato.<br><em>Acts on what doesn't fit your inference traffic.</em></h2>
+                <p class="lede">One extra flag on the engine you already run. Off the request path.</p>
+            </header>
+            <ol class="steps" aria-label="How Plato works">
+                <li>
+                    <span class="step-num">01</span>
+                    <h3>Learn</h3>
+                    <p>The shape of your traffic.</p>
+                </li>
+                <li>
+                    <span class="step-num">02</span>
+                    <h3>Surface</h3>
+                    <p>What doesn't fit, classified.</p>
+                </li>
+                <li>
+                    <span class="step-num">03</span>
+                    <h3>Act</h3>
+                    <p>We build this with you.</p>
+                </li>
+            </ol>
+            <ul class="marks" aria-label="What the representation gives you">
+                <li>Model-agnostic</li>
+                <li>Tags and classes</li>
+                <li>Real-time</li>
+            </ul>
             <div class="hero-cta">
                 <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
                 <a href="#demo" class="btn-secondary">Watch the 2-minute demo</a>
             </div>
-            <p class="proof">No added latency. We never see the prompt.</p>
-
             <div class="media" id="demo">
                 <div class="media-frame">
                     <iframe
@@ -77,8 +164,9 @@
     <section class="section is-band" id="attach">
         <div class="container">
             <header class="section-head">
-                <p class="kicker">How it attaches</p>
-                <h2>One extra flag on the engine you already run.</h2>
+                <p class="kicker">How Plato attaches</p>
+                <h2>One extra flag.</h2>
+                <p class="lede">Off the request path. Your baseline, from your traffic.</p>
             </header>
             <ul class="marks" aria-label="Where Plato integrates">
                 <li>vLLM</li>
@@ -107,7 +195,7 @@
             </header>
             <figure class="media media-still">
                 <img src="ui-zoom-hq.png"
-                     alt="Plato's traffic view: detections over live inference, scored and labeled per page, with no prompt or response text."
+                     alt="Traffic view: detections scored per KV page, with no prompt or response text."
                      width="3074" height="2254" loading="lazy">
                 <figcaption class="media-caption">Scores and labels. No prompt content.</figcaption>
             </figure>
@@ -163,7 +251,7 @@
                     <tr>
                         <th scope="row">Surfaces</th>
                         <td data-label="Guardrails">A new rule per modality and failure</td>
-                        <td data-label="Plato">One baseline. Point of convergence.</td>
+                        <td data-label="Plato">One baseline</td>
                     </tr>
                 </tbody>
             </table>
@@ -188,13 +276,13 @@
                     <a href="index.html" class="brand" aria-label="Intrinsec AI home">
                         <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
                     </a>
-                    <p class="footer-tag">Anomaly detection on AI agent inference traffic. Catch attacks and breakage in one place, on the model you already run.</p>
+                    <p class="footer-tag">Securing the foundation of the inference stack.</p>
                 </div>
                 <div class="footer-col" aria-label="Product">
                     <h2>Product</h2>
                     <a href="products.html">Products</a>
-                    <a href="products.html#traffic-view">The operator view</a>
-                    <a href="https://github.com/intrinsec-ai/openclaw-identity-plane" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="products.html#tessera">Tessera</a>
+                    <a href="products.html#plato">Plato</a>
                 </div>
                 <div class="footer-col" aria-label="Company">
                     <h2>Company</h2>
