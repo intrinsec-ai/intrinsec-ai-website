@@ -788,16 +788,17 @@ body.nav-open { overflow: hidden; }
     width: 100%;
     height: auto;
     overflow: visible;
+    color-scheme: only light;
 }
 .stack-svg text {
     font-family: var(--sans);
-    fill: var(--ink);
+    fill: #1a1f27;
 }
 .stack-svg .sf-label {
     font-family: var(--serif);
     font-style: italic;
     font-size: 16px;
-    fill: var(--ink-muted);
+    fill: #5e6672;
 }
 .stack-svg .sf-name {
     font-size: 17px;
@@ -807,15 +808,17 @@ body.nav-open { overflow: hidden; }
     font-size: 15px;
     font-weight: 600;
 }
+/* Literal paints: Safari often drops var() on SVG fill/stroke, which
+   leaves the UA default (black) and turns every box into a silhouette. */
 .sf-box {
-    fill: var(--paper);
+    fill: #f3efe4;
     stroke: rgba(26, 31, 39, 0.22);
     stroke-width: 1;
 }
 .sf-rail { stroke: rgba(26, 31, 39, 0.28); stroke-width: 1; }
 .sf-arrow { fill: rgba(26, 31, 39, 0.5); }
 .sf-tile {
-    fill: var(--paper-2);
+    fill: #e7e1d2;
     stroke: rgba(26, 31, 39, 0.14);
     stroke-width: 1;
 }
@@ -834,7 +837,7 @@ body.nav-open { overflow: hidden; }
 
 /* Pages. Static position from --tx; the animation overrides it. */
 .sf-page {
-    fill: var(--paper-2);
+    fill: #e7e1d2;
     stroke: rgba(26, 31, 39, 0.45);
     stroke-width: 1;
     transform: translateX(var(--tx, 0px));
@@ -842,8 +845,8 @@ body.nav-open { overflow: hidden; }
     animation-delay: var(--d, 0s);
 }
 .sf-page.is-odd {
-    fill: var(--brick);
-    stroke: var(--brick);
+    fill: #8c3a30;
+    stroke: #8c3a30;
     animation-name: sf-page-odd;
     animation-duration: 12s;
 }
@@ -871,63 +874,62 @@ body.nav-open { overflow: hidden; }
 
 /* Act beat, at 5%: line and arrow into the engine go brick, ring at the joint. */
 .sf-act {
-    stroke: var(--ink);
+    stroke: #1a1f27;
     stroke-width: 1.5;
     animation: sf-act 12s linear infinite;
     animation-delay: -8.8s;
 }
 .sf-act-arrow {
-    fill: var(--brick);
+    fill: #8c3a30;
     animation: sf-act-arrow 12s linear infinite;
     animation-delay: -8.8s;
 }
 @keyframes sf-act {
-    0%, 4.6% { stroke: var(--ink); }
-    5%, 14% { stroke: var(--brick); }
-    20%, 100% { stroke: var(--ink); }
+    0%, 4.6% { stroke: #1a1f27; }
+    5%, 14% { stroke: #8c3a30; }
+    20%, 100% { stroke: #1a1f27; }
 }
 @keyframes sf-act-arrow {
-    0%, 4.6% { fill: var(--ink); }
-    5%, 14% { fill: var(--brick); }
-    20%, 100% { fill: var(--ink); }
+    0%, 4.6% { fill: #1a1f27; }
+    5%, 14% { fill: #8c3a30; }
+    20%, 100% { fill: #1a1f27; }
 }
 /* Surface beat, at 55%: a resting tile turns brick and the read line lights up. */
 .sf-read {
-    stroke: var(--ink);
+    stroke: #1a1f27;
     stroke-width: 1.5;
     stroke-dasharray: 2 5;
     animation: sf-read 12s linear infinite;
     animation-delay: -8.8s;
 }
 @keyframes sf-read {
-    0%, 54.6% { stroke: var(--ink); }
-    55%, 66% { stroke: var(--brick); }
-    72%, 100% { stroke: var(--ink); }
+    0%, 54.6% { stroke: #1a1f27; }
+    55%, 66% { stroke: #8c3a30; }
+    72%, 100% { stroke: #1a1f27; }
 }
 .sf-tile.is-found {
-    fill: var(--brick);
-    stroke: var(--brick);
+    fill: #8c3a30;
+    stroke: #8c3a30;
     animation: sf-found 12s linear infinite;
     animation-delay: -8.8s;
 }
 @keyframes sf-found {
-    0%, 54.6% { fill: var(--paper-2); stroke: rgba(26, 31, 39, 0.14); }
-    55%, 66% { fill: var(--brick); stroke: var(--brick); }
-    72%, 100% { fill: var(--paper-2); stroke: rgba(26, 31, 39, 0.14); }
+    0%, 54.6% { fill: #e7e1d2; stroke: rgba(26, 31, 39, 0.14); }
+    55%, 66% { fill: #8c3a30; stroke: #8c3a30; }
+    72%, 100% { fill: #e7e1d2; stroke: rgba(26, 31, 39, 0.14); }
 }
 
 .sf-ring {
     fill: none;
-    stroke: var(--brick);
+    stroke: #8c3a30;
     stroke-width: 1.5;
     opacity: 0;
-    transform-box: fill-box;
     transform-origin: center;
     animation: 12s ease-out infinite;
     animation-delay: -8.8s;
 }
-.sf-ring.is-act { animation-name: sf-ring-act; }
-.sf-ring.is-found { animation-name: sf-ring-found; }
+.sf-ring.is-act { animation-name: sf-ring-act; transform-origin: 270px 182px; }
+.sf-ring.is-found { animation-name: sf-ring-found; transform-origin: 800px 157px; }
 @keyframes sf-ring-act {
     0%, 4.9% { transform: scale(0.3); opacity: 0; }
     5% { opacity: 0.8; }
