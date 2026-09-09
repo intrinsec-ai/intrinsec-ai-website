@@ -771,8 +771,176 @@ body.nav-open { overflow: hidden; }
     margin-top: 4px;
     font-size: 15px;
     color: var(--ink-soft);
-    max-width: 26ch;
+    max-width: 32ch;
 }
+/* ===== Stack figure (home) =====
+   One 12s loop. A KV page leaves the engine every 0.8s and takes 4s:
+   engine → cache (hidden inside it) → storage. Four neutral pages cycle on a
+   4s period, leaving one empty slot; every third cycle a brick page fills it
+   (12s period, delay -8.8s). Two beats per loop: at 5% the brick page is
+   caught and stopped at the engine (act); at 55% a page already at rest in
+   storage turns brick and is surfaced (surface). Every animated element has a
+   sensible static state, which prefers-reduced-motion falls back to. */
+.stack-figure { margin: 0 0 8px; }
+
+.stack-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.stack-svg text {
+    font-family: var(--sans);
+    fill: var(--ink);
+}
+.stack-svg .sf-label {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    fill: var(--ink-muted);
+}
+.stack-svg .sf-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+.stack-svg .sf-verb {
+    font-size: 15px;
+    font-weight: 600;
+}
+.sf-box {
+    fill: var(--paper);
+    stroke: rgba(26, 31, 39, 0.22);
+    stroke-width: 1;
+}
+.sf-rail { stroke: rgba(26, 31, 39, 0.28); stroke-width: 1; }
+.sf-arrow { fill: rgba(26, 31, 39, 0.5); }
+.sf-tile {
+    fill: var(--paper-2);
+    stroke: rgba(26, 31, 39, 0.14);
+    stroke-width: 1;
+}
+
+.sf-req {
+    stroke: rgba(26, 31, 39, 0.35);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 9;
+    animation: sf-dash 1.4s linear infinite;
+    animation-delay: var(--d, 0s);
+}
+@keyframes sf-dash {
+    from { stroke-dashoffset: 14; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* Pages. Static position from --tx; the animation overrides it. */
+.sf-page {
+    fill: var(--paper-2);
+    stroke: rgba(26, 31, 39, 0.45);
+    stroke-width: 1;
+    transform: translateX(var(--tx, 0px));
+    animation: sf-page 4s linear infinite;
+    animation-delay: var(--d, 0s);
+}
+.sf-page.is-odd {
+    fill: var(--brick);
+    stroke: var(--brick);
+    animation-name: sf-page-odd;
+    animation-duration: 12s;
+}
+/* 0–1.2s engine→cache · 1.2–2.2s inside cache · 2.2–3.8s cache→storage */
+@keyframes sf-page {
+    0% { transform: translateX(0); opacity: 0; }
+    3% { opacity: 1; }
+    28% { opacity: 1; }
+    30% { transform: translateX(60px); opacity: 0; }
+    55% { transform: translateX(240px); opacity: 0; }
+    57% { opacity: 1; }
+    93% { opacity: 1; }
+    95% { transform: translateX(300px); opacity: 0; }
+    100% { transform: translateX(300px); opacity: 0; }
+}
+/* The brick page leaves the engine and is stopped a few pixels out. */
+@keyframes sf-page-odd {
+    0% { transform: translateX(0); opacity: 0; }
+    1% { opacity: 1; }
+    5% { transform: translateX(30px); opacity: 1; }
+    7% { transform: translateX(34px); opacity: 1; }
+    10% { transform: translateX(34px); opacity: 0; }
+    100% { transform: translateX(34px); opacity: 0; }
+}
+
+/* Act beat, at 5%: line and arrow into the engine go brick, ring at the joint. */
+.sf-act {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    animation: sf-act 12s linear infinite;
+    animation-delay: -8.8s;
+}
+.sf-act-arrow {
+    fill: var(--brick);
+    animation: sf-act-arrow 12s linear infinite;
+    animation-delay: -8.8s;
+}
+@keyframes sf-act {
+    0%, 4.6% { stroke: var(--ink); }
+    5%, 14% { stroke: var(--brick); }
+    20%, 100% { stroke: var(--ink); }
+}
+@keyframes sf-act-arrow {
+    0%, 4.6% { fill: var(--ink); }
+    5%, 14% { fill: var(--brick); }
+    20%, 100% { fill: var(--ink); }
+}
+/* Surface beat, at 55%: a resting tile turns brick and the read line lights up. */
+.sf-read {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 5;
+    animation: sf-read 12s linear infinite;
+    animation-delay: -8.8s;
+}
+@keyframes sf-read {
+    0%, 54.6% { stroke: var(--ink); }
+    55%, 66% { stroke: var(--brick); }
+    72%, 100% { stroke: var(--ink); }
+}
+.sf-tile.is-found {
+    fill: var(--brick);
+    stroke: var(--brick);
+    animation: sf-found 12s linear infinite;
+    animation-delay: -8.8s;
+}
+@keyframes sf-found {
+    0%, 54.6% { fill: var(--paper-2); stroke: rgba(26, 31, 39, 0.14); }
+    55%, 66% { fill: var(--brick); stroke: var(--brick); }
+    72%, 100% { fill: var(--paper-2); stroke: rgba(26, 31, 39, 0.14); }
+}
+
+.sf-ring {
+    fill: none;
+    stroke: var(--brick);
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: 12s ease-out infinite;
+    animation-delay: -8.8s;
+}
+.sf-ring.is-act { animation-name: sf-ring-act; }
+.sf-ring.is-found { animation-name: sf-ring-found; }
+@keyframes sf-ring-act {
+    0%, 4.9% { transform: scale(0.3); opacity: 0; }
+    5% { opacity: 0.8; }
+    13% { transform: scale(2.8); opacity: 0; }
+    100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes sf-ring-found {
+    0%, 54.9% { transform: scale(0.4); opacity: 0; }
+    55% { opacity: 0.8; }
+    65% { transform: scale(2.2); opacity: 0; }
+    100% { transform: scale(2.2); opacity: 0; }
+}
+
 /* ===== Attach / compare ===== */
 pre.attach,
 pre.attach code {
@@ -1142,6 +1310,14 @@ pre.attach {
     .header-bar { padding: 10px 0 12px; gap: 16px; }
     .cta-band { padding-left: 0; padding-right: 0; }
     .cta-band .btn-primary { width: min(100%, 360px); }
+    .stack-figure { margin-top: 48px; }
+    .stack-svg .sf-label { font-size: 19px; }
+    .stack-svg .sf-name { font-size: 21px; }
+    .stack-svg .sf-verb { font-size: 17px; }
+}
+
+@media (max-width: 640px) {
+    .stack-figure { display: none; }
 }
 
 @media (max-width: 600px) {
