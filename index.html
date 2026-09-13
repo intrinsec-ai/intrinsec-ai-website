@@ -71,11 +71,43 @@
                 <p class="lede">A new detector for every attack, every surface, does not scale.</p>
             </header>
             <div class="split why-split">
-                <ul class="cover" aria-label="What shows up in inference traffic">
-                    <li>Prompt injection, jailbreaks, advanced adversarial attacks</li>
-                    <li>Rogue tool calls, broken tool calls, sensitive-data exposure</li>
-                    <li>Hallucination, drift, image, audio, video</li>
-                </ul>
+                <figure class="funnel" aria-labelledby="funnel-caption">
+                    <ul class="funnel-chips" aria-label="What shows up in inference traffic">
+                        <li>Prompt injection</li>
+                        <li>Jailbreaks</li>
+                        <li>Adversarial attacks</li>
+                        <li>Rogue tool calls</li>
+                        <li>Broken tool calls</li>
+                        <li>Sensitive-data exposure</li>
+                        <li>Hallucination</li>
+                        <li>Drift</li>
+                        <li class="is-open">…and the ones not named yet</li>
+                    </ul>
+                    <div class="funnel-layers" role="list" aria-label="Where you can watch, from the outside in">
+                        <svg class="funnel-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                            <line x1="0" y1="29.1" x2="8" y2="35.45" vector-effect="non-scaling-stroke"/>
+                            <line x1="100" y1="29.1" x2="92" y2="35.45" vector-effect="non-scaling-stroke"/>
+                            <line x1="8" y1="64.55" x2="16" y2="70.9" vector-effect="non-scaling-stroke"/>
+                            <line x1="92" y1="64.55" x2="84" y2="70.9" vector-effect="non-scaling-stroke"/>
+                        </svg>
+                        <div class="funnel-layer" role="listitem">
+                            <span class="funnel-name">Network traffic</span>
+                            <span class="funnel-who">where network security looks</span>
+                        </div>
+                        <div class="funnel-layer" role="listitem">
+                            <span class="funnel-name">Prompt &amp; API traffic</span>
+                            <span class="funnel-who">where gateways and guardrails look</span>
+                        </div>
+                        <div class="funnel-layer is-focus" role="listitem">
+                            <span class="funnel-name">Inference traffic</span>
+                            <span class="funnel-who">where the model computes</span>
+                        </div>
+                    </div>
+                    <figcaption class="drawing-caption" id="funnel-caption">
+                        <span>Every surface. One computation.</span>
+                        <span>They differ upstream. They meet here.</span>
+                    </figcaption>
+                </figure>
                 <div class="note why-takeaway">
                     <h3>So we watch KV pages.</h3>
                     <p>Those failures already share one place: the model's internal computations. Text, voice, tools, and agents land there. That is the view.</p>
@@ -101,105 +133,6 @@
                     <span class="text-link">Learn more</span>
                 </a>
             </div>
-        </div>
-    </section>
-
-    <section class="section is-flush" id="stack">
-        <div class="container">
-            <figure class="stack-figure">
-                <svg class="stack-svg" viewBox="0 0 960 332" fill="#1a1f27" role="img" aria-labelledby="stack-title stack-desc" focusable="false">
-                    <style>
-                        .sf-box { fill: #f3efe4; stroke: rgba(26, 31, 39, 0.22); stroke-width: 1; }
-                        .sf-tile { fill: #e7e1d2; stroke: rgba(26, 31, 39, 0.14); stroke-width: 1; }
-                        .sf-page { fill: #e7e1d2; stroke: rgba(26, 31, 39, 0.45); stroke-width: 1; }
-                        .sf-page.is-odd,
-                        .sf-tile.is-found { fill: #8c3a30; stroke: #8c3a30; }
-                        .sf-arrow { fill: rgba(26, 31, 39, 0.5); }
-                        .sf-act-arrow { fill: #8c3a30; }
-                        .sf-name, .sf-verb { fill: #1a1f27; }
-                        .sf-label { fill: #5e6672; }
-                        .sf-rail { stroke: rgba(26, 31, 39, 0.28); stroke-width: 1; }
-                        .sf-req { stroke: rgba(26, 31, 39, 0.35); stroke-width: 1.5; }
-                        .sf-act, .sf-read { stroke: #1a1f27; stroke-width: 1.5; }
-                        .sf-ring { fill: none; stroke: #8c3a30; stroke-width: 1.5; }
-                    </style>
-                    <title id="stack-title">Acting at the inference engine and surfacing unusual pages in KV storage</title>
-                    <desc id="stack-desc">Requests enter the inference engine. The engine hands KV pages to the KV management layer, which writes them to KV storage, the only copy. At the engine, what doesn't fit is acted on. In storage, unusual pages are surfaced. The prompt is never read, and storage is never copied.</desc>
-
-                    <text class="sf-label" x="40" y="88">Requests</text>
-                    <line class="sf-req" x1="40" y1="118" x2="176" y2="118"/>
-                    <line class="sf-req" x1="40" y1="132" x2="176" y2="132" style="--d: -0.5s"/>
-                    <line class="sf-req" x1="40" y1="146" x2="176" y2="146" style="--d: -0.9s"/>
-
-                    <rect class="sf-box" x="180" y="82" width="180" height="100" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                    <text class="sf-name" x="270" y="140" text-anchor="middle">Inference engine</text>
-
-                    <line class="sf-rail" x1="360" y1="132" x2="418" y2="132"/>
-                    <polygon class="sf-arrow" points="412,128 420,132 412,136"/>
-
-                    <rect class="sf-box" x="420" y="82" width="180" height="100" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                    <text class="sf-name" x="510" y="128" text-anchor="middle">KV management</text>
-                    <text class="sf-name" x="510" y="150" text-anchor="middle">layer</text>
-
-                    <line class="sf-rail" x1="600" y1="132" x2="658" y2="132"/>
-                    <polygon class="sf-arrow" points="652,128 660,132 652,136"/>
-
-                    <rect class="sf-box" x="660" y="60" width="260" height="144" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                    <text class="sf-name" x="790" y="92" text-anchor="middle">KV storage</text>
-                    <text class="sf-label" x="790" y="114" text-anchor="middle">the only copy</text>
-                    <g class="sf-mosaic" fill="#e7e1d2" stroke="rgba(26,31,39,0.14)">
-                        <rect class="sf-tile" x="713" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="733" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="753" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="773" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="793" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="813" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="833" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="853" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="713" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="733" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="753" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="773" y="150" width="14" height="14"/>
-                        <rect class="sf-tile is-found" x="793" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="813" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="833" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="853" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="713" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="733" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="753" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="773" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="793" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="813" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="833" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="853" y="170" width="14" height="14"/>
-                    </g>
-                    <circle class="sf-ring is-found" cx="800" cy="157" r="12"/>
-
-                    <line class="sf-act" x1="270" y1="190" x2="270" y2="240"/>
-                    <polygon class="sf-act-arrow" points="265,191 270,182 275,191"/>
-                    <circle class="sf-ring is-act" cx="270" cy="182" r="8"/>
-
-                    <line class="sf-read" x1="790" y1="204" x2="790" y2="240"/>
-
-                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: 0s;    --tx: 46px"/>
-                    <rect class="sf-page is-odd" x="360" y="125" width="14" height="14" fill="#8c3a30" style="--d: -8.8s; --tx: 22px"/>
-                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -0.8s; --tx: 252px"/>
-                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -1.6s; --tx: 284px"/>
-                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -2.4s; --tx: 268px"/>
-
-                    <rect class="sf-box" x="180" y="240" width="180" height="72" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                    <text class="sf-label" x="270" y="268" text-anchor="middle">At the engine</text>
-                    <text class="sf-verb" x="270" y="292" text-anchor="middle">Acts on what doesn't fit.</text>
-
-                    <rect class="sf-box" x="660" y="240" width="260" height="72" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                    <text class="sf-label" x="790" y="268" text-anchor="middle">In storage</text>
-                    <text class="sf-verb" x="790" y="292" text-anchor="middle">Surfaces unusual pages.</text>
-                </svg>
-                <figcaption class="drawing-caption">
-                    <span>Requests become KV pages. We watch the pages, beside your stack.</span>
-                    <span>Act at the engine. Surface in storage. Never the prompt.</span>
-                </figcaption>
-            </figure>
         </div>
     </section>
 

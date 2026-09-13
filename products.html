@@ -67,28 +67,126 @@
         <div class="container">
             <header class="section-head">
                 <p class="kicker">Where they sit</p>
+                <h2>Two taps on the stack you already run.</h2>
             </header>
-            <div class="sits" style="margin-top: 8px;" aria-label="Plato attaches to the inference engine; Tessera attaches to the KV management layer">
-                <div class="sits-box is-engine">
-                    <span class="sits-label">Inference engine</span>
-                    <span class="sits-name">vLLM · SGLang</span>
-                </div>
-                <div class="sits-arrow" aria-hidden="true"></div>
-                <div class="sits-box is-lake">
-                    <span class="sits-label">KV management layer</span>
-                    <span class="sits-name">LMCache</span>
-                </div>
-                <a class="sits-tap is-plato" href="#plato">
-                    <span class="sits-tick" aria-hidden="true"></span>
-                    <span class="sits-name">Plato</span>
-                    <span class="sits-note">Acts on what doesn't fit. Integrates at the inference engine.</span>
-                </a>
-                <a class="sits-tap is-tessera" href="#tessera">
-                    <span class="sits-tick" aria-hidden="true"></span>
-                    <span class="sits-name">Tessera</span>
-                    <span class="sits-note">KV cache discovery layer. Integrates at the KV management layer.</span>
-                </a>
-            </div>
+            <figure class="stack-figure">
+                <svg class="stack-svg" viewBox="0 44 960 308" fill="#1a1f27" role="img" aria-labelledby="stack-title stack-desc" focusable="false">
+                    <style>
+                        .sf-box { fill: #f3efe4; stroke: rgba(26, 31, 39, 0.22); stroke-width: 1; }
+                        .sf-tile { fill: #e7e1d2; stroke: rgba(26, 31, 39, 0.14); stroke-width: 1; }
+                        .sf-page { fill: #e7e1d2; stroke: rgba(26, 31, 39, 0.45); stroke-width: 1; }
+                        .sf-page.is-odd,
+                        .sf-tile.is-found { fill: #8c3a30; stroke: #8c3a30; }
+                        .sf-arrow { fill: rgba(26, 31, 39, 0.5); }
+                        .sf-act-arrow { fill: #8c3a30; }
+                        .sf-name, .sf-verb, .sf-product { fill: #1a1f27; }
+                        .sf-label { fill: #5e6672; }
+                        .sf-rail { stroke: rgba(26, 31, 39, 0.28); stroke-width: 1; }
+                        .sf-req { stroke: rgba(26, 31, 39, 0.35); stroke-width: 1.5; }
+                        .sf-act, .sf-read { stroke: #1a1f27; stroke-width: 1.5; }
+                        .sf-ring { fill: none; stroke: #8c3a30; stroke-width: 1.5; }
+                    </style>
+                    <title id="stack-title">Plato taps the inference engine; Tessera taps KV storage through the KV management layer</title>
+                    <desc id="stack-desc">Requests enter the inference engine (vLLM or SGLang). The engine hands KV pages to the KV management layer (LMCache), which writes them to KV storage, the only copy. Plato sits at the engine and acts on what doesn't fit. Tessera sits in storage, via LMCache, and surfaces unusual pages. The prompt is never read, and storage is never copied.</desc>
+
+                    <text class="sf-label" x="40" y="88">Requests</text>
+                    <line class="sf-req" x1="40" y1="118" x2="176" y2="118"/>
+                    <line class="sf-req" x1="40" y1="132" x2="176" y2="132" style="--d: -0.5s"/>
+                    <line class="sf-req" x1="40" y1="146" x2="176" y2="146" style="--d: -0.9s"/>
+
+                    <rect class="sf-box" x="180" y="82" width="180" height="100" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                    <text class="sf-name" x="270" y="128" text-anchor="middle">Inference engine</text>
+                    <text class="sf-label" x="270" y="154" text-anchor="middle">vLLM · SGLang</text>
+
+                    <line class="sf-rail" x1="360" y1="132" x2="418" y2="132"/>
+                    <polygon class="sf-arrow" points="412,128 420,132 412,136"/>
+
+                    <rect class="sf-box" x="420" y="82" width="180" height="100" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                    <text class="sf-name" x="510" y="118" text-anchor="middle">KV management</text>
+                    <text class="sf-name" x="510" y="140" text-anchor="middle">layer</text>
+                    <text class="sf-label" x="510" y="166" text-anchor="middle">LMCache</text>
+
+                    <line class="sf-rail" x1="600" y1="132" x2="658" y2="132"/>
+                    <polygon class="sf-arrow" points="652,128 660,132 652,136"/>
+
+                    <rect class="sf-box" x="660" y="60" width="260" height="144" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                    <text class="sf-name" x="790" y="92" text-anchor="middle">KV storage</text>
+                    <text class="sf-label" x="790" y="114" text-anchor="middle">the only copy</text>
+                    <g class="sf-mosaic" fill="#e7e1d2" stroke="rgba(26,31,39,0.14)">
+                        <rect class="sf-tile" x="713" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="733" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="753" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="773" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="793" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="813" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="833" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="853" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="713" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="733" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="753" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="773" y="150" width="14" height="14"/>
+                        <rect class="sf-tile is-found" x="793" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="813" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="833" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="853" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="713" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="733" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="753" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="773" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="793" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="813" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="833" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="853" y="170" width="14" height="14"/>
+                    </g>
+                    <circle class="sf-ring is-found" cx="800" cy="157" r="12"/>
+
+                    <line class="sf-act" x1="270" y1="190" x2="270" y2="240"/>
+                    <polygon class="sf-act-arrow" points="265,191 270,182 275,191"/>
+                    <circle class="sf-ring is-act" cx="270" cy="182" r="8"/>
+
+                    <line class="sf-read" x1="790" y1="204" x2="790" y2="240"/>
+
+                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: 0s;    --tx: 46px"/>
+                    <rect class="sf-page is-odd" x="360" y="125" width="14" height="14" fill="#8c3a30" style="--d: -8.8s; --tx: 22px"/>
+                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -0.8s; --tx: 252px"/>
+                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -1.6s; --tx: 284px"/>
+                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -2.4s; --tx: 268px"/>
+
+                    <a class="sf-tap" href="#plato" aria-label="Plato: acts on what doesn't fit, at the inference engine">
+                        <rect class="sf-box" x="180" y="240" width="180" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="sf-product" x="270" y="274" text-anchor="middle">Plato</text>
+                        <text class="sf-label" x="270" y="298" text-anchor="middle">At the engine</text>
+                        <text class="sf-verb" x="270" y="322" text-anchor="middle">Acts on what doesn't fit.</text>
+                    </a>
+
+                    <a class="sf-tap" href="#tessera" aria-label="Tessera: surfaces unusual pages, in storage via LMCache">
+                        <rect class="sf-box" x="660" y="240" width="260" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="sf-product" x="790" y="274" text-anchor="middle">Tessera</text>
+                        <text class="sf-label" x="790" y="298" text-anchor="middle">In storage, via LMCache</text>
+                        <text class="sf-verb" x="790" y="322" text-anchor="middle">Surfaces unusual pages.</text>
+                    </a>
+                </svg>
+                <figcaption class="drawing-caption">
+                    <span>Requests become KV pages. Plato acts at the engine. Tessera surfaces in storage.</span>
+                    <span>Beside your stack. Never the prompt.</span>
+                </figcaption>
+            </figure>
+            <ul class="stack-fallback" aria-label="Where Plato and Tessera sit">
+                <li>
+                    <a href="#plato">
+                        <span class="stack-fallback-name">Plato</span>
+                        <span class="stack-fallback-where">At the inference engine · vLLM, SGLang</span>
+                        <span class="stack-fallback-verb">Acts on what doesn't fit.</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#tessera">
+                        <span class="stack-fallback-name">Tessera</span>
+                        <span class="stack-fallback-where">In KV storage · via LMCache</span>
+                        <span class="stack-fallback-verb">Surfaces unusual pages.</span>
+                    </a>
+                </li>
+            </ul>
         </div>
     </section>
 
