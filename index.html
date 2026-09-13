@@ -108,9 +108,60 @@
                         <span>They differ upstream. They meet here.</span>
                     </figcaption>
                 </figure>
-                <div class="note why-takeaway">
-                    <h3>So we watch KV pages.</h3>
-                    <p>Those failures already share one place: the model's internal computations. Text, voice, tools, and agents land there. That is the view.</p>
+                <div class="why-takeaway">
+                    <div class="note">
+                        <h3>So we watch KV pages.</h3>
+                        <p>Those failures already share one place: the model's computation. Text, voice, tools, and agents all land there.</p>
+                        <h3>And we learn their shape.</h3>
+                        <p>From your own traffic we learn how your workload normally computes. What doesn't fit surfaces, attack or ordinary breakage alike. One baseline, not a detector per failure.</p>
+                    </div>
+                    <figure class="shape">
+                        <svg class="shape-svg" viewBox="0 0 400 132" role="img" aria-labelledby="shape-title shape-desc" focusable="false">
+                            <title id="shape-title">A baseline learned from your traffic, with one page that doesn't fit</title>
+                            <desc id="shape-desc">A band traces the normal shape of a workload's KV pages. The pages sit inside it. One page sits outside the band and is marked as not fitting.</desc>
+                            <rect class="sh-box" x="0.5" y="0.5" width="399" height="131" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                            <!-- The band is one centre curve: a thick translucent stroke for the fill, and the same curve shifted up and down for its edges. It runs past the box and is clipped, so the stroke ends never show. -->
+                            <clipPath id="sh-clip"><rect x="1" y="1" width="398" height="130"/></clipPath>
+                            <g clip-path="url(#sh-clip)">
+                                <path class="sh-band" fill="none" stroke="rgba(26,31,39,0.055)" stroke-width="38"
+                                      d="M-16,74 C30,56 80,78 140,65 S240,73 300,59 S370,76 416,62"/>
+                                <path class="sh-edge" fill="none" stroke="rgba(26,31,39,0.35)" stroke-width="1" transform="translate(0,-19)"
+                                      d="M-16,74 C30,56 80,78 140,65 S240,73 300,59 S370,76 416,62"/>
+                                <path class="sh-edge" fill="none" stroke="rgba(26,31,39,0.35)" stroke-width="1" transform="translate(0,19)"
+                                      d="M-16,74 C30,56 80,78 140,65 S240,73 300,59 S370,76 416,62"/>
+                            </g>
+                            <g class="sh-pages" fill="#e7e1d2" stroke="rgba(26,31,39,0.3)" stroke-width="1">
+                                <rect x="16"  y="58" width="8" height="8"/>
+                                <rect x="36"  y="64" width="8" height="8"/>
+                                <rect x="56"  y="54" width="8" height="8"/>
+                                <rect x="76"  y="70" width="8" height="8"/>
+                                <rect x="96"  y="64" width="8" height="8"/>
+                                <rect x="116" y="74" width="8" height="8"/>
+                                <rect x="136" y="58" width="8" height="8"/>
+                                <rect x="156" y="64" width="8" height="8"/>
+                                <rect x="176" y="54" width="8" height="8"/>
+                                <rect x="196" y="68" width="8" height="8"/>
+                                <rect x="216" y="60" width="8" height="8"/>
+                                <rect x="236" y="72" width="8" height="8"/>
+                                <rect x="256" y="58" width="8" height="8"/>
+                                <rect x="276" y="64" width="8" height="8"/>
+                                <rect x="296" y="50" width="8" height="8"/>
+                                <rect x="316" y="62" width="8" height="8"/>
+                                <rect x="336" y="56" width="8" height="8"/>
+                                <rect x="356" y="70" width="8" height="8"/>
+                                <rect x="376" y="62" width="8" height="8"/>
+                            </g>
+                            <line class="sh-tick" x1="240" y1="30" x2="240" y2="48" stroke="#8c3a30" stroke-width="1" stroke-dasharray="2 3"/>
+                            <rect class="sh-odd" x="236" y="14" width="8" height="8" fill="#8c3a30" stroke="#8c3a30"/>
+                            <circle class="sh-ring" cx="240" cy="18" r="9" fill="none" stroke="#8c3a30" stroke-width="1"/>
+                            <text class="sh-label is-odd" x="256" y="22" fill="#8c3a30">doesn't fit</text>
+                            <text class="sh-label" x="14" y="118" fill="#5e6672">your baseline</text>
+                        </svg>
+                        <figcaption class="drawing-caption">
+                            <span>Learned from your traffic.</span>
+                            <span>Not from a list of attacks.</span>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </div>

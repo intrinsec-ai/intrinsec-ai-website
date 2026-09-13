@@ -1091,20 +1091,44 @@ pre.attach {
 .why-split {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: 48px 64px;
-    align-items: center;
+    align-items: start;
 }
 .why-split .note { margin-top: 0; }
 
-.why-takeaway {
+.why-takeaway { min-width: 0; }
+.why-takeaway .note {
+    margin-top: 0;
     max-width: none;
 }
 .why-takeaway h3 {
-    font-size: clamp(1.45rem, 2.1vw, 1.8rem);
-    margin-bottom: 12px;
+    font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+    margin-bottom: 10px;
 }
+.why-takeaway p + h3 { margin-top: 22px; }
 .why-takeaway p {
-    font-size: 17.5px;
+    font-size: 16.5px;
 }
+
+/* The learned shape: a band of normal pages, one page outside it. */
+.shape {
+    margin: 26px 0 0;
+    max-width: 480px;
+}
+.shape-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color-scheme: only light;
+}
+.shape-svg .sh-label {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 12.5px;
+    fill: #5e6672;
+}
+.shape-svg .sh-label.is-odd { fill: #8c3a30; }
+.shape .drawing-caption { margin-top: 12px; font-size: 0.9rem; }
 
 .facts li {
     padding: 14px 0;
