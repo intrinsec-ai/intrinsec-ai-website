@@ -71,39 +71,41 @@
                 <p class="lede">A new detector for every attack, every surface, does not scale.</p>
             </header>
             <div class="split why-split">
-                <figure class="funnel" aria-labelledby="funnel-caption">
-                    <ul class="funnel-chips" aria-label="What shows up in inference traffic">
-                        <li>Prompt injection</li>
-                        <li>Jailbreaks</li>
-                        <li>Adversarial attacks</li>
-                        <li>Rogue tool calls</li>
-                        <li>Broken tool calls</li>
-                        <li>Sensitive-data exposure</li>
-                        <li>Hallucination</li>
-                        <li>Drift</li>
-                        <li class="is-open">…and the ones not named yet</li>
-                    </ul>
-                    <div class="funnel-layers" role="list" aria-label="Where you can watch, from the outside in">
-                        <svg class="funnel-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                            <line x1="0" y1="29.1" x2="8" y2="35.45" vector-effect="non-scaling-stroke"/>
-                            <line x1="100" y1="29.1" x2="92" y2="35.45" vector-effect="non-scaling-stroke"/>
-                            <line x1="8" y1="64.55" x2="16" y2="70.9" vector-effect="non-scaling-stroke"/>
-                            <line x1="92" y1="64.55" x2="84" y2="70.9" vector-effect="non-scaling-stroke"/>
-                        </svg>
-                        <div class="funnel-layer" role="listitem">
-                            <span class="funnel-name">Network traffic</span>
-                            <span class="funnel-who">where network security looks</span>
-                        </div>
-                        <div class="funnel-layer" role="listitem">
-                            <span class="funnel-name">Prompt &amp; API traffic</span>
-                            <span class="funnel-who">where gateways and guardrails look</span>
-                        </div>
-                        <div class="funnel-layer is-focus" role="listitem">
-                            <span class="funnel-name">Inference traffic</span>
-                            <span class="funnel-who">where the model computes</span>
-                        </div>
+                <figure class="converge" aria-labelledby="converge-caption">
+                    <div role="img" aria-label="Prompt injection, jailbreaks, adversarial attacks, rogue and broken tool calls, sensitive-data exposure, hidden backdoors, drift, and the ones not named yet all run into one place: the model's computation.">
+                    <svg class="converge-svg is-wide" viewBox="0 0 574 318" aria-hidden="true" focusable="false">
+                        <text class="cv-mono" x="196" y="18" text-anchor="end" fill="#5e6672">ON THE WAY IN</text>
+                        <g fill="none" stroke="#1a1f27" stroke-width="1.2"><path d="M210 48 C301 48 319 150.0 392 150.0" stroke-opacity="0.55"/><path d="M210 78 C301 78 319 153.0 392 153.0" stroke-opacity="0.55"/><path d="M210 108 C301 108 319 156.0 392 156.0" stroke-opacity="0.55"/><path d="M210 138 C301 138 319 159.0 392 159.0" stroke-opacity="0.55"/><path d="M210 186 C301 186 319 162.0 392 162.0" stroke-opacity="0.55"/><path d="M210 216 C301 216 319 165.0 392 165.0" stroke-opacity="0.55"/><path d="M210 246 C301 246 319 168.0 392 168.0" stroke-opacity="0.55"/><path d="M210 276 C301 276 319 171.0 392 171.0" stroke-opacity="0.55"/><path d="M210 306 C301 306 319 174.0 392 174.0" stroke-opacity="0.35" stroke-dasharray="3 5"/></g>
+                        <text class="cv-fail" x="196" y="53" text-anchor="end" fill="#3a414c">Prompt injection</text>
+                        <text class="cv-fail" x="196" y="83" text-anchor="end" fill="#3a414c">Jailbreaks</text>
+                        <text class="cv-fail" x="196" y="113" text-anchor="end" fill="#3a414c">Adversarial attacks</text>
+                        <text class="cv-fail" x="196" y="143" text-anchor="end" fill="#3a414c">Rogue tool calls</text>
+                        <text class="cv-fail" x="196" y="191" text-anchor="end" fill="#3a414c">Broken tool calls</text>
+                        <text class="cv-fail" x="196" y="221" text-anchor="end" fill="#3a414c">Sensitive-data exposure</text>
+                        <text class="cv-fail" x="196" y="251" text-anchor="end" fill="#3a414c">Hidden backdoors</text>
+                        <text class="cv-fail" x="196" y="281" text-anchor="end" fill="#3a414c">Drift</text>
+                        <text class="cv-open" x="196" y="311" text-anchor="end" fill="#5e6672">…and the ones not named yet</text>
+                        <path d="M392 162.0 L396 162.0 L400 162.1 L404 162.3 L408 162.5 L412 162.8 L416 163.0 L420 163.4 L424 163.7 L428 164.0 L432 164.4 L436 164.6 L440 164.9 L444 165.1 L448 165.3 L452 165.4 L456 165.4 L460 165.4 L464 165.2 L468 165.0 L472 164.8 L476 164.5 L480 164.1 L484 163.7 L488 163.2 L492 162.8 L496 162.3 L500 161.9 L504 161.4 L508 161.0 L512 160.7 L516 160.4 L520 160.1 L524 159.9 L528 159.8 L532 159.8 L536 159.8 L540 159.9 L544 160.1 L548 160.3 L552 160.5 L556 160.8 L560 161.1 L564 161.4 L568 161.6 L572 161.9" fill="none" stroke="#1a1f27" stroke-opacity="0.055" stroke-width="36"/><path d="M392 144.0 L396 144.0 L400 144.1 L404 144.3 L408 144.5 L412 144.8 L416 145.0 L420 145.4 L424 145.7 L428 146.0 L432 146.4 L436 146.6 L440 146.9 L444 147.1 L448 147.3 L452 147.4 L456 147.4 L460 147.4 L464 147.2 L468 147.0 L472 146.8 L476 146.5 L480 146.1 L484 145.7 L488 145.2 L492 144.8 L496 144.3 L500 143.9 L504 143.4 L508 143.0 L512 142.7 L516 142.4 L520 142.1 L524 141.9 L528 141.8 L532 141.8 L536 141.8 L540 141.9 L544 142.1 L548 142.3 L552 142.5 L556 142.8 L560 143.1 L564 143.4 L568 143.6 L572 143.9" fill="none" stroke="#1a1f27" stroke-opacity="0.35"/><path d="M392 180.0 L396 180.0 L400 180.1 L404 180.3 L408 180.5 L412 180.8 L416 181.0 L420 181.4 L424 181.7 L428 182.0 L432 182.4 L436 182.6 L440 182.9 L444 183.1 L448 183.3 L452 183.4 L456 183.4 L460 183.4 L464 183.2 L468 183.0 L472 182.8 L476 182.5 L480 182.1 L484 181.7 L488 181.2 L492 180.8 L496 180.3 L500 179.9 L504 179.4 L508 179.0 L512 178.7 L516 178.4 L520 178.1 L524 177.9 L528 177.8 L532 177.8 L536 177.8 L540 177.9 L544 178.1 L548 178.3 L552 178.5 L556 178.8 L560 179.1 L564 179.4 L568 179.6 L572 179.9" fill="none" stroke="#1a1f27" stroke-opacity="0.35"/><g fill="#f3efe4" stroke="#1a1f27" stroke-opacity="0.4"><rect x="407.3" y="153.1" width="8" height="8"/><rect x="427.6" y="153.5" width="8" height="8"/><rect x="446.1" y="159.2" width="8" height="8"/><rect x="463.2" y="161.2" width="8" height="8"/><rect x="482.1" y="158.4" width="8" height="8"/><rect x="501.3" y="150.8" width="8" height="8"/><rect x="521.7" y="161.1" width="8" height="8"/><rect x="539.5" y="151.6" width="8" height="8"/><rect x="560.5" y="164.6" width="8" height="8"/></g>
+                        <polygon class="cv-arrow" points="582,156 592,162 582,168" fill="#1a1f27" fill-opacity="0.5"/>
+                        <line x1="392" y1="137.0" x2="392" y2="187.0" stroke="#0b6a72" stroke-width="2.2"/><text class="cv-mono" x="402" y="132" fill="#0b6a72">IN THE COMPUTATION</text>
+                    </svg>
+                    <svg class="converge-svg is-narrow" viewBox="0 0 360 256" aria-hidden="true" focusable="false">
+                        <text class="cv-mono" x="150" y="14" text-anchor="end" fill="#5e6672">ON THE WAY IN</text>
+                        <g fill="none" stroke="#1a1f27" stroke-width="1.2"><path d="M158 36 C192 36 199 119.0 226 119.0" stroke-opacity="0.55"/><path d="M158 60 C192 60 199 121.2 226 121.2" stroke-opacity="0.55"/><path d="M158 84 C192 84 199 123.5 226 123.5" stroke-opacity="0.55"/><path d="M158 108 C192 108 199 125.8 226 125.8" stroke-opacity="0.55"/><path d="M158 148 C192 148 199 128.0 226 128.0" stroke-opacity="0.55"/><path d="M158 172 C192 172 199 130.2 226 130.2" stroke-opacity="0.55"/><path d="M158 196 C192 196 199 132.5 226 132.5" stroke-opacity="0.55"/><path d="M158 220 C192 220 199 134.8 226 134.8" stroke-opacity="0.55"/><path d="M158 244 C192 244 199 137.0 226 137.0" stroke-opacity="0.35" stroke-dasharray="3 5"/></g>
+                        <text class="cv-fail" x="150" y="40" text-anchor="end" fill="#3a414c">Prompt injection</text>
+                        <text class="cv-fail" x="150" y="64" text-anchor="end" fill="#3a414c">Jailbreaks</text>
+                        <text class="cv-fail" x="150" y="88" text-anchor="end" fill="#3a414c">Adversarial attacks</text>
+                        <text class="cv-fail" x="150" y="112" text-anchor="end" fill="#3a414c">Rogue tool calls</text>
+                        <text class="cv-fail" x="150" y="152" text-anchor="end" fill="#3a414c">Broken tool calls</text>
+                        <text class="cv-fail" x="150" y="176" text-anchor="end" fill="#3a414c">Sensitive-data exposure</text>
+                        <text class="cv-fail" x="150" y="200" text-anchor="end" fill="#3a414c">Hidden backdoors</text>
+                        <text class="cv-fail" x="150" y="224" text-anchor="end" fill="#3a414c">Drift</text>
+                        <text class="cv-open" x="150" y="248" text-anchor="end" fill="#5e6672">…and the ones not named yet</text>
+                        <path d="M226 128.0 L230 128.1 L234 128.2 L238 128.4 L242 128.7 L246 129.1 L250 129.4 L254 129.8 L258 130.0 L262 130.2 L266 130.3 L270 130.3 L274 130.2 L278 130.0 L282 129.6 L286 129.2 L290 128.7 L294 128.2 L298 127.6 L302 127.1 L306 126.6 L310 126.3 L314 126.0 L318 125.8 L322 125.8 L326 125.9 L330 126.1 L334 126.3 L338 126.6 L342 127.0 L346 127.3 L350 127.6 L354 127.8 L358 128.0" fill="none" stroke="#1a1f27" stroke-opacity="0.055" stroke-width="28"/><path d="M226 114.0 L230 114.1 L234 114.2 L238 114.4 L242 114.7 L246 115.1 L250 115.4 L254 115.8 L258 116.0 L262 116.2 L266 116.3 L270 116.3 L274 116.2 L278 116.0 L282 115.6 L286 115.2 L290 114.7 L294 114.2 L298 113.6 L302 113.1 L306 112.6 L310 112.3 L314 112.0 L318 111.8 L322 111.8 L326 111.9 L330 112.1 L334 112.3 L338 112.6 L342 113.0 L346 113.3 L350 113.6 L354 113.8 L358 114.0" fill="none" stroke="#1a1f27" stroke-opacity="0.35"/><path d="M226 142.0 L230 142.1 L234 142.2 L238 142.4 L242 142.7 L246 143.1 L250 143.4 L254 143.8 L258 144.0 L262 144.2 L266 144.3 L270 144.3 L274 144.2 L278 144.0 L282 143.6 L286 143.2 L290 142.7 L294 142.2 L298 141.6 L302 141.1 L306 140.6 L310 140.3 L314 140.0 L318 139.8 L322 139.8 L326 139.9 L330 140.1 L334 140.3 L338 140.6 L342 141.0 L346 141.3 L350 141.6 L354 141.8 L358 142.0" fill="none" stroke="#1a1f27" stroke-opacity="0.35"/><g fill="#f3efe4" stroke="#1a1f27" stroke-opacity="0.4"><rect x="235.8" y="120.8" width="7" height="7"/><rect x="252.1" y="121.2" width="7" height="7"/><rect x="266.6" y="125.2" width="7" height="7"/><rect x="279.7" y="126.1" width="7" height="7"/><rect x="294.6" y="123.3" width="7" height="7"/><rect x="309.8" y="117.6" width="7" height="7"/><rect x="326.2" y="126.5" width="7" height="7"/><rect x="340.0" y="120.3" width="7" height="7"/></g>
+                        <line x1="226" y1="108.0" x2="226" y2="148.0" stroke="#0b6a72" stroke-width="2"/><text class="cv-mono" x="234" y="104" fill="#0b6a72">IN THE COMPUTATION</text>
+                    </svg>
                     </div>
-                    <figcaption class="drawing-caption" id="funnel-caption">
+                    <figcaption class="drawing-caption" id="converge-caption">
                         <span>Every surface. One computation.</span>
                         <span>They differ upstream. They meet here.</span>
                     </figcaption>
@@ -172,13 +174,13 @@
             <p class="kicker">Two ways in</p>
             <div class="pair" style="margin-top: 18px;">
                 <a href="products.html#tessera">
-                    <p class="kicker">KV cache</p>
+                    <p class="kicker">KV at rest</p>
                     <h3>Tessera</h3>
                     <p>Surfaces unusual KV pages, wherever they live.</p>
                     <span class="text-link">Learn more</span>
                 </a>
                 <a href="products.html#plato">
-                    <p class="kicker">Design partners</p>
+                    <p class="kicker">KV in flight</p>
                     <h3>Plato</h3>
                     <p>Acts on what doesn't fit your inference traffic.</p>
                     <span class="text-link">Learn more</span>

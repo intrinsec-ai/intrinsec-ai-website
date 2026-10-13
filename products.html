@@ -193,7 +193,7 @@
     <section class="section is-band" id="tessera">
         <div class="container">
             <header class="section-head">
-                <p class="kicker">KV cache</p>
+                <p class="kicker">KV at rest</p>
                 <h2>Tessera.<br><em>Surfaces unusual KV pages, wherever they live.</em></h2>
                 <p class="lede">Watch the KV you already keep. Unusual computations surface themselves. Batteries included, and customizable.</p>
             </header>
@@ -208,13 +208,39 @@
   "module_path": "tessera.taps.lmcache_l2",
   "class_name": "TesseraL2Adapter"
 }'</code></pre>
+            <div class="tap-note is-tessera">
+                <p class="tap-note-label">Bottom-up discovery</p>
+                <svg class="tap-note-art" viewBox="0 0 410 72" role="img" aria-label="A firehose of agent events above a row of KV pages; two unusual pages point up to the events that matter" focusable="false">
+                    <g stroke="rgba(26,31,39,0.24)" stroke-width="3">
+                        <line x1="4.5" y1="8" x2="25.7" y2="8"/><line x1="33.4" y1="8" x2="52.7" y2="8"/><line x1="58.8" y1="8" x2="80.5" y2="8"/><line x1="85.2" y1="8" x2="105.5" y2="8"/><line x1="112" y1="8" x2="137.9" y2="8"/><line x1="142.2" y1="8" x2="158.3" y2="8"/><line x1="162.7" y1="8" x2="188.9" y2="8"/><line x1="195.6" y1="8" x2="206.5" y2="8"/><line x1="214.4" y1="8" x2="243.7" y2="8"/><line x1="250.3" y1="8" x2="272.6" y2="8"/><line x1="277.3" y1="8" x2="287.6" y2="8"/><line x1="293.7" y1="8" x2="304.9" y2="8"/><line x1="309.6" y1="8" x2="324.5" y2="8"/><line x1="328.6" y1="8" x2="347.9" y2="8"/><line x1="353.6" y1="8" x2="380.5" y2="8"/><line x1="386.5" y1="8" x2="409.4" y2="8"/>
+                        <line x1="6.6" y1="18" x2="25.8" y2="18"/><line x1="30.9" y1="18" x2="60.8" y2="18"/><line x1="68.8" y1="18" x2="95.6" y2="18"/><line x1="102.5" y1="18" x2="118.8" y2="18"/><line x1="123.7" y1="18" x2="139.5" y2="18"/><line x1="143.7" y1="18" x2="169.1" y2="18"/><line x1="174.7" y1="18" x2="201.6" y2="18"/><line x1="207.1" y1="18" x2="236.3" y2="18"/><line x1="243.7" y1="18" x2="253.7" y2="18"/><line x1="258.5" y1="18" x2="286.8" y2="18"/><line x1="292.6" y1="18" x2="322.2" y2="18"/><line x1="327.8" y1="18" x2="339.3" y2="18"/><line x1="345.8" y1="18" x2="371.4" y2="18"/><line x1="376.5" y1="18" x2="388.2" y2="18"/><line x1="393.5" y1="18" x2="410" y2="18"/>
+                        <line x1="1.2" y1="28" x2="16.1" y2="28"/><line x1="20.5" y1="28" x2="31.7" y2="28"/><line x1="38.9" y1="28" x2="52.5" y2="28"/><line x1="58.7" y1="28" x2="77.6" y2="28"/><line x1="82.4" y1="28" x2="107" y2="28"/><line x1="111.6" y1="28" x2="134.4" y2="28"/><line x1="138.9" y1="28" x2="157.3" y2="28"/><line x1="162.2" y1="28" x2="177.6" y2="28"/><line x1="185.4" y1="28" x2="211.5" y2="28"/><line x1="216.7" y1="28" x2="244.4" y2="28"/><line x1="249.3" y1="28" x2="267.2" y2="28"/><line x1="274.6" y1="28" x2="297.4" y2="28"/><line x1="301.8" y1="28" x2="331.6" y2="28"/><line x1="336.5" y1="28" x2="351.6" y2="28"/><line x1="358.7" y1="28" x2="375.3" y2="28"/><line x1="380.5" y1="28" x2="391.9" y2="28"/><line x1="396.3" y1="28" x2="410" y2="28"/>
+                        <line x1="6" y1="38" x2="23.4" y2="38"/><line x1="29.3" y1="38" x2="58.4" y2="38"/><line x1="64.4" y1="38" x2="85.9" y2="38"/><line x1="93.3" y1="38" x2="107" y2="38"/><line x1="111.6" y1="38" x2="139.8" y2="38"/><line x1="147" y1="38" x2="162" y2="38"/><line x1="166.8" y1="38" x2="191.6" y2="38"/><line x1="199.3" y1="38" x2="213.3" y2="38"/><line x1="221.1" y1="38" x2="248.7" y2="38"/><line x1="255.1" y1="38" x2="273.6" y2="38"/><line x1="278" y1="38" x2="288.8" y2="38"/><line x1="296.6" y1="38" x2="311.4" y2="38"/><line x1="318.2" y1="38" x2="333.3" y2="38"/><line x1="340.6" y1="38" x2="362.6" y2="38"/><line x1="367.7" y1="38" x2="381.2" y2="38"/><line x1="388.1" y1="38" x2="399.5" y2="38"/>
+                        <line x1="5.6" y1="48" x2="32.6" y2="48"/><line x1="39.1" y1="48" x2="54.7" y2="48"/><line x1="62.4" y1="48" x2="76.5" y2="48"/><line x1="80.5" y1="48" x2="95.9" y2="48"/><line x1="101.7" y1="48" x2="112.9" y2="48"/><line x1="117.6" y1="48" x2="135" y2="48"/><line x1="141.3" y1="48" x2="153.9" y2="48"/><line x1="159.3" y1="48" x2="187.2" y2="48"/><line x1="195.1" y1="48" x2="218.2" y2="48"/><line x1="225" y1="48" x2="246.7" y2="48"/><line x1="251.2" y1="48" x2="261.9" y2="48"/><line x1="266" y1="48" x2="294.2" y2="48"/><line x1="301" y1="48" x2="330.3" y2="48"/><line x1="334.4" y1="48" x2="357.1" y2="48"/><line x1="363" y1="48" x2="387.6" y2="48"/><line x1="392.9" y1="48" x2="410" y2="48"/>
+                    </g>
+                    <g fill="#f3efe4" stroke="rgba(26,31,39,0.45)">
+                        <rect x="1.5" y="56.5" width="12" height="15"/><rect x="37.4" y="56.5" width="12" height="15"/><rect x="73.3" y="56.5" width="12" height="15"/><rect x="145.1" y="56.5" width="12" height="15"/><rect x="181" y="56.5" width="12" height="15"/><rect x="217" y="56.5" width="12" height="15"/><rect x="252.9" y="56.5" width="12" height="15"/><rect x="324.7" y="56.5" width="12" height="15"/><rect x="360.6" y="56.5" width="12" height="15"/><rect x="396.5" y="56.5" width="12" height="15"/>
+                    </g>
+                    <g fill="#8c3a30" stroke="#8c3a30">
+                        <rect x="108.7" y="56" width="13" height="16" stroke="none"/>
+                        <rect x="288.3" y="56" width="13" height="16" stroke="none"/>
+                        <line x1="97.2" y1="18" x2="133.2" y2="18" stroke-width="4"/>
+                        <line x1="115.2" y1="54" x2="115.2" y2="25" stroke-width="1.5"/>
+                        <polygon points="110.7,28 115.2,21 119.7,28" stroke="none"/>
+                        <line x1="276.8" y1="38" x2="312.8" y2="38" stroke-width="4"/>
+                        <line x1="294.8" y1="54" x2="294.8" y2="45" stroke-width="1.5"/>
+                        <polygon points="290.3,48 294.8,41 299.3,48" stroke="none"/>
+                    </g>
+                </svg>
+                <p class="tap-note-text">Too many agent events to watch them all. So start from the computational anomalies, <strong>and work up.</strong></p>
+            </div>
         </div>
     </section>
 
     <section class="section" id="plato">
         <div class="container">
             <header class="section-head">
-                <p class="kicker">Design partners</p>
+                <p class="kicker">KV in flight</p>
                 <h2>Plato.<br><em>Acts on what doesn't fit your inference traffic.</em></h2>
                 <p class="lede">One extra flag on the engine you already run. Off the request path.</p>
             </header>
@@ -222,51 +248,20 @@
                 <li>
                     <span class="step-num">01</span>
                     <h3>Learn</h3>
-                    <p>The shape of your traffic.</p>
+                    <p>The shape of your traffic, on any model.</p>
                 </li>
                 <li>
                     <span class="step-num">02</span>
                     <h3>Surface</h3>
-                    <p>What doesn't fit, classified.</p>
+                    <p>What doesn't fit, tagged and classified, in real time.</p>
                 </li>
                 <li>
                     <span class="step-num">03</span>
                     <h3>Act</h3>
-                    <p>We build this with you.</p>
+                    <p>Through your policy. We build it with you.</p>
                 </li>
             </ol>
-            <ul class="marks" aria-label="What the representation gives you">
-                <li>Model-agnostic</li>
-                <li>Tags and classes</li>
-                <li>Real-time</li>
-            </ul>
-            <div class="hero-cta">
-                <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
-                <a href="#demo" class="btn-secondary">Watch the 2-minute demo</a>
-            </div>
-            <div class="media" id="demo">
-                <div class="media-frame">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/qKcYDObQcvE"
-                        title="Plato by Intrinsec AI: 2-minute demo"
-                        loading="lazy"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allowfullscreen></iframe>
-                </div>
-                <p class="media-caption">2-minute demo · anomalies surfacing against an inference baseline</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section is-band" id="attach">
-        <div class="container">
-            <header class="section-head">
-                <p class="kicker">How Plato attaches</p>
-                <h2>One extra flag.</h2>
-                <p class="lede">Off the request path. Your baseline, from your traffic.</p>
-            </header>
-            <ul class="marks" aria-label="Where Plato integrates">
+            <ul class="marks" aria-label="Where Plato runs">
                 <li>vLLM</li>
                 <li>SGLang</li>
                 <li>Inference gateways</li>
@@ -282,6 +277,47 @@
     "model_id": "$MODEL"
   }
 }'</code></pre>
+            <div class="tap-note">
+                <p class="tap-note-label">The alert rides along</p>
+                <svg class="tap-note-art" viewBox="0 0 410 72" role="img" aria-label="An alert riding on a tool call and on the policy decision that follows" focusable="false">
+                    <rect x="0.5" y="20.5" width="149" height="43" fill="#f3efe4" stroke="rgba(26,31,39,0.35)"/>
+                    <text class="sn-chip" x="75" y="48" text-anchor="middle">tool call</text>
+                    <rect x="12" y="10" width="54" height="20" fill="#8c3a30"/>
+                    <text class="sn-tag" x="39" y="24.5" text-anchor="middle">alert</text>
+                    <line x1="158" y1="42" x2="192" y2="42" stroke="rgba(26,31,39,0.5)" stroke-width="1.4"/>
+                    <polygon points="189,37.5 198,42 189,46.5" fill="rgba(26,31,39,0.5)"/>
+                    <rect x="206.5" y="20.5" width="199" height="43" fill="#f3efe4" stroke="rgba(26,31,39,0.35)"/>
+                    <text class="sn-chip" x="306" y="48" text-anchor="middle">policy decision</text>
+                    <rect x="218" y="10" width="54" height="20" fill="#8c3a30"/>
+                    <text class="sn-tag" x="245" y="24.5" text-anchor="middle">alert</text>
+                </svg>
+                <p class="tap-note-text">The alert rides along with the next event: the tool call, the policy decision. <strong>Your policy decides.</strong></p>
+            </div>
+            <div class="hero-cta">
+                <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
+                <a href="#demo" class="btn-secondary">Watch the 2-minute demo</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section is-band" id="demo">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">The 2-minute demo</p>
+                <h2>See what doesn't fit.</h2>
+            </header>
+            <div class="media">
+                <div class="media-frame">
+                    <iframe
+                        src="https://www.youtube-nocookie.com/embed/qKcYDObQcvE"
+                        title="Plato by Intrinsec AI: 2-minute demo"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </div>
+                <p class="media-caption">Anomalies surfacing against an inference baseline.</p>
+            </div>
         </div>
     </section>
 
@@ -311,7 +347,7 @@
                 <li>Prompt injection, jailbreaks, advanced adversarial attacks</li>
                 <li>Sensitive-data exposure</li>
                 <li>Rogue and broken tool calls</li>
-                <li>Hallucination, drift, image, audio, video</li>
+                <li>Hidden backdoors, drift, image, audio, video</li>
             </ul>
         </div>
     </section>
