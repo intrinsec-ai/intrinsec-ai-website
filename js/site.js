@@ -11,6 +11,30 @@
         window.addEventListener("scroll", setScrolled, { passive: true });
     }
 
+    document.querySelectorAll("[data-tabs]").forEach(function (group) {
+        var tabs = Array.prototype.slice.call(group.querySelectorAll('[role="tab"]'));
+
+        function select(tab) {
+            tabs.forEach(function (t) {
+                var on = t === tab;
+                t.setAttribute("aria-selected", on ? "true" : "false");
+                t.tabIndex = on ? 0 : -1;
+                document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+            });
+        }
+
+        tabs.forEach(function (tab, i) {
+            tab.addEventListener("click", function () { select(tab); });
+            tab.addEventListener("keydown", function (event) {
+                var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+                if (!step) return;
+                var next = tabs[(i + step + tabs.length) % tabs.length];
+                select(next);
+                next.focus();
+            });
+        });
+    });
+
     var toggle = document.querySelector("[data-nav-toggle]");
     var panel = document.querySelector("[data-nav-panel]");
     if (!toggle || !panel) return;

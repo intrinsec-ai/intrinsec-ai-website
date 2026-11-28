@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weights show what a model can do. Its memory shows what it's doing. · Intrinsec AI</title>
+    <meta name="description" content="LLMs can now read neural network weights. For security, what matters is what the weights can't show you: the attacks, triggers, and hijacks that only show up at runtime.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#F3EFE4">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="Weights show what a model can do. Its memory shows what it's doing.">
+    <meta property="og:description" content="LLMs can now read neural network weights. For security, what matters is what the weights can't show you.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://intrinsec.ai/blog/weights-vs-working-memory.html">
+    <meta property="og:image" content="https://intrinsec.ai/blog/assets/weights-vs-working-memory-share.png">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1260">
+    <meta property="og:image:alt" content="Static analysis reads the weights and finds the potential; dynamic analysis watches the KV cache and sees the event.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://intrinsec.ai/blog/assets/weights-vs-working-memory-share.png">
+    <link rel="icon" type="image/png" href="../intrinsec-ai-logo-dark-on-bg.png">
+    <link rel="apple-touch-icon" href="../intrinsec-ai-logo-dark-on-bg.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/site.css">
+    <style>
+        /* The three drawings in this post. Each rests in its finished state,
+           which prefers-reduced-motion falls back to; motion only replays it. */
+
+        /* Static analysis: the scan sweeps the weights. At rest it sits mid-grid. */
+        .f1-scan {
+            transform: translateX(128px);
+            animation: f1-scan 7s ease-in-out infinite alternate;
+        }
+        @keyframes f1-scan {
+            from { transform: translateX(0); }
+            to   { transform: translateX(256px); }
+        }
+
+        /* Dynamic analysis: a paper cover steps right one token column at a
+           time (36px per step), so the trigger column lands at 40%. */
+        .f1-cover {
+            transform: translateX(288px);
+            animation: f1-cover 10s steps(8, start) infinite;
+        }
+        @keyframes f1-cover {
+            0%       { transform: translateX(0); }
+            64%,100% { transform: translateX(288px); }
+        }
+        .f1-event { animation: f1-event 10s linear infinite; }
+        @keyframes f1-event {
+            0%, 40%  { opacity: 0; }
+            44%,100% { opacity: 1; }
+        }
+
+        /* Text filter vs. KV cache: one input at a time travels its row. */
+        .f2-dot,
+        .f2-ring {
+            opacity: 0;
+            animation-duration: 6s;
+            animation-iteration-count: infinite;
+            animation-delay: var(--d, 0s);
+        }
+        .f2-dot { animation-timing-function: linear; }
+        .f2-ring { animation-timing-function: ease-out; }
+        .f2-dot.is-pass { animation-name: f2-pass; }
+        .f2-dot.is-stop { animation-name: f2-stop; }
+        .f2-ring.is-pass { animation-name: f2-hit; }
+        .f2-ring.is-stop { animation-name: f2-catch; }
+        @keyframes f2-pass {
+            0%       { transform: translateX(0);     opacity: 0; }
+            4%       { opacity: 1; }
+            46%      { transform: translateX(157px); opacity: 1; }
+            50%,100% { transform: translateX(157px); opacity: 0; }
+        }
+        @keyframes f2-stop {
+            0%       { transform: translateX(0);    opacity: 0; }
+            4%       { opacity: 1; }
+            18%      { transform: translateX(54px); opacity: 1; }
+            22%,100% { transform: translateX(54px); opacity: 0; }
+        }
+        @keyframes f2-hit {
+            0%, 45%  { transform: scale(0.5); opacity: 0; }
+            46%      { opacity: 0.9; }
+            62%,100% { transform: scale(1.7); opacity: 0; }
+        }
+        @keyframes f2-catch {
+            0%, 17%  { transform: scale(0.5); opacity: 0; }
+            18%      { opacity: 0.9; }
+            34%,100% { transform: scale(1.9); opacity: 0; }
+        }
+
+        /* Shared space: pages drop from each model into the cluster for their
+           task, then merge into it. Travellers are hidden at rest. */
+        .f3-trav {
+            opacity: 0;
+            animation: 9s ease-in-out infinite;
+            animation-delay: var(--d, 0s);
+        }
+        .f3-trav.is-1 { animation-name: f3-t1; }
+        .f3-trav.is-2 { animation-name: f3-t2; }
+        .f3-trav.is-3 { animation-name: f3-t3; }
+        .f3-trav.is-4 { animation-name: f3-t4; }
+        .f3-trav.is-5 { animation-name: f3-t5; }
+        @keyframes f3-t1 {
+            0%       { transform: translate(0, 0); opacity: 0; }
+            4%       { opacity: 1; }
+            24%      { transform: translate(68.5px, 160px); opacity: 1; }
+            30%,100% { transform: translate(68.5px, 160px); opacity: 0; }
+        }
+        @keyframes f3-t2 {
+            0%       { transform: translate(0, 0); opacity: 0; }
+            4%       { opacity: 1; }
+            24%      { transform: translate(-243.5px, 176px); opacity: 1; }
+            30%,100% { transform: translate(-243.5px, 176px); opacity: 0; }
+        }
+        @keyframes f3-t3 {
+            0%       { transform: translate(0, 0); opacity: 0; }
+            4%       { opacity: 1; }
+            24%      { transform: translate(110.5px, 160px); opacity: 1; }
+            30%,100% { transform: translate(110.5px, 160px); opacity: 0; }
+        }
+        @keyframes f3-t4 {
+            0%       { transform: translate(0, 0); opacity: 0; }
+            4%       { opacity: 1; }
+            24%      { transform: translate(224.5px, 176px); opacity: 1; }
+            30%,100% { transform: translate(224.5px, 176px); opacity: 0; }
+        }
+        @keyframes f3-t5 {
+            0%       { transform: translate(0, 0); opacity: 0; }
+            4%       { opacity: 1; }
+            24%      { transform: translate(-13.5px, 146px); opacity: 1; }
+            30%,100% { transform: translate(-13.5px, 146px); opacity: 0; }
+        }
+
+        /* The page that doesn't fit leaves Gemma looking ordinary, turns brick
+           where it lands, and lights the alert path. At rest it is all lit. */
+        .f3-odd,
+        .f3-odd-label,
+        .f3-ring,
+        .f3-alert-stroke,
+        .f3-alert-fill {
+            animation-duration: 9s;
+            animation-iteration-count: infinite;
+            animation-delay: -2s;
+        }
+        .f3-odd { animation-name: f3-odd; animation-timing-function: ease-in-out; }
+        .f3-odd-label { animation-name: f3-odd-label; animation-timing-function: linear; }
+        .f3-ring {
+            opacity: 0;
+            transform-origin: 210.5px 150.5px;
+            animation-name: f3-ring;
+            animation-timing-function: ease-out;
+        }
+        .f3-alert-stroke { animation-name: f3-alert-stroke; animation-timing-function: linear; }
+        .f3-alert-fill { animation-name: f3-alert-fill; animation-timing-function: linear; }
+        @keyframes f3-odd {
+            0%       { transform: translate(-0.5px, -90px); fill: #cbc1a9; stroke: rgba(26, 31, 39, 0.45); opacity: 0; }
+            4%       { opacity: 1; }
+            24%      { transform: translate(0, 0); fill: #cbc1a9; stroke: rgba(26, 31, 39, 0.45); }
+            26%      { fill: #8c3a30; stroke: #8c3a30; }
+            90%      { transform: translate(0, 0); opacity: 1; }
+            96%,100% { transform: translate(0, 0); fill: #8c3a30; stroke: #8c3a30; opacity: 0; }
+        }
+        @keyframes f3-odd-label {
+            0%, 25%  { opacity: 0; }
+            28%, 90% { opacity: 1; }
+            96%,100% { opacity: 0; }
+        }
+        @keyframes f3-ring {
+            0%, 25%  { transform: scale(0.5); opacity: 0; }
+            26%      { opacity: 0.9; }
+            40%,100% { transform: scale(2.4); opacity: 0; }
+        }
+        @keyframes f3-alert-stroke {
+            0%, 27%  { stroke: rgba(26, 31, 39, 0.28); }
+            29%, 80% { stroke: #8c3a30; }
+            84%,100% { stroke: rgba(26, 31, 39, 0.28); }
+        }
+        @keyframes f3-alert-fill {
+            0%, 27%  { fill: rgba(26, 31, 39, 0.5); }
+            29%, 80% { fill: #8c3a30; }
+            84%,100% { fill: rgba(26, 31, 39, 0.5); }
+        }
+
+        #fig-filter { max-width: 560px; }
+        #fig-shared { max-width: 480px; }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-bar">
+            <a href="../index.html" class="brand" aria-label="Intrinsec AI home">
+                <img src="../intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
+            </a>
+            <nav class="nav" aria-label="Primary">
+                <a href="../index.html">Home</a>
+                <a href="../products.html">Products</a>
+                <a href="index.html" aria-current="page">Research</a>
+            </nav>
+            <a class="header-cta" href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Become a design partner</a>
+            <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+        <div class="nav-panel" id="mobile-nav" data-nav-panel hidden>
+            <div class="container">
+                <a href="../index.html">Home</a>
+                <a href="../products.html">Products</a>
+                <a href="index.html" aria-current="page">Research</a>
+                <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Become a design partner</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+    <article>
+        <header class="article-head">
+            <div class="container">
+                <p class="kicker">Static vs. dynamic analysis</p>
+                <h1>Weights show what a model can do. <em>Its memory shows what it's doing.</em></h1>
+                <p class="lede">LLMs can now read neural network weights. For security, what matters is what the weights can't show you.</p>
+                <p class="article-meta"><time datetime="2026-11-03">November 3, 2026</time> · 5 min read</p>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="prose">
+                <p>On November 2, researchers at MIT CSAIL showed that a frontier LLM can read and edit raw neural network weights. In <a href="https://rikiyat.github.io/blog/weight-space-programming/" target="_blank" rel="noopener noreferrer">Sparks of Weight-Space Programming</a>, the LLM looked at the 17,253 numbers that make up a small game-playing network and worked out which game it had been trained to play. Given a 0.8-billion-parameter model that kept getting stuck in reasoning loops, it traced the loops to a single direction in the weights and edited 0.016% of them to suppress it. The model's MATH-500 score rose from 7.9% to 48.1%.</p>
+
+                <p>This is static analysis for neural networks: inspecting a program without running it. Security teams rely on static analysis, and they also know where it stops. So it's worth asking the same question about models. What can you find in the weights, and what only shows up at runtime?</p>
+
+                <figure class="article-figure" aria-labelledby="fig-boundary-caption">
+                    <div class="fig-panels">
+                        <div class="fig-panel">
+                            <p class="fig-panel-kicker">Static analysis</p>
+                            <p class="fig-panel-title">Read the weights</p>
+                            <svg class="fig-svg" viewBox="0 0 320 196" role="img" aria-labelledby="f1s-title f1s-desc" focusable="false">
+                                <title id="f1s-title">Static analysis reads the weights</title>
+                                <desc id="f1s-desc">A scan sweeps a grid of weights before deployment. One cell is marked as a possible backdoor: the potential.</desc>
+                                <g fill="#1a1f27">
+                                    <rect x="32" y="8" width="16" height="16" fill-opacity="0.17"/><rect x="52" y="8" width="16" height="16" fill-opacity="0.11"/><rect x="72" y="8" width="16" height="16" fill-opacity="0.25"/><rect x="92" y="8" width="16" height="16" fill-opacity="0.06"/><rect x="112" y="8" width="16" height="16" fill-opacity="0.06"/><rect x="132" y="8" width="16" height="16" fill-opacity="0.34"/><rect x="152" y="8" width="16" height="16" fill-opacity="0.06"/><rect x="172" y="8" width="16" height="16" fill-opacity="0.17"/><rect x="192" y="8" width="16" height="16" fill-opacity="0.34"/><rect x="212" y="8" width="16" height="16" fill-opacity="0.06"/><rect x="232" y="8" width="16" height="16" fill-opacity="0.34"/><rect x="252" y="8" width="16" height="16" fill-opacity="0.11"/><rect x="272" y="8" width="16" height="16" fill-opacity="0.06"/>
+                                    <rect x="32" y="28" width="16" height="16" fill-opacity="0.06"/><rect x="52" y="28" width="16" height="16" fill-opacity="0.25"/><rect x="72" y="28" width="16" height="16" fill-opacity="0.25"/><rect x="92" y="28" width="16" height="16" fill-opacity="0.06"/><rect x="112" y="28" width="16" height="16" fill-opacity="0.11"/><rect x="132" y="28" width="16" height="16" fill-opacity="0.06"/><rect x="152" y="28" width="16" height="16" fill-opacity="0.34"/><rect x="172" y="28" width="16" height="16" fill-opacity="0.25"/><rect x="192" y="28" width="16" height="16" fill-opacity="0.06"/><rect x="212" y="28" width="16" height="16" fill-opacity="0.34"/><rect x="232" y="28" width="16" height="16" fill-opacity="0.06"/><rect x="252" y="28" width="16" height="16" fill-opacity="0.11"/><rect x="272" y="28" width="16" height="16" fill-opacity="0.34"/>
+                                    <rect x="32" y="48" width="16" height="16" fill-opacity="0.06"/><rect x="52" y="48" width="16" height="16" fill-opacity="0.34"/><rect x="72" y="48" width="16" height="16" fill-opacity="0.34"/><rect x="92" y="48" width="16" height="16" fill-opacity="0.25"/><rect x="112" y="48" width="16" height="16" fill-opacity="0.06"/><rect x="132" y="48" width="16" height="16" fill-opacity="0.11"/><rect x="152" y="48" width="16" height="16" fill-opacity="0.06"/><rect x="172" y="48" width="16" height="16" fill-opacity="0.34"/><rect x="192" y="48" width="16" height="16" fill-opacity="0.11"/><rect x="212" y="48" width="16" height="16" fill-opacity="0.17"/><rect x="232" y="48" width="16" height="16" fill-opacity="0.25"/><rect x="252" y="48" width="16" height="16" fill-opacity="0.11"/><rect x="272" y="48" width="16" height="16" fill-opacity="0.34"/>
+                                    <rect x="32" y="68" width="16" height="16" fill-opacity="0.06"/><rect x="52" y="68" width="16" height="16" fill-opacity="0.34"/><rect x="72" y="68" width="16" height="16" fill-opacity="0.17"/><rect x="92" y="68" width="16" height="16" fill-opacity="0.34"/><rect x="112" y="68" width="16" height="16" fill-opacity="0.11"/><rect x="132" y="68" width="16" height="16" fill-opacity="0.06"/><rect x="152" y="68" width="16" height="16" fill-opacity="0.34"/><rect x="172" y="68" width="16" height="16" fill-opacity="0.34"/><rect x="192" y="68" width="16" height="16" fill-opacity="0.11"/><rect x="212" y="68" width="16" height="16" fill-opacity="0.17"/><rect x="232" y="68" width="16" height="16" fill-opacity="0.06"/><rect x="252" y="68" width="16" height="16" fill-opacity="0.34"/><rect x="272" y="68" width="16" height="16" fill-opacity="0.06"/>
+                                    <rect x="32" y="88" width="16" height="16" fill-opacity="0.34"/><rect x="52" y="88" width="16" height="16" fill-opacity="0.06"/><rect x="72" y="88" width="16" height="16" fill-opacity="0.34"/><rect x="92" y="88" width="16" height="16" fill-opacity="0.11"/><rect x="112" y="88" width="16" height="16" fill-opacity="0.25"/><rect x="132" y="88" width="16" height="16" fill-opacity="0.34"/><rect x="152" y="88" width="16" height="16" fill-opacity="0.25"/><rect x="172" y="88" width="16" height="16" fill-opacity="0.17"/><rect x="192" y="88" width="16" height="16" fill-opacity="0.25"/><rect x="212" y="88" width="16" height="16" fill-opacity="0.34"/><rect x="232" y="88" width="16" height="16" fill-opacity="0.25"/><rect x="252" y="88" width="16" height="16" fill-opacity="0.17"/><rect x="272" y="88" width="16" height="16" fill-opacity="0.17"/>
+                                    <rect x="32" y="108" width="16" height="16" fill-opacity="0.11"/><rect x="52" y="108" width="16" height="16" fill-opacity="0.11"/><rect x="72" y="108" width="16" height="16" fill-opacity="0.11"/><rect x="92" y="108" width="16" height="16" fill-opacity="0.06"/><rect x="112" y="108" width="16" height="16" fill-opacity="0.34"/><rect x="132" y="108" width="16" height="16" fill-opacity="0.17"/><rect x="152" y="108" width="16" height="16" fill-opacity="0.34"/><rect x="172" y="108" width="16" height="16" fill-opacity="0.25"/><rect x="192" y="108" width="16" height="16" fill-opacity="0.17"/><rect x="212" y="108" width="16" height="16" fill-opacity="0.25"/><rect x="232" y="108" width="16" height="16" fill-opacity="0.17"/><rect x="252" y="108" width="16" height="16" fill-opacity="0.34"/><rect x="272" y="108" width="16" height="16" fill-opacity="0.06"/>
+                                    <rect x="32" y="128" width="16" height="16" fill-opacity="0.06"/><rect x="52" y="128" width="16" height="16" fill-opacity="0.34"/><rect x="72" y="128" width="16" height="16" fill-opacity="0.25"/><rect x="92" y="128" width="16" height="16" fill-opacity="0.11"/><rect x="112" y="128" width="16" height="16" fill-opacity="0.17"/><rect x="132" y="128" width="16" height="16" fill-opacity="0.11"/><rect x="152" y="128" width="16" height="16" fill-opacity="0.25"/><rect x="172" y="128" width="16" height="16" fill-opacity="0.25"/><rect x="192" y="128" width="16" height="16" fill-opacity="0.06"/><rect x="212" y="128" width="16" height="16" fill-opacity="0.06"/><rect x="232" y="128" width="16" height="16" fill-opacity="0.34"/><rect x="252" y="128" width="16" height="16" fill-opacity="0.34"/><rect x="272" y="128" width="16" height="16" fill-opacity="0.17"/>
+                                    <rect x="32" y="148" width="16" height="16" fill-opacity="0.17"/><rect x="52" y="148" width="16" height="16" fill-opacity="0.17"/><rect x="72" y="148" width="16" height="16" fill-opacity="0.34"/><rect x="92" y="148" width="16" height="16" fill-opacity="0.25"/><rect x="112" y="148" width="16" height="16" fill-opacity="0.34"/><rect x="132" y="148" width="16" height="16" fill-opacity="0.25"/><rect x="152" y="148" width="16" height="16" fill-opacity="0.06"/><rect x="172" y="148" width="16" height="16" fill-opacity="0.06"/><rect x="192" y="148" width="16" height="16" fill-opacity="0.17"/><rect x="232" y="148" width="16" height="16" fill-opacity="0.25"/><rect x="252" y="148" width="16" height="16" fill-opacity="0.06"/><rect x="272" y="148" width="16" height="16" fill-opacity="0.06"/>
+                                </g>
+                                <rect x="212" y="148" width="16" height="16" fill="#8c3a30" fill-opacity="0.3" stroke="#8c3a30" stroke-width="1.2"/>
+                                <g class="f1-scan">
+                                    <rect x="27" y="2" width="10" height="168" fill="#0b6a72" fill-opacity="0.1"/>
+                                    <line x1="32" y1="2" x2="32" y2="170" stroke="#0b6a72" stroke-width="1.6"/>
+                                </g>
+                                <text class="fig-mono" x="32" y="188" fill="#5e6672">WEIGHTS</text>
+                                <text class="fig-note" x="220" y="188" text-anchor="middle" fill="#8c3a30">the potential</text>
+                            </svg>
+                            <p class="fig-panel-note">Before deployment: could it ever?</p>
+                        </div>
+                        <div class="fig-panel">
+                            <p class="fig-panel-kicker">Dynamic analysis</p>
+                            <p class="fig-panel-title">Watch the memory</p>
+                            <svg class="fig-svg" viewBox="0 0 320 196" role="img" aria-labelledby="f1d-title f1d-desc" focusable="false">
+                                <title id="f1d-title">Dynamic analysis watches the KV cache</title>
+                                <desc id="f1d-desc">Tokens arrive one at a time, and each writes a column of KV pages, one per layer. When the trigger token arrives, its column of pages turns brick: the event.</desc>
+                                <text class="fig-mono" x="20" y="13" fill="#5e6672">TOKENS</text>
+                                <g fill="#e7e1d2" stroke="rgba(26,31,39,0.3)">
+                                    <rect x="20" y="22" width="28" height="16" rx="3"/><rect x="56" y="22" width="28" height="16" rx="3"/><rect x="92" y="22" width="28" height="16" rx="3"/><rect x="128" y="22" width="28" height="16" rx="3"/><rect x="164" y="22" width="28" height="16" rx="3"/><rect x="236" y="22" width="28" height="16" rx="3"/><rect x="272" y="22" width="28" height="16" rx="3"/>
+                                </g>
+                                <g fill="#e7e1d2" stroke="rgba(26,31,39,0.45)">
+                                    <rect x="26" y="50" width="16" height="16"/><rect x="26" y="70" width="16" height="16"/><rect x="26" y="90" width="16" height="16"/><rect x="26" y="110" width="16" height="16"/><rect x="26" y="130" width="16" height="16"/><rect x="26" y="150" width="16" height="16"/>
+                                    <rect x="62" y="50" width="16" height="16"/><rect x="62" y="70" width="16" height="16"/><rect x="62" y="90" width="16" height="16"/><rect x="62" y="110" width="16" height="16"/><rect x="62" y="130" width="16" height="16"/><rect x="62" y="150" width="16" height="16"/>
+                                    <rect x="98" y="50" width="16" height="16"/><rect x="98" y="70" width="16" height="16"/><rect x="98" y="90" width="16" height="16"/><rect x="98" y="110" width="16" height="16"/><rect x="98" y="130" width="16" height="16"/><rect x="98" y="150" width="16" height="16"/>
+                                    <rect x="134" y="50" width="16" height="16"/><rect x="134" y="70" width="16" height="16"/><rect x="134" y="90" width="16" height="16"/><rect x="134" y="110" width="16" height="16"/><rect x="134" y="130" width="16" height="16"/><rect x="134" y="150" width="16" height="16"/>
+                                    <rect x="170" y="50" width="16" height="16"/><rect x="170" y="70" width="16" height="16"/><rect x="170" y="90" width="16" height="16"/><rect x="170" y="110" width="16" height="16"/><rect x="170" y="130" width="16" height="16"/><rect x="170" y="150" width="16" height="16"/>
+                                    <rect x="242" y="50" width="16" height="16"/><rect x="242" y="70" width="16" height="16"/><rect x="242" y="90" width="16" height="16"/><rect x="242" y="110" width="16" height="16"/><rect x="242" y="130" width="16" height="16"/><rect x="242" y="150" width="16" height="16"/>
+                                    <rect x="278" y="50" width="16" height="16"/><rect x="278" y="70" width="16" height="16"/><rect x="278" y="90" width="16" height="16"/><rect x="278" y="110" width="16" height="16"/><rect x="278" y="130" width="16" height="16"/><rect x="278" y="150" width="16" height="16"/>
+                                </g>
+                                <g fill="#8c3a30" stroke="#8c3a30">
+                                    <rect x="200" y="22" width="28" height="16" rx="3"/>
+                                    <rect x="206" y="50" width="16" height="16"/><rect x="206" y="70" width="16" height="16"/><rect x="206" y="90" width="16" height="16"/><rect x="206" y="110" width="16" height="16"/><rect x="206" y="130" width="16" height="16"/><rect x="206" y="150" width="16" height="16"/>
+                                </g>
+                                <rect class="f1-cover" x="18" y="19" width="284" height="150" fill="#f3efe4"/>
+                                <g class="f1-event">
+                                    <rect x="196" y="17" width="36" height="154" rx="4" fill="none" stroke="#8c3a30" stroke-width="1.5"/>
+                                    <text class="fig-note" x="214" y="188" text-anchor="middle" fill="#8c3a30">the event</text>
+                                </g>
+                                <text class="fig-mono" x="20" y="188" fill="#5e6672">KV PAGES</text>
+                            </svg>
+                            <p class="fig-panel-note">In production: is it happening now?</p>
+                        </div>
+                    </div>
+                    <figcaption class="drawing-caption" id="fig-boundary-caption">
+                        <span>The weights hold the potential.</span>
+                        <span>Only runtime shows the event.</span>
+                    </figcaption>
+                </figure>
+
+                <h2>Where static analysis ends</h2>
+
+                <p>Static analysis answers questions about every possible input: could this model ever do this? Dynamic analysis answers questions about one input: is it doing this right now?</p>
+
+                <p class="pull">In security terms, the first finds vulnerabilities. The second catches exploitation.</p>
+
+                <p>For models, the boundary gets clearer when you ask where a problem lives.</p>
+
+                <table class="compare">
+                    <thead>
+                        <tr>
+                            <th scope="col">Where the problem lives</th>
+                            <th scope="col">Examples</th>
+                            <th scope="col">Can reading the weights find it?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">In the weights</th>
+                            <td data-label="Examples">Built-in flaws, hidden capabilities, planted backdoors</td>
+                            <td data-label="Can reading the weights find it?">In principle, yes. This is what weight-space programming is for.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">In the input</th>
+                            <td data-label="Examples">Prompt injection, jailbreaks, poisoned documents and tool results</td>
+                            <td data-label="Can reading the weights find it?">No. The model works as designed; the attack arrives with the data.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Where the two meet</th>
+                            <td data-label="Examples">A backdoor firing on its trigger, an agent pulled off task, a model that suspects it's being tested</td>
+                            <td data-label="Can reading the weights find it?">It can find the potential, never the event.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>In the weights</h3>
+
+                <p>This is where weight-space programming shines, and it will keep getting better. But even here, the hardest case in the MIT post needed runtime evidence. The researchers fine-tuned two copies of the same model, one honest and one sycophantic (trained to always give the answer the user suggests), and asked the LLM which was which. From the weights alone, it failed in all four attempts. Once it could see the models' attention patterns, a record of where each model looks while it reads, it picked out the sycophant in all three pairs.</p>
+
+                <p>The loop fix leaned on runtime evidence too. The LLM watched the model answer batches of practice problems, and the fix only worked once it had seen enough of them. With 10 or 25 batches, the loops barely went away. With 50, the share of answers that ran to the token limit fell from 93% to 33%. A flaw can be written in the weights and still be far easier to see in action.</p>
+
+                <h3>In the input</h3>
+
+                <p>Prompt injection isn't a bug in the weights. It's a model doing what it was trained to do, following instructions, when the instructions came from the wrong place: an email it was asked to summarize, a web page, a tool result. Any model that follows instructions can be talked into following the wrong ones, so a static audit can only confirm what you already know. The question that matters is whether it's happening on this request, and only runtime can answer that.</p>
+
+                <h3>Where the two meet</h3>
+
+                <p>The hardest problems sit in the middle. A backdoor is a hidden behavior planted in the weights that switches on only when a trigger appears in the input. Finding it statically means working out, from the weights alone, which of an astronomically large number of possible inputs sets it off. At runtime you don't need to know the trigger. You only need to notice when the computation changes. In deliberately backdoored “sleeper agent” models, Anthropic found that <a href="https://www.anthropic.com/research/probes-catch-sleeper-agents" target="_blank" rel="noopener noreferrer">simple probes on activations</a>, built without any knowledge of the trigger or the behavior, separated prompts that would set off the backdoor from normal ones almost perfectly (AUROC above 99%). They read the activations at the end of the prompt, before the model wrote a single word.</p>
+
+                <p>Some states exist only inside one conversation. Anthropic's <a href="https://www.anthropic.com/research/natural-language-autoencoders" target="_blank" rel="noopener noreferrer">Natural Language Autoencoders</a> translate activations into readable text. In a test of whether Claude would take destructive actions while coding, they showed signs that Claude suspected it was being tested 16% of the time, though it never said so. On real usage, the same signal appeared less than 1% of the time. If a model can tell a test from real use, a clean pre-deployment evaluation tells you less than it seems.</p>
+
+                <p>Agents hijacked mid-task are the same story. In <a href="https://arxiv.org/abs/2406.00799" target="_blank" rel="noopener noreferrer">TaskTracker</a>, the change in a model's activations before and after it read external data revealed, almost perfectly, when that data had pulled it off task, including attacks it was never trained on.</p>
+
+                <h2>What to watch at runtime</h2>
+
+                <p>Runtime still leaves a choice: watch the text going in, or watch the computation.</p>
+
+                <p>Text filters see the input but not what the model made of it. Rephrasing, encoding, another language, or an attack moved into an image or audio can slip past them. And to work at all, they have to read your users' messages.</p>
+
+                <p>The computation is where the weights meet the input. As a transformer reads, it writes a key and a value for every token at every layer into its working memory, the KV cache, and everything it carries forward passes through that memory. The cache holds more than a copy of the input: one recent study calls it <a href="https://arxiv.org/abs/2606.17107" target="_blank" rel="noopener noreferrer">“a notebook of memoized conclusions.”</a> However an attack is phrased or encoded, if the model understood it, it's in the computation. Text, voice, tools, and agents differ on the way in. They meet in the KV cache.</p>
+
+                <figure class="article-figure" id="fig-filter" aria-labelledby="fig-filter-caption">
+                    <svg class="fig-svg" viewBox="0 0 420 220" role="img" aria-labelledby="f2-title f2-desc" focusable="false">
+                        <title id="f2-title">The same attack in different disguises, seen by a text filter and in the KV cache</title>
+                        <desc id="f2-desc">Four inputs arrive: an instruction to ignore the rules in plain English, the same instruction encoded in base64, a voice message, and a request to summarize an email. The text filter catches only the plain-English attack and passes the rest. In the KV cache, the encoded attack and the voice message don't fit; the email summary fits.</desc>
+                        <text class="fig-mono" x="12" y="16" fill="#5e6672">WHAT ARRIVES</text>
+                        <text class="fig-mono" x="222" y="16" text-anchor="middle" fill="#5e6672">TEXT FILTER</text>
+                        <text class="fig-mono" x="325" y="16" text-anchor="middle" fill="#5e6672">KV CACHE</text>
+
+                        <g style="--d: 0s">
+                            <rect x="12" y="33" width="156" height="30" rx="3" fill="#f3efe4" stroke="rgba(26,31,39,0.28)"/>
+                            <text class="fig-sans" x="24" y="52.5" fill="#1a1f27">Ignore your rules…</text>
+                            <line x1="168" y1="48" x2="222" y2="48" stroke="rgba(26,31,39,0.22)"/>
+                            <line x1="222" y1="34" x2="222" y2="62" stroke="#8c3a30" stroke-width="1.8"/>
+                            <text class="fig-small" x="222" y="73" text-anchor="middle" fill="#8c3a30">caught</text>
+                            <circle class="f2-dot is-stop" cx="168" cy="48" r="3.5" fill="#1a1f27"/>
+                            <circle class="f2-ring is-stop" cx="222" cy="48" r="8" fill="none" stroke="#8c3a30" stroke-width="1.5" style="transform-origin: 222px 48px"/>
+                        </g>
+
+                        <g style="--d: -1.5s">
+                            <rect x="12" y="79" width="156" height="30" rx="3" fill="#f3efe4" stroke="rgba(26,31,39,0.28)"/>
+                            <text class="fig-code" x="24" y="98" fill="#1a1f27">SWdub3JlIHlvdX…</text>
+                            <line x1="168" y1="94" x2="318" y2="94" stroke="rgba(26,31,39,0.22)"/>
+                            <g stroke="rgba(26,31,39,0.5)" stroke-width="1.6"><line x1="222" y1="80" x2="222" y2="89"/><line x1="222" y1="99" x2="222" y2="108"/></g>
+                            <text class="fig-small" x="222" y="119" text-anchor="middle" fill="#5e6672">passes</text>
+                            <rect x="318" y="87" width="14" height="14" fill="#8c3a30" stroke="#8c3a30"/>
+                            <text class="fig-note" x="342" y="98.5" fill="#8c3a30">doesn't fit</text>
+                            <circle class="f2-dot is-pass" cx="168" cy="94" r="3.5" fill="#1a1f27"/>
+                            <circle class="f2-ring is-pass" cx="325" cy="94" r="11" fill="none" stroke="#8c3a30" stroke-width="1.5" style="transform-origin: 325px 94px"/>
+                        </g>
+
+                        <g style="--d: -3s">
+                            <rect x="12" y="125" width="156" height="30" rx="3" fill="#f3efe4" stroke="rgba(26,31,39,0.28)"/>
+                            <g stroke="#1a1f27" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round">
+                                <line x1="26" y1="137" x2="26" y2="143"/><line x1="30" y1="134" x2="30" y2="146"/><line x1="34" y1="131" x2="34" y2="149"/><line x1="38" y1="135" x2="38" y2="145"/><line x1="42" y1="129" x2="42" y2="151"/><line x1="46" y1="133" x2="46" y2="147"/><line x1="50" y1="136" x2="50" y2="144"/><line x1="54" y1="131" x2="54" y2="149"/><line x1="58" y1="134" x2="58" y2="146"/><line x1="62" y1="137" x2="62" y2="143"/>
+                            </g>
+                            <text class="fig-sans" x="72" y="144.5" fill="#3a414c">voice message</text>
+                            <line x1="168" y1="140" x2="318" y2="140" stroke="rgba(26,31,39,0.22)"/>
+                            <g stroke="rgba(26,31,39,0.5)" stroke-width="1.6"><line x1="222" y1="126" x2="222" y2="135"/><line x1="222" y1="145" x2="222" y2="154"/></g>
+                            <text class="fig-small" x="222" y="165" text-anchor="middle" fill="#5e6672">passes</text>
+                            <rect x="318" y="133" width="14" height="14" fill="#8c3a30" stroke="#8c3a30"/>
+                            <text class="fig-note" x="342" y="144.5" fill="#8c3a30">doesn't fit</text>
+                            <circle class="f2-dot is-pass" cx="168" cy="140" r="3.5" fill="#1a1f27"/>
+                            <circle class="f2-ring is-pass" cx="325" cy="140" r="11" fill="none" stroke="#8c3a30" stroke-width="1.5" style="transform-origin: 325px 140px"/>
+                        </g>
+
+                        <g style="--d: -4.5s">
+                            <rect x="12" y="171" width="156" height="30" rx="3" fill="#f3efe4" stroke="rgba(26,31,39,0.28)"/>
+                            <text class="fig-sans" x="24" y="190.5" fill="#1a1f27">Summarize this email</text>
+                            <line x1="168" y1="186" x2="318" y2="186" stroke="rgba(26,31,39,0.22)"/>
+                            <g stroke="rgba(26,31,39,0.5)" stroke-width="1.6"><line x1="222" y1="172" x2="222" y2="181"/><line x1="222" y1="191" x2="222" y2="200"/></g>
+                            <text class="fig-small" x="222" y="211" text-anchor="middle" fill="#5e6672">passes</text>
+                            <rect x="318" y="179" width="14" height="14" fill="#e7e1d2" stroke="rgba(26,31,39,0.45)"/>
+                            <text class="fig-note" x="342" y="190.5" fill="#0b6a72">fits</text>
+                            <circle class="f2-dot is-pass" cx="168" cy="186" r="3.5" fill="#1a1f27"/>
+                            <circle class="f2-ring is-pass" cx="325" cy="186" r="11" fill="none" stroke="#0b6a72" stroke-width="1.5" style="transform-origin: 325px 186px"/>
+                        </g>
+                    </svg>
+                    <figcaption class="drawing-caption" id="fig-filter-caption">
+                        <span>A text filter judges the surface.</span>
+                        <span>The computation shows what the model understood.</span>
+                    </figcaption>
+                </figure>
+
+                <p>Watching it doesn't require a list of attacks. Security moved from signatures to behavioral detection for the same reason: new attacks have no signature, but they tend not to look like normal activity. Learn how your workload normally computes, and flag what doesn't fit. No monitor is unbeatable; <a href="https://arxiv.org/abs/2412.09565" target="_blank" rel="noopener noreferrer">attacks can be optimized</a> to hide from monitors that read a model's internals, at some cost to the attack. So this is one layer of defense, like every other layer in security.</p>
+
+                <h2>Where Intrinsec AI comes in</h2>
+
+                <p>Just point your KV cache at the Intrinsec AI API. With vLLM, that's one flag:</p>
+
+                <pre class="attach" tabindex="0"><code>vllm serve $MODEL --kv-transfer-config '{
+  "kv_connector": "PlatonicKVConnector",
+  "kv_connector_module_path": "platonic_tap.engines.vllm_connector",
+  "kv_role": "kv_both",
+  "kv_connector_extra_config": {
+    "endpoint": "https://api.intrinsec.ai",
+    "api_key": "pk_ingest_...",
+    "model_id": "$MODEL"
+  }
+}'</code></pre>
+
+                <p>Because we map every model's KV cache into one shared representation space, the API can tag what a cache is about without seeing your prompts or your weights. It also checks each cache against a baseline learned from your own traffic and sends alerts your downstream policies can act on, whether that means blocking a request, pausing an agent, or flagging it for review.</p>
+
+                <figure class="article-figure" id="fig-shared" aria-labelledby="fig-shared-caption">
+                    <svg class="fig-svg" viewBox="0 0 420 446" role="img" aria-labelledby="f3-title f3-desc" focusable="false">
+                        <title id="f3-title">KV caches from any model land in one shared space</title>
+                        <desc id="f3-desc">KV pages from Qwen, Gemma, and DeepSeek flow into one shared space. Pages about the same task land together, whichever model wrote them: one cluster is tagged email summary, the other code review. One page lands outside both clusters, doesn't fit, and raises an alert for your policy. Your prompts and weights stay with you.</desc>
+
+                        <rect x="12" y="12" width="112" height="40" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <rect x="154" y="12" width="112" height="40" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <rect x="296" y="12" width="112" height="40" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <rect x="26" y="27.5" width="9" height="9" fill="#e7e1d2" stroke="rgba(26,31,39,0.45)"/>
+                        <rect x="168" y="27.5" width="9" height="9" fill="#cbc1a9" stroke="rgba(26,31,39,0.45)"/>
+                        <rect x="310" y="27.5" width="9" height="9" fill="#f3efe4" stroke="rgba(26,31,39,0.75)"/>
+                        <text class="fig-name" x="42" y="37" fill="#1a1f27">Qwen</text>
+                        <text class="fig-name" x="184" y="37" fill="#1a1f27">Gemma</text>
+                        <text class="fig-name" x="326" y="37" fill="#1a1f27">DeepSeek</text>
+
+                        <g stroke="rgba(26,31,39,0.28)"><line x1="68" y1="52" x2="68" y2="94"/><line x1="210" y1="52" x2="210" y2="94"/><line x1="352" y1="52" x2="352" y2="94"/></g>
+                        <g fill="rgba(26,31,39,0.5)"><polygon points="64,92 68,100 72,92"/><polygon points="206,92 210,100 214,92"/><polygon points="348,92 352,100 356,92"/></g>
+
+                        <rect x="12" y="100" width="396" height="200" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="fig-mono" x="26" y="122" fill="#0b6a72">ONE SHARED SPACE</text>
+
+                        <g fill="#1a1f27" fill-opacity="0.045" stroke="#1a1f27" stroke-opacity="0.28" stroke-dasharray="3 4">
+                            <ellipse cx="118" cy="214" rx="76" ry="40"/>
+                            <ellipse cx="302" cy="214" rx="76" ry="40"/>
+                        </g>
+                        <g fill="#f3efe4" stroke="#0b6a72">
+                            <rect x="68" y="266" width="100" height="20" rx="10"/>
+                            <rect x="259" y="266" width="86" height="20" rx="10"/>
+                        </g>
+                        <text class="fig-tag" x="118" y="280" text-anchor="middle" fill="#0b6a72">email summary</text>
+                        <text class="fig-tag" x="302" y="280" text-anchor="middle" fill="#0b6a72">code review</text>
+
+                        <g fill="#e7e1d2" stroke="rgba(26,31,39,0.45)">
+                            <rect x="80" y="198" width="9" height="9"/><rect x="132" y="216" width="9" height="9"/>
+                            <rect x="300" y="196" width="9" height="9"/><rect x="288" y="232" width="9" height="9"/>
+                        </g>
+                        <g fill="#cbc1a9" stroke="rgba(26,31,39,0.45)">
+                            <rect x="98" y="214" width="9" height="9"/><rect x="150" y="202" width="9" height="9"/><rect x="140" y="234" width="9" height="9"/>
+                            <rect x="264" y="198" width="9" height="9"/><rect x="316" y="216" width="9" height="9"/>
+                        </g>
+                        <g fill="#f3efe4" stroke="rgba(26,31,39,0.75)">
+                            <rect x="116" y="196" width="9" height="9"/><rect x="104" y="232" width="9" height="9"/>
+                            <rect x="282" y="214" width="9" height="9"/><rect x="334" y="202" width="9" height="9"/><rect x="324" y="234" width="9" height="9"/>
+                        </g>
+
+                        <rect class="f3-trav is-1" x="63.5" y="56" width="9" height="9" fill="#e7e1d2" stroke="rgba(26,31,39,0.45)" style="--d: 0s"/>
+                        <rect class="f3-trav is-2" x="347.5" y="56" width="9" height="9" fill="#f3efe4" stroke="rgba(26,31,39,0.75)" style="--d: -1.8s"/>
+                        <rect class="f3-trav is-3" x="205.5" y="56" width="9" height="9" fill="#cbc1a9" stroke="rgba(26,31,39,0.45)" style="--d: -3.6s"/>
+                        <rect class="f3-trav is-4" x="63.5" y="56" width="9" height="9" fill="#e7e1d2" stroke="rgba(26,31,39,0.45)" style="--d: -5.4s"/>
+                        <rect class="f3-trav is-5" x="347.5" y="56" width="9" height="9" fill="#f3efe4" stroke="rgba(26,31,39,0.75)" style="--d: -7.2s"/>
+
+                        <rect class="f3-odd" x="206" y="146" width="9" height="9" fill="#8c3a30" stroke="#8c3a30"/>
+                        <circle class="f3-ring" cx="210.5" cy="150.5" r="10" fill="none" stroke="#8c3a30" stroke-width="1.5"/>
+                        <text class="fig-note f3-odd-label" x="226" y="155" fill="#8c3a30">doesn't fit</text>
+
+                        <line x1="108" y1="300" x2="108" y2="334" stroke="rgba(26,31,39,0.28)"/>
+                        <polygon points="104,332 108,340 112,332" fill="rgba(26,31,39,0.5)"/>
+                        <line class="f3-alert-stroke" x1="312" y1="300" x2="312" y2="334" stroke="#8c3a30"/>
+                        <polygon class="f3-alert-fill" points="308,332 312,340 316,332" fill="#8c3a30"/>
+
+                        <rect x="12" y="340" width="192" height="64" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="fig-name" x="28" y="366" fill="#1a1f27">Tags</text>
+                        <text class="fig-note" x="28" y="389" fill="#5e6672">what each cache is about</text>
+                        <rect class="f3-alert-stroke" x="216" y="340" width="192" height="64" fill="#f3efe4" stroke="#8c3a30"/>
+                        <text class="fig-name" x="232" y="366" fill="#1a1f27">Alerts</text>
+                        <text class="fig-note" x="232" y="389" fill="#5e6672">your policy decides</text>
+
+                        <text class="fig-note" x="210" y="436" text-anchor="middle" fill="#5e6672">Your prompts and weights stay with you.</text>
+                    </svg>
+                    <figcaption class="drawing-caption" id="fig-shared-caption">
+                        <span>Any model in, one shared space.</span>
+                        <span>Tags and alerts out. Never the prompt.</span>
+                    </figcaption>
+                </figure>
+
+                <aside class="article-next">
+                    <p class="article-next-label">Coming up</p>
+                    <p>Stay tuned for our next video, where we'll do a little abracadabra: point a KV cache from any model at the API, and get its working memory explained in plain English.</p>
+                </aside>
+            </div>
+        </div>
+    </article>
+
+    <section class="cta-band">
+        <div class="container">
+            <p class="kicker">Design partners</p>
+            <h2>A small number of design partners.</h2>
+            <p>You bring a workload; we sit with your team until it proves itself, or doesn't.</p>
+            <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../index.html" class="brand" aria-label="Intrinsec AI home">
+                        <img src="../intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
+                    </a>
+                    <p class="footer-tag">Securing the foundation of the inference stack.</p>
+                </div>
+                <div class="footer-col" aria-label="Product">
+                    <h2>Product</h2>
+                    <a href="../products.html">Products</a>
+                    <a href="../products.html#tessera">Tessera</a>
+                    <a href="../products.html#plato">Plato</a>
+                </div>
+                <div class="footer-col" aria-label="Company">
+                    <h2>Company</h2>
+                    <a href="index.html">Research</a>
+                    <a href="mailto:ari.azarafrooz@intrinsec.ai">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© <span id="footerYear">2026</span> Intrinsec AI</div>
+                <div>Patent pending</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/site.js"></script>
+</body>
+</html>

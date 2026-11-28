@@ -267,7 +267,12 @@
                 <li>Inference gateways</li>
                 <li>On-prem or cloud</li>
             </ul>
-            <pre class="attach" tabindex="0"><code>vllm serve $MODEL --kv-transfer-config '{
+            <div class="attach-tabs" data-tabs>
+                <div class="attach-tablist" role="tablist" aria-label="Inference engine">
+                    <button type="button" role="tab" id="attach-tab-vllm" aria-controls="attach-vllm" aria-selected="true">vLLM</button>
+                    <button type="button" role="tab" id="attach-tab-sglang" aria-controls="attach-sglang" aria-selected="false" tabindex="-1">SGLang</button>
+                </div>
+                <pre class="attach" id="attach-vllm" role="tabpanel" aria-labelledby="attach-tab-vllm" tabindex="0"><code>vllm serve $MODEL --kv-transfer-config '{
   "kv_connector": "PlatonicKVConnector",
   "kv_connector_module_path": "platonic_tap.engines.vllm_connector",
   "kv_role": "kv_both",
@@ -277,6 +282,12 @@
     "model_id": "$MODEL"
   }
 }'</code></pre>
+                <pre class="attach" id="attach-sglang" role="tabpanel" aria-labelledby="attach-tab-sglang" tabindex="0" hidden><code>PLATONIC_TAP_CONFIG='{
+  "endpoint": "https://api.intrinsec.ai",
+  "api_key": "pk_ingest_...",
+  "model_id": "$MODEL"
+}' python -m sglang.launch_server --model-path $MODEL</code></pre>
+            </div>
             <div class="tap-note">
                 <p class="tap-note-label">The alert rides along</p>
                 <svg class="tap-note-art" viewBox="0 0 410 72" role="img" aria-label="An alert riding on a tool call and on the policy decision that follows" focusable="false">

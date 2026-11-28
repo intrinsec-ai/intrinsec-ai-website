@@ -918,6 +918,32 @@ pre.attach {
     -webkit-overflow-scrolling: touch;
 }
 
+/* One attach command per engine, switched by tabs (js/site.js). */
+.attach-tabs { margin-top: 28px; }
+.attach-tabs pre.attach { margin-top: 0; }
+/* pre.attach sets display, which would otherwise override [hidden]. */
+.attach-tabs pre.attach[hidden] { display: none; }
+.attach-tablist { display: flex; }
+.attach-tablist [role="tab"] {
+    padding: 8px 18px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-bottom: 0;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+.attach-tablist [role="tab"] + [role="tab"] { border-left: 0; }
+.attach-tablist [role="tab"]:hover { color: var(--ink); }
+.attach-tablist [role="tab"][aria-selected="true"] {
+    color: var(--paper);
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
 /* What happens after the attach command: words left, drawing right.
    Stacked at 900px and below. */
 .tap-note {
@@ -1205,6 +1231,139 @@ pre.attach {
     color: var(--ink-muted);
 }
 
+/* ===== Article ===== */
+/* Long-form posts: one reading column, which figures, tables, and code share. */
+.article-head { padding: 72px 0 0; }
+.article-head h1 {
+    max-width: 21ch;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.08;
+}
+.article-head .lede { max-width: 58ch; }
+.article-meta {
+    margin-top: 24px;
+    font-size: 15px;
+    color: var(--ink-muted);
+}
+
+.prose {
+    max-width: 700px;
+    padding: 56px 0 96px;
+}
+.prose > * + * { margin-top: 22px; }
+.prose > p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+.prose h2 {
+    margin-top: 72px;
+    font-size: clamp(28px, 3.2vw, 38px);
+}
+.prose h3 {
+    margin-top: 44px;
+    font-size: 1.35rem;
+}
+.prose h2 + *,
+.prose h3 + * { margin-top: 14px; }
+.prose a {
+    color: var(--teal);
+    box-shadow: inset 0 -1px 0 rgba(11, 106, 114, 0.35);
+}
+.prose a:hover { box-shadow: inset 0 -2px 0 var(--teal); }
+.prose > .pull {
+    margin: 36px 0;
+    padding-left: 22px;
+    border-left: 2px solid var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.4vw, 27px);
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+}
+.prose .compare { margin-top: 32px; }
+
+.article-figure { margin: 52px 0; }
+
+.article-next {
+    margin-top: 44px;
+    padding: 22px 24px 24px;
+    background: var(--paper-2);
+    border-left: 2px solid var(--teal);
+}
+.article-next-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+}
+.article-next-label + p {
+    margin-top: 8px;
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+/* Article drawings. As on Home and Products, SVG paints are literal; type
+   is set here so every drawing in a post shares one scale. */
+.fig-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color-scheme: only light;
+}
+.fig-svg .fig-mono {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+}
+.fig-svg .fig-sans { font-family: var(--sans); font-size: 13px; }
+.fig-svg .fig-code { font-family: var(--mono); font-size: 12px; }
+.fig-svg .fig-small { font-family: var(--sans); font-size: 11px; }
+.fig-svg .fig-tag { font-family: var(--sans); font-size: 11.5px; font-weight: 500; }
+.fig-svg .fig-name { font-family: var(--sans); font-size: 15px; font-weight: 600; }
+.fig-svg .fig-note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+}
+
+/* Side-by-side panels, stacked at 640px and below. */
+.fig-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+}
+.fig-panel {
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+}
+.fig-panel-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+}
+.fig-panel-title {
+    margin-top: 4px;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+.fig-panel .fig-svg { margin-top: 16px; }
+.fig-panel-note {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-muted);
+}
+
 /* ===== CTA band ===== */
 .cta-band {
     background: var(--navy);
@@ -1340,6 +1499,8 @@ pre.attach {
     }
     .tap-note-art { max-width: 460px; }
     .tap-note-text { font-size: 17px; }
+    .article-head { padding-top: 40px; }
+    .prose { padding: 40px 0 64px; }
 }
 
 @media (max-width: 640px) {
@@ -1374,6 +1535,8 @@ pre.attach {
 
     .converge-svg.is-wide { display: none; }
     .converge-svg.is-narrow { display: block; max-width: 440px; }
+
+    .fig-panels { grid-template-columns: 1fr; gap: 36px; }
 }
 
 @media (max-width: 600px) {
@@ -1429,6 +1592,12 @@ pre.attach {
     .media, .proof { margin-top: 24px; }
     .section-head h2 { max-width: none; }
     .footer-col a { min-height: 44px; display: flex; align-items: center; }
+    .article-head h1 { font-size: 32px; }
+    .prose > p { font-size: 17px; }
+    .prose h2 { margin-top: 56px; }
+    .article-figure { margin: 40px 0; }
+    .article-next { padding: 18px 18px 20px; }
+    .article-next-label + p { font-size: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
