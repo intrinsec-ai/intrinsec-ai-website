@@ -1382,6 +1382,7 @@ ol.doc-list { list-style: decimal; }
     gap: 48px 64px;
     align-items: center;
 }
+.why-split .converge { transform: translateY(52px); }
 .why-split .note { margin-top: 0; }
 
 .why-takeaway { min-width: 0; }
@@ -1757,7 +1758,7 @@ ol.doc-list { list-style: decimal; }
 @media (max-width: 1040px) {
     .why-split { grid-template-columns: 1fr; gap: 40px; }
     .why-split .note { margin-top: 0; max-width: 70ch; }
-    .converge { max-width: 600px; }
+    .why-split .converge { max-width: 600px; transform: none; }
     .converge-svg .cv-arrow { display: none; }
 }
 
