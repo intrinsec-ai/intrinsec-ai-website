@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callosum · Intrinsec AI</title>
+    <meta name="description" content="Callosum joins engine verdicts to sandbox effects by request id and turn, so agent infrastructure can hold or contain a call before it runs.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#F3EFE4">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="Callosum · Intrinsec AI">
+    <meta property="og:description" content="Callosum joins engine verdicts to sandbox effects by request id and turn, so agent infrastructure can hold or contain a call before it runs.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="intrinsec-ai-logo-dark-on-bg.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="intrinsec-ai-logo-dark-on-bg.png">
+    <link rel="apple-touch-icon" href="intrinsec-ai-logo-dark-on-bg.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-bar">
+            <a href="index.html" class="brand" aria-label="Intrinsec AI home">
+                <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
+            </a>
+            <nav class="nav" aria-label="Primary">
+                <a href="products.html" aria-current="page">Platform</a>
+                <a href="docs/index.html">Docs</a>
+                <a href="blog/index.html">Research</a>
+            </nav>
+            <a class="header-signin" href="https://app.intrinsec.ai/login">Sign in</a>
+            <a class="header-cta" href="https://app.intrinsec.ai/login">Request access</a>
+            <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+        <div class="nav-panel" id="mobile-nav" data-nav-panel hidden>
+            <div class="container">
+                <a href="products.html" aria-current="page">Platform</a>
+                <a href="docs/index.html">Docs</a>
+                <a href="blog/index.html">Research</a>
+                <a href="https://app.intrinsec.ai/login">Sign in</a>
+                <a href="https://app.intrinsec.ai/login">Request access</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero is-tight product-hero">
+            <div class="container">
+            <header class="section-head">
+                <p class="kicker">What it does</p>
+                <h1>Callosum.<br><em>Binds what the model computed to what the machine did.</em></h1>
+                <p class="lede">A flagged verdict alone is a guess about intent. A sensitive effect alone is a guess about harm. Joined turn by turn, by id, they make an incident, and the verdict usually arrives before the call runs.</p>
+            </header>
+            <nav class="product-switcher" aria-label="Platform pages">
+                <a href="products.html">Overview</a>
+                <a href="plato.html">Plato</a>
+                <a href="tessera.html">Tessera</a>
+                <a href="callosum.html" aria-current="page">Callosum</a>
+            </nav>
+            </div>
+        </section>
+
+        <section class="section is-flush product-body">
+            <div class="container">
+
+            <figure class="diagram bridge-figure">
+                <div role="img" aria-label="Today the inference engine, the agent loop and the sandbox are joined only by text: prompt and reply, command and output. Beneath them, Plato's verdict leaves the engine keyed by request id, the sandbox sensor reports effects keyed by turn, and Callosum joins the two by id. Callosum can snapshot, contain, hold or pause the sandbox.">
+                    <svg class="diagram-svg is-wide" viewBox="0 0 960 322" aria-hidden="true" focusable="false">
+                        <text class="dg-head" x="100" y="12" text-anchor="middle" fill="#5e6672">INFERENCE</text>
+                        <text class="dg-head" x="465" y="12" text-anchor="middle" fill="#5e6672">HARNESS</text>
+                        <text class="dg-head" x="830" y="12" text-anchor="middle" fill="#5e6672">EXECUTION</text>
+                        <rect x="0.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="100" y="62" text-anchor="middle" fill="#1a1f27">Inference engine</text>
+                        <text class="dg-label" x="100" y="86" text-anchor="middle" fill="#5e6672">vLLM · SGLang</text>
+                        <rect x="365.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="465" y="62" text-anchor="middle" fill="#1a1f27">Agent loop</text>
+                        <text class="dg-label" x="465" y="86" text-anchor="middle" fill="#5e6672">your harness</text>
+                        <rect x="730.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="830" y="62" text-anchor="middle" fill="#1a1f27">Sandbox</text>
+                        <text class="dg-label" x="830" y="86" text-anchor="middle" fill="#5e6672">E2B microVM</text>
+                        <line x1="209" y1="66" x2="356" y2="66" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
+                        <polygon points="210,61.5 201,66 210,70.5" fill="rgba(26,31,39,0.38)"/>
+                        <polygon points="355,61.5 364,66 355,70.5" fill="rgba(26,31,39,0.38)"/>
+                        <text class="dg-label" x="282.5" y="56" text-anchor="middle" fill="#5e6672">prompt, reply</text>
+                        <line x1="574" y1="66" x2="721" y2="66" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
+                        <polygon points="575,61.5 566,66 575,70.5" fill="rgba(26,31,39,0.38)"/>
+                        <polygon points="720,61.5 729,66 720,70.5" fill="rgba(26,31,39,0.38)"/>
+                        <text class="dg-label" x="647.5" y="56" text-anchor="middle" fill="#5e6672">command, output</text>
+                        <line x1="100" y1="104" x2="100" y2="187" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="95.5,186 100,195 104.5,186" fill="#1a1f27"/>
+                        <text class="dg-label" x="88" y="154.5" text-anchor="end" fill="#5e6672">KV, no text</text>
+                        <line x1="830" y1="104" x2="830" y2="187" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="825.5,186 830,195 834.5,186" fill="#1a1f27"/>
+                        <text class="dg-label" x="818" y="154.5" text-anchor="end" fill="#5e6672">files, network, processes</text>
+                        <rect x="0.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-product" x="100" y="230" text-anchor="middle" fill="#1a1f27">Plato</text>
+                        <text class="dg-label" x="100" y="254" text-anchor="middle" fill="#5e6672">verdict at the engine</text>
+                        <rect x="365.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-product" x="465" y="230" text-anchor="middle" fill="#1a1f27">Callosum</text>
+                        <text class="dg-label" x="465" y="254" text-anchor="middle" fill="#5e6672">joins the two, by id</text>
+                        <rect x="730.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="830" y="230" text-anchor="middle" fill="#1a1f27">Sensor</text>
+                        <text class="dg-label" x="830" y="254" text-anchor="middle" fill="#5e6672">in the sandbox</text>
+                        <line x1="200" y1="234" x2="356" y2="234" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="355,229.5 364,234 355,238.5" fill="#1a1f27"/>
+                        <text class="dg-label" x="282.5" y="224" text-anchor="middle" fill="#3a414c">verdict, by request id</text>
+                        <line x1="565" y1="222" x2="721" y2="222" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="720,217.5 729,222 720,226.5" fill="#1a1f27"/>
+                        <text class="dg-label" x="647.5" y="212" text-anchor="middle" fill="#3a414c">turn marker</text>
+                        <line x1="574" y1="246" x2="730" y2="246" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="575,241.5 566,246 575,250.5" fill="#1a1f27"/>
+                        <text class="dg-label" x="647.5" y="266" text-anchor="middle" fill="#3a414c">effects, by turn</text>
+                        <path d="M465 272 V296 H950 V66 H940" fill="none" stroke="#8c3a30" stroke-width="1.5" stroke-dasharray="5 4"/>
+                        <polygon points="940,61.5 931,66 940,70.5" fill="#8c3a30"/>
+                        <text class="dg-label" x="707" y="318" text-anchor="middle" fill="#8c3a30">snapshot, contain, hold, pause</text>
+                    </svg>
+                    <svg class="diagram-svg is-narrow" viewBox="0 0 360 384" aria-hidden="true" focusable="false">
+                        <text class="dg-head" x="78" y="12" text-anchor="middle" fill="#5e6672">INFERENCE</text>
+                        <text class="dg-head" x="282" y="12" text-anchor="middle" fill="#5e6672">EXECUTION</text>
+                        <rect x="0.5" y="24.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="78" y="51" text-anchor="middle" fill="#1a1f27">Inference engine</text>
+                        <text class="dg-label" x="78" y="71" text-anchor="middle" fill="#5e6672">vLLM · SGLang</text>
+                        <rect x="204.5" y="24.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="282" y="51" text-anchor="middle" fill="#1a1f27">Sandbox</text>
+                        <text class="dg-label" x="282" y="71" text-anchor="middle" fill="#5e6672">E2B microVM</text>
+                        <line x1="164" y1="54" x2="196" y2="54" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
+                        <polygon points="165,50 157,54 165,58" fill="rgba(26,31,39,0.38)"/>
+                        <polygon points="195,50 203,54 195,58" fill="rgba(26,31,39,0.38)"/>
+                        <text class="dg-label" x="180" y="45" text-anchor="middle" fill="#5e6672">text</text>
+                        <rect x="0.5" y="140.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-product" x="78" y="168" text-anchor="middle" fill="#1a1f27">Plato</text>
+                        <text class="dg-label" x="78" y="188" text-anchor="middle" fill="#5e6672">verdict, no text</text>
+                        <rect x="204.5" y="140.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="282" y="167" text-anchor="middle" fill="#1a1f27">Sensor</text>
+                        <text class="dg-label" x="282" y="187" text-anchor="middle" fill="#5e6672">effects, by turn</text>
+                        <line x1="78" y1="84" x2="78" y2="131" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="74,131 78,139 82,131" fill="#1a1f27"/>
+                        <line x1="282" y1="84" x2="282" y2="131" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="278,131 282,139 286,131" fill="#1a1f27"/>
+                        <rect x="90.5" y="278.5" width="179" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-product" x="180" y="306" text-anchor="middle" fill="#1a1f27">Callosum</text>
+                        <text class="dg-label" x="180" y="326" text-anchor="middle" fill="#5e6672">joins the two, by id</text>
+                        <path d="M78 200 V308 H82" fill="none" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="81,304 89,308 81,312" fill="#1a1f27"/>
+                        <path d="M282 200 V308 H278" fill="none" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="279,304 271,308 279,312" fill="#1a1f27"/>
+                        <text class="dg-label" x="88" y="228" fill="#3a414c">verdict,</text>
+                        <text class="dg-label" x="88" y="246" fill="#3a414c">by request id</text>
+                        <text class="dg-label" x="272" y="228" text-anchor="end" fill="#3a414c">effects,</text>
+                        <text class="dg-label" x="272" y="246" text-anchor="end" fill="#3a414c">by turn</text>
+                        <path d="M180 278 V112 H264 V93" fill="none" stroke="#8c3a30" stroke-width="1.5" stroke-dasharray="5 4"/>
+                        <polygon points="260,93 264,85 268,93" fill="#8c3a30"/>
+                        <text class="dg-label" x="180" y="360" text-anchor="middle" fill="#8c3a30">can hold the call before it runs</text>
+                    </svg>
+                </div>
+                <figcaption class="drawing-caption">
+                    <span>Today only text crosses between the two worlds.</span>
+                    <span>Callosum carries the engine's verdict across, by id.</span>
+                </figcaption>
+            </figure>
+            <ul class="marks" aria-label="Where Callosum runs">
+                <li>E2B sandboxes</li>
+                <li>vLLM</li>
+                <li>SGLang</li>
+                <li>OpenAI-compatible clients</li>
+                <li>OpenTelemetry</li>
+            </ul>
+            <pre class="attach" tabindex="0"><code>s = callosum.session(sbx, verdicts="https://api.intrinsec.ai", mode="protect")
+llm = s.openai(openai.OpenAI(base_url=ENGINE_URL))</code></pre>
+            </div>
+        </section>
+
+    <section class="cta-band">
+        <div class="container">
+            <p class="kicker">Design partners</p>
+            <h2>A small number of design partners.</h2>
+            <p>You bring a workload; we sit with your team until it proves itself, or doesn't. Every request is reviewed by hand.</p>
+            <a href="https://app.intrinsec.ai/login" class="btn-primary">Request access</a>
+            <p class="cta-note">Prefer to talk first? <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Email us</a>.</p>
+        </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand" aria-label="Intrinsec AI home">
+                        <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
+                    </a>
+                    <p class="footer-tag">AI agent security and observability.</p>
+                </div>
+                <div class="footer-col" aria-label="Platform">
+                    <h2>Platform</h2>
+                    <a href="plato.html">Plato</a>
+                    <a href="tessera.html">Tessera</a>
+                    <a href="callosum.html">Callosum</a>
+                    <a href="docs/index.html">Docs</a>
+                    <a href="https://app.intrinsec.ai/login">Sign in</a>
+                </div>
+                <div class="footer-col" aria-label="Company">
+                    <h2>Company</h2>
+                    <a href="blog/index.html">Research</a>
+                    <a href="mailto:ari.azarafrooz@intrinsec.ai">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© <span id="footerYear">2026</span> Intrinsec AI</div>
+                <div>Patent pending</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/site.js"></script>
+</body>
+</html>

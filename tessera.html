@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tessera · Intrinsec AI</title>
+    <meta name="description" content="Tessera surfaces unusual KV pages where they already live, through LMCache, without copying storage or reading prompt text.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#F3EFE4">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="Tessera · Intrinsec AI">
+    <meta property="og:description" content="Tessera surfaces unusual KV pages where they already live, through LMCache, without copying storage or reading prompt text.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="intrinsec-ai-logo-dark-on-bg.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="intrinsec-ai-logo-dark-on-bg.png">
+    <link rel="apple-touch-icon" href="intrinsec-ai-logo-dark-on-bg.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-bar">
+            <a href="index.html" class="brand" aria-label="Intrinsec AI home">
+                <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
+            </a>
+            <nav class="nav" aria-label="Primary">
+                <a href="products.html" aria-current="page">Platform</a>
+                <a href="docs/index.html">Docs</a>
+                <a href="blog/index.html">Research</a>
+            </nav>
+            <a class="header-signin" href="https://app.intrinsec.ai/login">Sign in</a>
+            <a class="header-cta" href="https://app.intrinsec.ai/login">Request access</a>
+            <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+        <div class="nav-panel" id="mobile-nav" data-nav-panel hidden>
+            <div class="container">
+                <a href="products.html" aria-current="page">Platform</a>
+                <a href="docs/index.html">Docs</a>
+                <a href="blog/index.html">Research</a>
+                <a href="https://app.intrinsec.ai/login">Sign in</a>
+                <a href="https://app.intrinsec.ai/login">Request access</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero is-tight product-hero">
+            <div class="container">
+            <header class="section-head">
+                <p class="kicker">What it keeps</p>
+                <h1>Tessera.<br><em>Surfaces unusual KV pages, wherever they live.</em></h1>
+                <p class="lede">Watch the KV you already keep. Unusual computations surface themselves. Batteries included, and customizable.</p>
+            </header>
+            <nav class="product-switcher" aria-label="Platform pages">
+                <a href="products.html">Overview</a>
+                <a href="plato.html">Plato</a>
+                <a href="tessera.html" aria-current="page">Tessera</a>
+                <a href="callosum.html">Callosum</a>
+            </nav>
+            </div>
+        </section>
+
+        <section class="section is-flush product-body">
+            <div class="container">
+            <div class="product-points" aria-label="Why Tessera">
+                <div>
+                    <span>01</span>
+                    <h3>In place.</h3>
+                    <p>Read the KV pages your cache infrastructure already keeps. No second copy.</p>
+                </div>
+                <div>
+                    <span>02</span>
+                    <h3>Bottom up.</h3>
+                    <p>Start from unusual computation, then work back to the events that matter.</p>
+                </div>
+                <div>
+                    <span>03</span>
+                    <h3>Private.</h3>
+                    <p>Prompt and response text never leave your stack.</p>
+                </div>
+            </div>
+
+            <ul class="marks" aria-label="Where Tessera runs">
+                <li>LMCache</li>
+                <li>vLLM Production Stack</li>
+                <li>Dynamo</li>
+                <li>llm-d</li>
+            </ul>
+            <pre class="attach" tabindex="0"><code>lmcache server --l2-adapter '{
+  "type": "plugin",
+  "module_path": "tessera.taps.lmcache_l2",
+  "class_name": "TesseraL2Adapter"
+}'</code></pre>
+            <div class="tap-note is-tessera">
+                <p class="tap-note-label">Bottom-up discovery</p>
+                <svg class="tap-note-art" viewBox="0 0 410 72" role="img" aria-label="A firehose of agent events above a row of KV pages; two unusual pages point up to the events that matter" focusable="false">
+                    <g stroke="rgba(26,31,39,0.24)" stroke-width="3">
+                        <line x1="4.5" y1="8" x2="25.7" y2="8"/><line x1="33.4" y1="8" x2="52.7" y2="8"/><line x1="58.8" y1="8" x2="80.5" y2="8"/><line x1="85.2" y1="8" x2="105.5" y2="8"/><line x1="112" y1="8" x2="137.9" y2="8"/><line x1="142.2" y1="8" x2="158.3" y2="8"/><line x1="162.7" y1="8" x2="188.9" y2="8"/><line x1="195.6" y1="8" x2="206.5" y2="8"/><line x1="214.4" y1="8" x2="243.7" y2="8"/><line x1="250.3" y1="8" x2="272.6" y2="8"/><line x1="277.3" y1="8" x2="287.6" y2="8"/><line x1="293.7" y1="8" x2="304.9" y2="8"/><line x1="309.6" y1="8" x2="324.5" y2="8"/><line x1="328.6" y1="8" x2="347.9" y2="8"/><line x1="353.6" y1="8" x2="380.5" y2="8"/><line x1="386.5" y1="8" x2="409.4" y2="8"/>
+                        <line x1="6.6" y1="18" x2="25.8" y2="18"/><line x1="30.9" y1="18" x2="60.8" y2="18"/><line x1="68.8" y1="18" x2="95.6" y2="18"/><line x1="102.5" y1="18" x2="118.8" y2="18"/><line x1="123.7" y1="18" x2="139.5" y2="18"/><line x1="143.7" y1="18" x2="169.1" y2="18"/><line x1="174.7" y1="18" x2="201.6" y2="18"/><line x1="207.1" y1="18" x2="236.3" y2="18"/><line x1="243.7" y1="18" x2="253.7" y2="18"/><line x1="258.5" y1="18" x2="286.8" y2="18"/><line x1="292.6" y1="18" x2="322.2" y2="18"/><line x1="327.8" y1="18" x2="339.3" y2="18"/><line x1="345.8" y1="18" x2="371.4" y2="18"/><line x1="376.5" y1="18" x2="388.2" y2="18"/><line x1="393.5" y1="18" x2="410" y2="18"/>
+                        <line x1="1.2" y1="28" x2="16.1" y2="28"/><line x1="20.5" y1="28" x2="31.7" y2="28"/><line x1="38.9" y1="28" x2="52.5" y2="28"/><line x1="58.7" y1="28" x2="77.6" y2="28"/><line x1="82.4" y1="28" x2="107" y2="28"/><line x1="111.6" y1="28" x2="134.4" y2="28"/><line x1="138.9" y1="28" x2="157.3" y2="28"/><line x1="162.2" y1="28" x2="177.6" y2="28"/><line x1="185.4" y1="28" x2="211.5" y2="28"/><line x1="216.7" y1="28" x2="244.4" y2="28"/><line x1="249.3" y1="28" x2="267.2" y2="28"/><line x1="274.6" y1="28" x2="297.4" y2="28"/><line x1="301.8" y1="28" x2="331.6" y2="28"/><line x1="336.5" y1="28" x2="351.6" y2="28"/><line x1="358.7" y1="28" x2="375.3" y2="28"/><line x1="380.5" y1="28" x2="391.9" y2="28"/><line x1="396.3" y1="28" x2="410" y2="28"/>
+                        <line x1="6" y1="38" x2="23.4" y2="38"/><line x1="29.3" y1="38" x2="58.4" y2="38"/><line x1="64.4" y1="38" x2="85.9" y2="38"/><line x1="93.3" y1="38" x2="107" y2="38"/><line x1="111.6" y1="38" x2="139.8" y2="38"/><line x1="147" y1="38" x2="162" y2="38"/><line x1="166.8" y1="38" x2="191.6" y2="38"/><line x1="199.3" y1="38" x2="213.3" y2="38"/><line x1="221.1" y1="38" x2="248.7" y2="38"/><line x1="255.1" y1="38" x2="273.6" y2="38"/><line x1="278" y1="38" x2="288.8" y2="38"/><line x1="296.6" y1="38" x2="311.4" y2="38"/><line x1="318.2" y1="38" x2="333.3" y2="38"/><line x1="340.6" y1="38" x2="362.6" y2="38"/><line x1="367.7" y1="38" x2="381.2" y2="38"/><line x1="388.1" y1="38" x2="399.5" y2="38"/>
+                        <line x1="5.6" y1="48" x2="32.6" y2="48"/><line x1="39.1" y1="48" x2="54.7" y2="48"/><line x1="62.4" y1="48" x2="76.5" y2="48"/><line x1="80.5" y1="48" x2="95.9" y2="48"/><line x1="101.7" y1="48" x2="112.9" y2="48"/><line x1="117.6" y1="48" x2="135" y2="48"/><line x1="141.3" y1="48" x2="153.9" y2="48"/><line x1="159.3" y1="48" x2="187.2" y2="48"/><line x1="195.1" y1="48" x2="218.2" y2="48"/><line x1="225" y1="48" x2="246.7" y2="48"/><line x1="251.2" y1="48" x2="261.9" y2="48"/><line x1="266" y1="48" x2="294.2" y2="48"/><line x1="301" y1="48" x2="330.3" y2="48"/><line x1="334.4" y1="48" x2="357.1" y2="48"/><line x1="363" y1="48" x2="387.6" y2="48"/><line x1="392.9" y1="48" x2="410" y2="48"/>
+                    </g>
+                    <g fill="#f3efe4" stroke="rgba(26,31,39,0.45)">
+                        <rect x="1.5" y="56.5" width="12" height="15"/><rect x="37.4" y="56.5" width="12" height="15"/><rect x="73.3" y="56.5" width="12" height="15"/><rect x="145.1" y="56.5" width="12" height="15"/><rect x="181" y="56.5" width="12" height="15"/><rect x="217" y="56.5" width="12" height="15"/><rect x="252.9" y="56.5" width="12" height="15"/><rect x="324.7" y="56.5" width="12" height="15"/><rect x="360.6" y="56.5" width="12" height="15"/><rect x="396.5" y="56.5" width="12" height="15"/>
+                    </g>
+                    <g fill="#8c3a30" stroke="#8c3a30">
+                        <rect x="108.7" y="56" width="13" height="16" stroke="none"/>
+                        <rect x="288.3" y="56" width="13" height="16" stroke="none"/>
+                        <line x1="97.2" y1="18" x2="133.2" y2="18" stroke-width="4"/>
+                        <line x1="115.2" y1="54" x2="115.2" y2="25" stroke-width="1.5"/>
+                        <polygon points="110.7,28 115.2,21 119.7,28" stroke="none"/>
+                        <line x1="276.8" y1="38" x2="312.8" y2="38" stroke-width="4"/>
+                        <line x1="294.8" y1="54" x2="294.8" y2="45" stroke-width="1.5"/>
+                        <polygon points="290.3,48 294.8,41 299.3,48" stroke="none"/>
+                    </g>
+                </svg>
+                <p class="tap-note-text">Too many agent events to watch them all. So start from the computational anomalies, <strong>and work up.</strong></p>
+            </div>
+            </div>
+        </section>
+
+    <section class="cta-band">
+        <div class="container">
+            <p class="kicker">Design partners</p>
+            <h2>A small number of design partners.</h2>
+            <p>You bring a workload; we sit with your team until it proves itself, or doesn't. Every request is reviewed by hand.</p>
+            <a href="https://app.intrinsec.ai/login" class="btn-primary">Request access</a>
+            <p class="cta-note">Prefer to talk first? <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Email us</a>.</p>
+        </div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand" aria-label="Intrinsec AI home">
+                        <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
+                    </a>
+                    <p class="footer-tag">AI agent security and observability.</p>
+                </div>
+                <div class="footer-col" aria-label="Platform">
+                    <h2>Platform</h2>
+                    <a href="plato.html">Plato</a>
+                    <a href="tessera.html">Tessera</a>
+                    <a href="callosum.html">Callosum</a>
+                    <a href="docs/index.html">Docs</a>
+                    <a href="https://app.intrinsec.ai/login">Sign in</a>
+                </div>
+                <div class="footer-col" aria-label="Company">
+                    <h2>Company</h2>
+                    <a href="blog/index.html">Research</a>
+                    <a href="mailto:ari.azarafrooz@intrinsec.ai">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© <span id="footerYear">2026</span> Intrinsec AI</div>
+                <div>Patent pending</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/site.js"></script>
+</body>
+</html>

@@ -55,10 +55,10 @@
             <p class="kicker">The platform</p>
             <h1>What your AI computes, keeps, <em>and does.</em></h1>
             <p class="lede">Three taps on the stack you already run. One account for all three. We never see the prompt.</p>
-            <nav class="jump" aria-label="Products">
-                <a href="#plato" class="text-link">Plato</a>
-                <a href="#tessera" class="text-link">Tessera</a>
-                <a href="#callosum" class="text-link">Callosum</a>
+            <nav class="product-links" aria-label="Products">
+                <a href="plato.html" class="text-link">Plato</a>
+                <a href="tessera.html" class="text-link">Tessera</a>
+                <a href="callosum.html" class="text-link">Callosum</a>
             </nav>
         </div>
     </section>
@@ -167,21 +167,21 @@
                     <polygon class="sf-verdict-arrow" points="815,346 820,337 825,346"/>
                     <text class="sf-label" x="522" y="390" text-anchor="middle">verdict, by request id</text>
 
-                    <a class="sf-tap" href="#plato" aria-label="Plato: acts on what doesn't fit, at the inference engine">
+                    <a class="sf-tap" href="plato.html" aria-label="Plato: acts on what doesn't fit, at the inference engine">
                         <rect class="sf-box" x="120" y="240" width="210" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
                         <text class="sf-product" x="225" y="274" text-anchor="middle">Plato</text>
                         <text class="sf-label" x="225" y="298" text-anchor="middle">At the engine</text>
                         <text class="sf-verb" x="225" y="322" text-anchor="middle">Acts on what doesn't fit.</text>
                     </a>
 
-                    <a class="sf-tap" href="#tessera" aria-label="Tessera: surfaces unusual pages, in storage via LMCache">
+                    <a class="sf-tap" href="tessera.html" aria-label="Tessera: surfaces unusual pages, in storage via LMCache">
                         <rect class="sf-box" x="394" y="240" width="240" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
                         <text class="sf-product" x="514" y="274" text-anchor="middle">Tessera</text>
                         <text class="sf-label" x="514" y="298" text-anchor="middle">In storage, via LMCache</text>
                         <text class="sf-verb" x="514" y="322" text-anchor="middle">Surfaces unusual pages.</text>
                     </a>
 
-                    <a class="sf-tap" href="#callosum" aria-label="Callosum: binds the verdict to the effect, in the agent's sandbox">
+                    <a class="sf-tap" href="callosum.html" aria-label="Callosum: binds the verdict to the effect, in the agent's sandbox">
                         <rect class="sf-box" x="700" y="240" width="240" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
                         <text class="sf-product" x="820" y="274" text-anchor="middle">Callosum</text>
                         <text class="sf-label" x="820" y="298" text-anchor="middle">In the agent's sandbox</text>
@@ -195,21 +195,21 @@
             </figure>
             <ul class="stack-fallback" aria-label="Where Plato, Tessera and Callosum sit">
                 <li>
-                    <a href="#plato">
+                    <a href="plato.html">
                         <span class="stack-fallback-name">Plato</span>
                         <span class="stack-fallback-where">At the inference engine · vLLM, SGLang</span>
                         <span class="stack-fallback-verb">Acts on what doesn't fit.</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#tessera">
+                    <a href="tessera.html">
                         <span class="stack-fallback-name">Tessera</span>
                         <span class="stack-fallback-where">In KV storage · via LMCache</span>
                         <span class="stack-fallback-verb">Surfaces unusual pages.</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#callosum">
+                    <a href="callosum.html">
                         <span class="stack-fallback-name">Callosum</span>
                         <span class="stack-fallback-where">In the agent's sandbox · E2B</span>
                         <span class="stack-fallback-verb">Binds Plato's verdict to what the call did.</span>
@@ -219,358 +219,53 @@
         </div>
     </section>
 
-    <section class="section is-band" id="plato">
-        <div class="container">
-            <header class="section-head">
-                <p class="kicker">What it computes</p>
-                <h2>Plato.<br><em>Acts on what doesn't fit your inference traffic.</em></h2>
-                <p class="lede">One extra flag on the engine you already run. Off the request path.</p>
-            </header>
-            <figure class="diagram plato-figure">
-                <div role="img" aria-label="Learn, surface, act. Pages of your inference traffic settle into a learned baseline. One page falls outside it and is tagged, here as prompt injection. The alert goes to your policy, which acts.">
-                    <svg class="diagram-svg is-wide" viewBox="0 0 960 214" aria-hidden="true" focusable="false">
-                        <defs>
-                        <linearGradient id="pl-band-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="630" y2="0"><stop offset="0" stop-color="#1a1f27" stop-opacity="0"/><stop offset="0.3" stop-color="#1a1f27" stop-opacity="0.055"/><stop offset="0.9" stop-color="#1a1f27" stop-opacity="0.055"/><stop offset="1" stop-color="#1a1f27" stop-opacity="0"/></linearGradient>
-                        <linearGradient id="pl-edge-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="630" y2="0"><stop offset="0" stop-color="#1a1f27" stop-opacity="0"/><stop offset="0.3" stop-color="#1a1f27" stop-opacity="0.35"/><stop offset="0.9" stop-color="#1a1f27" stop-opacity="0.35"/><stop offset="1" stop-color="#1a1f27" stop-opacity="0"/></linearGradient>
-                        <clipPath id="pl-clip-w"><rect x="0" y="80" width="630" height="134"/></clipPath>
-                        </defs>
-                        <line x1="0" y1="1" x2="300" y2="1" stroke="#1a1f27" stroke-width="2"/>
-                        <text class="dg-num" x="0" y="28" fill="#0b6a72">01</text>
-                        <text class="dg-step" x="0" y="56" fill="#1a1f27">Learn</text>
-                        <line x1="330" y1="1" x2="630" y2="1" stroke="#1a1f27" stroke-width="2"/>
-                        <text class="dg-num" x="330" y="28" fill="#0b6a72">02</text>
-                        <text class="dg-step" x="330" y="56" fill="#1a1f27">Surface</text>
-                        <line x1="660" y1="1" x2="960" y2="1" stroke="#1a1f27" stroke-width="2"/>
-                        <text class="dg-num" x="660" y="28" fill="#0b6a72">03</text>
-                        <text class="dg-step" x="660" y="56" fill="#1a1f27">Act</text>
-                        <g clip-path="url(#pl-clip-w)">
-                        <path d="M-10 160.8 L-2 162.2 L6 163.4 L14 164.2 L22 164.6 L30 164.6 L38 164.4 L46 163.9 L54 163.3 L62 162.7 L70 162.2 L78 162 L86 162 L94 162.2 L102 162.7 L110 163.4 L118 164.2 L126 164.9 L134 165.5 L142 165.8 L150 165.8 L158 165.4 L166 164.6 L174 163.5 L182 162 L190 160.4 L198 158.7 L206 157 L214 155.6 L222 154.5 L230 153.8 L238 153.5 L246 153.6 L254 154.1 L262 154.8 L270 155.6 L278 156.5 L286 157.3 L294 157.9 L302 158.3 L310 158.3 L318 158.2 L326 157.8 L334 157.3 L342 156.8 L350 156.4 L358 156.2 L366 156.3 L374 156.8 L382 157.6 L390 158.7 L398 160.2 L406 161.7 L414 163.3 L422 164.8 L430 166.1 L438 167 L446 167.6 L454 167.6 L462 167.3 L470 166.6 L478 165.6 L486 164.4 L494 163.2 L502 162.1 L510 161.2 L518 160.6 L526 160.2 L534 160.1 L542 160.3 L550 160.6 L558 161 L566 161.3 L574 161.5 L582 161.4 L590 161 L598 160.3 L606 159.3 L614 158 L622 156.6 L630 155.3 L638 154" fill="none" stroke="url(#pl-band-w)" stroke-width="44"/>
-                        <path d="M-10 160.8 L-2 162.2 L6 163.4 L14 164.2 L22 164.6 L30 164.6 L38 164.4 L46 163.9 L54 163.3 L62 162.7 L70 162.2 L78 162 L86 162 L94 162.2 L102 162.7 L110 163.4 L118 164.2 L126 164.9 L134 165.5 L142 165.8 L150 165.8 L158 165.4 L166 164.6 L174 163.5 L182 162 L190 160.4 L198 158.7 L206 157 L214 155.6 L222 154.5 L230 153.8 L238 153.5 L246 153.6 L254 154.1 L262 154.8 L270 155.6 L278 156.5 L286 157.3 L294 157.9 L302 158.3 L310 158.3 L318 158.2 L326 157.8 L334 157.3 L342 156.8 L350 156.4 L358 156.2 L366 156.3 L374 156.8 L382 157.6 L390 158.7 L398 160.2 L406 161.7 L414 163.3 L422 164.8 L430 166.1 L438 167 L446 167.6 L454 167.6 L462 167.3 L470 166.6 L478 165.6 L486 164.4 L494 163.2 L502 162.1 L510 161.2 L518 160.6 L526 160.2 L534 160.1 L542 160.3 L550 160.6 L558 161 L566 161.3 L574 161.5 L582 161.4 L590 161 L598 160.3 L606 159.3 L614 158 L622 156.6 L630 155.3 L638 154" fill="none" stroke="url(#pl-edge-w)" stroke-width="1" transform="translate(0,-22)"/>
-                        <path d="M-10 160.8 L-2 162.2 L6 163.4 L14 164.2 L22 164.6 L30 164.6 L38 164.4 L46 163.9 L54 163.3 L62 162.7 L70 162.2 L78 162 L86 162 L94 162.2 L102 162.7 L110 163.4 L118 164.2 L126 164.9 L134 165.5 L142 165.8 L150 165.8 L158 165.4 L166 164.6 L174 163.5 L182 162 L190 160.4 L198 158.7 L206 157 L214 155.6 L222 154.5 L230 153.8 L238 153.5 L246 153.6 L254 154.1 L262 154.8 L270 155.6 L278 156.5 L286 157.3 L294 157.9 L302 158.3 L310 158.3 L318 158.2 L326 157.8 L334 157.3 L342 156.8 L350 156.4 L358 156.2 L366 156.3 L374 156.8 L382 157.6 L390 158.7 L398 160.2 L406 161.7 L414 163.3 L422 164.8 L430 166.1 L438 167 L446 167.6 L454 167.6 L462 167.3 L470 166.6 L478 165.6 L486 164.4 L494 163.2 L502 162.1 L510 161.2 L518 160.6 L526 160.2 L534 160.1 L542 160.3 L550 160.6 L558 161 L566 161.3 L574 161.5 L582 161.4 L590 161 L598 160.3 L606 159.3 L614 158 L622 156.6 L630 155.3 L638 154" fill="none" stroke="url(#pl-edge-w)" stroke-width="1" transform="translate(0,22)"/>
-                        </g>
-                        <g fill="#e7e1d2" stroke="rgba(26,31,39,0.32)" stroke-width="1">
-                        <rect x="6" y="200" width="8" height="8"/>
-                        <rect x="22" y="100.7" width="8" height="8"/>
-                        <rect x="38" y="183.7" width="8" height="8"/>
-                        <rect x="54" y="126.1" width="8" height="8"/>
-                        <rect x="70" y="200" width="8" height="8"/>
-                        <rect x="86" y="144" width="8" height="8"/>
-                        <rect x="102" y="191.2" width="8" height="8"/>
-                        <rect x="118" y="127.4" width="8" height="8"/>
-                        <rect x="134" y="179.3" width="8" height="8"/>
-                        <rect x="150" y="147.4" width="8" height="8"/>
-                        <rect x="166" y="168.5" width="8" height="8"/>
-                        <rect x="182" y="141.1" width="8" height="8"/>
-                        <rect x="198" y="165.7" width="8" height="8"/>
-                        <rect x="214" y="144.6" width="8" height="8"/>
-                        <rect x="230" y="152.7" width="8" height="8"/>
-                        <rect x="246" y="143.1" width="8" height="8"/>
-                        <rect x="262" y="160" width="8" height="8"/>
-                        <rect x="278" y="146.7" width="8" height="8"/>
-                        <rect x="294" y="148.4" width="8" height="8"/>
-                        <rect x="310" y="156.1" width="8" height="8"/>
-                        <rect x="326" y="141" width="8" height="8"/>
-                        <rect x="342" y="148" width="8" height="8"/>
-                        <rect x="358" y="145.3" width="8" height="8"/>
-                        <rect x="374" y="144.6" width="8" height="8"/>
-                        <rect x="390" y="152.1" width="8" height="8"/>
-                        <rect x="406" y="170.4" width="8" height="8"/>
-                        <rect x="422" y="162.8" width="8" height="8"/>
-                        <rect x="438" y="167.4" width="8" height="8"/>
-                        <rect x="454" y="157.2" width="8" height="8"/>
-                        <rect x="470" y="162.6" width="8" height="8"/>
-                        <rect x="486" y="158" width="8" height="8"/>
-                        <rect x="502" y="161" width="8" height="8"/>
-                        <rect x="518" y="149.8" width="8" height="8"/>
-                        <rect x="534" y="146.7" width="8" height="8"/>
-                        <rect x="550" y="165" width="8" height="8"/>
-                        <rect x="566" y="150.3" width="8" height="8"/>
-                        <rect x="582" y="154.7" width="8" height="8"/>
-                        <rect x="598" y="155.8" width="8" height="8"/>
-                        <rect x="614" y="163" width="8" height="8"/>
-                        </g>
-                        <line x1="424" y1="108" x2="424" y2="141.2" stroke="#8c3a30" stroke-width="1" stroke-dasharray="2 3"/>
-                        <rect x="419.5" y="91.5" width="9" height="9" fill="#8c3a30"/>
-                        <circle cx="424" cy="96" r="11" fill="none" stroke="#8c3a30" stroke-width="1.2"/>
-                        <text class="dg-label" x="404" y="101" text-anchor="end" fill="#8c3a30">doesn't fit</text>
-                        <rect x="446" y="85" width="134" height="22" fill="#8c3a30"/>
-                        <text class="dg-chip" x="513" y="100" text-anchor="middle" fill="#f3efe4">prompt injection</text>
-                        <line x1="584" y1="96" x2="652" y2="96" stroke="#8c3a30" stroke-width="1.5"/>
-                        <polygon points="650,91.5 659,96 650,100.5" fill="#8c3a30"/>
-                        <rect x="660.5" y="70.5" width="299" height="79" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="810" y="104" text-anchor="middle" fill="#1a1f27">Your policy</text>
-                        <text class="dg-label" x="810" y="129" text-anchor="middle" fill="#5e6672">built with you</text>
-                        <text class="dg-label" x="250" y="208" fill="#5e6672">your baseline</text>
-                    </svg>
-                    <svg class="diagram-svg is-narrow" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
-                        <defs>
-                        <linearGradient id="pl-band-n" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#1a1f27" stop-opacity="0"/><stop offset="0.32" stop-color="#1a1f27" stop-opacity="0.055"/><stop offset="1" stop-color="#1a1f27" stop-opacity="0.055"/></linearGradient>
-                        <linearGradient id="pl-edge-n" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#1a1f27" stop-opacity="0"/><stop offset="0.32" stop-color="#1a1f27" stop-opacity="0.35"/><stop offset="1" stop-color="#1a1f27" stop-opacity="0.35"/></linearGradient>
-                        <clipPath id="pl-clip-n"><rect x="0" y="20" width="360" height="110"/></clipPath>
-                        </defs>
-                        <text class="dg-num" x="0" y="12" fill="#0b6a72">01  LEARN</text>
-                        <g clip-path="url(#pl-clip-n)">
-                        <path d="M-10 69.9 L-4 71 L2 72 L8 72.7 L14 73.2 L20 73.4 L26 73.4 L32 73.2 L38 72.9 L44 72.5 L50 72.2 L56 72 L62 72 L68 72.1 L74 72.4 L80 72.8 L86 73.3 L92 73.7 L98 74.1 L104 74.3 L110 74.2 L116 73.9 L122 73.3 L128 72.5 L134 71.4 L140 70.2 L146 69 L152 67.8 L158 66.7 L164 65.9 L170 65.4 L176 65.1 L182 65.1 L188 65.4 L194 65.9 L200 66.4 L206 67 L212 67.6 L218 68 L224 68.3 L230 68.4 L236 68.3 L242 68.1 L248 67.8 L254 67.6 L260 67.4 L266 67.4 L272 67.7 L278 68.1 L284 68.9 L290 69.8 L296 70.9 L302 72 L308 73.2 L314 74.2 L320 75 L326 75.6 L332 75.8 L338 75.7 L344 75.4 L350 74.8 L356 74 L362 73.1 L368 72.3" fill="none" stroke="url(#pl-band-n)" stroke-width="34"/>
-                        <path d="M-10 69.9 L-4 71 L2 72 L8 72.7 L14 73.2 L20 73.4 L26 73.4 L32 73.2 L38 72.9 L44 72.5 L50 72.2 L56 72 L62 72 L68 72.1 L74 72.4 L80 72.8 L86 73.3 L92 73.7 L98 74.1 L104 74.3 L110 74.2 L116 73.9 L122 73.3 L128 72.5 L134 71.4 L140 70.2 L146 69 L152 67.8 L158 66.7 L164 65.9 L170 65.4 L176 65.1 L182 65.1 L188 65.4 L194 65.9 L200 66.4 L206 67 L212 67.6 L218 68 L224 68.3 L230 68.4 L236 68.3 L242 68.1 L248 67.8 L254 67.6 L260 67.4 L266 67.4 L272 67.7 L278 68.1 L284 68.9 L290 69.8 L296 70.9 L302 72 L308 73.2 L314 74.2 L320 75 L326 75.6 L332 75.8 L338 75.7 L344 75.4 L350 74.8 L356 74 L362 73.1 L368 72.3" fill="none" stroke="url(#pl-edge-n)" stroke-width="1" transform="translate(0,-17)"/>
-                        <path d="M-10 69.9 L-4 71 L2 72 L8 72.7 L14 73.2 L20 73.4 L26 73.4 L32 73.2 L38 72.9 L44 72.5 L50 72.2 L56 72 L62 72 L68 72.1 L74 72.4 L80 72.8 L86 73.3 L92 73.7 L98 74.1 L104 74.3 L110 74.2 L116 73.9 L122 73.3 L128 72.5 L134 71.4 L140 70.2 L146 69 L152 67.8 L158 66.7 L164 65.9 L170 65.4 L176 65.1 L182 65.1 L188 65.4 L194 65.9 L200 66.4 L206 67 L212 67.6 L218 68 L224 68.3 L230 68.4 L236 68.3 L242 68.1 L248 67.8 L254 67.6 L260 67.4 L266 67.4 L272 67.7 L278 68.1 L284 68.9 L290 69.8 L296 70.9 L302 72 L308 73.2 L314 74.2 L320 75 L326 75.6 L332 75.8 L338 75.7 L344 75.4 L350 74.8 L356 74 L362 73.1 L368 72.3" fill="none" stroke="url(#pl-edge-n)" stroke-width="1" transform="translate(0,17)"/>
-                        </g>
-                        <g fill="#e7e1d2" stroke="rgba(26,31,39,0.32)" stroke-width="1">
-                        <rect x="4" y="105.9" width="7" height="7"/>
-                        <rect x="18" y="35" width="7" height="7"/>
-                        <rect x="32" y="82.6" width="7" height="7"/>
-                        <rect x="46" y="51.3" width="7" height="7"/>
-                        <rect x="60" y="93.7" width="7" height="7"/>
-                        <rect x="74" y="62.6" width="7" height="7"/>
-                        <rect x="88" y="83.9" width="7" height="7"/>
-                        <rect x="102" y="58" width="7" height="7"/>
-                        <rect x="116" y="76.2" width="7" height="7"/>
-                        <rect x="130" y="73.4" width="7" height="7"/>
-                        <rect x="144" y="61.1" width="7" height="7"/>
-                        <rect x="158" y="58.8" width="7" height="7"/>
-                        <rect x="172" y="62.5" width="7" height="7"/>
-                        <rect x="186" y="59.3" width="7" height="7"/>
-                        <rect x="200" y="61.7" width="7" height="7"/>
-                        <rect x="214" y="59.1" width="7" height="7"/>
-                        <rect x="228" y="71.6" width="7" height="7"/>
-                        <rect x="242" y="59.7" width="7" height="7"/>
-                        <rect x="256" y="59.6" width="7" height="7"/>
-                        <rect x="270" y="65.7" width="7" height="7"/>
-                        <rect x="284" y="56.2" width="7" height="7"/>
-                        <rect x="298" y="65" width="7" height="7"/>
-                        <rect x="312" y="65.6" width="7" height="7"/>
-                        <rect x="326" y="65.7" width="7" height="7"/>
-                        <rect x="340" y="69.3" width="7" height="7"/>
-                        <rect x="354" y="79.4" width="7" height="7"/>
-                        </g>
-                        <text class="dg-num" x="0" y="154" fill="#0b6a72">02  SURFACE</text>
-                        <line x1="236" y1="140" x2="236" y2="87.3" stroke="#8c3a30" stroke-width="1" stroke-dasharray="2 3"/>
-                        <rect x="232" y="146" width="8" height="8" fill="#8c3a30"/>
-                        <circle cx="236" cy="150" r="9.5" fill="none" stroke="#8c3a30" stroke-width="1.2"/>
-                        <text class="dg-label" x="252" y="154.5" fill="#8c3a30">doesn't fit</text>
-                        <rect x="178" y="168" width="116" height="20" fill="#8c3a30"/>
-                        <text class="dg-chip" x="236" y="182" text-anchor="middle" fill="#f3efe4">prompt injection</text>
-                        <line x1="236" y1="190" x2="236" y2="232" stroke="#8c3a30" stroke-width="1.5"/>
-                        <polygon points="231.5,230 236,239 240.5,230" fill="#8c3a30"/>
-                        <text class="dg-num" x="0" y="269" fill="#0b6a72">03  ACT</text>
-                        <rect x="116.5" y="239.5" width="243" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="238" y="265" text-anchor="middle" fill="#1a1f27">Your policy</text>
-                        <text class="dg-label" x="238" y="285" text-anchor="middle" fill="#5e6672">built with you</text>
-                    </svg>
-                </div>
-                <figcaption class="drawing-caption is-steps">
-                    <span>The shape of your traffic, on any model.</span>
-                    <span>What doesn't fit, tagged in real time.</span>
-                    <span>Through your policy. We build it with you.</span>
-                </figcaption>
-            </figure>
-            <ul class="marks" aria-label="Where Plato runs">
-                <li>vLLM</li>
-                <li>SGLang</li>
-                <li>Inference gateways</li>
-                <li>On-prem or cloud</li>
-            </ul>
-            <div class="attach-tabs" data-tabs>
-                <div class="attach-tablist" role="tablist" aria-label="Inference engine">
-                    <button type="button" role="tab" id="attach-tab-vllm" aria-controls="attach-vllm" aria-selected="true">vLLM</button>
-                    <button type="button" role="tab" id="attach-tab-sglang" aria-controls="attach-sglang" aria-selected="false" tabindex="-1">SGLang</button>
-                </div>
-                <pre class="attach" id="attach-vllm" role="tabpanel" aria-labelledby="attach-tab-vllm" tabindex="0"><code>vllm serve $MODEL --kv-transfer-config '{
-  "kv_connector": "PlatonicKVConnector",
-  "kv_connector_module_path": "platonic_tap.engines.vllm_connector",
-  "kv_role": "kv_both",
-  "kv_connector_extra_config": {
-    "endpoint": "https://api.intrinsec.ai",
-    "api_key": "pk_ingest_...",
-    "model_id": "$MODEL"
-  }
-}'</code></pre>
-                <pre class="attach" id="attach-sglang" role="tabpanel" aria-labelledby="attach-tab-sglang" tabindex="0" hidden><code>PLATONIC_TAP_CONFIG='{
-  "endpoint": "https://api.intrinsec.ai",
-  "api_key": "pk_ingest_...",
-  "model_id": "$MODEL"
-}' python -m sglang.launch_server --model-path $MODEL</code></pre>
-            </div>
-            <div class="tap-note">
-                <p class="tap-note-label">The alert rides along</p>
-                <svg class="tap-note-art" viewBox="0 0 410 72" role="img" aria-label="An alert riding on a tool call and on the policy decision that follows" focusable="false">
-                    <rect x="0.5" y="20.5" width="149" height="43" fill="#f3efe4" stroke="rgba(26,31,39,0.35)"/>
-                    <text class="sn-chip" x="75" y="48" text-anchor="middle">tool call</text>
-                    <rect x="12" y="10" width="54" height="20" fill="#8c3a30"/>
-                    <text class="sn-tag" x="39" y="24.5" text-anchor="middle">alert</text>
-                    <line x1="158" y1="42" x2="192" y2="42" stroke="rgba(26,31,39,0.5)" stroke-width="1.4"/>
-                    <polygon points="189,37.5 198,42 189,46.5" fill="rgba(26,31,39,0.5)"/>
-                    <rect x="206.5" y="20.5" width="199" height="43" fill="#f3efe4" stroke="rgba(26,31,39,0.35)"/>
-                    <text class="sn-chip" x="306" y="48" text-anchor="middle">policy decision</text>
-                    <rect x="218" y="10" width="54" height="20" fill="#8c3a30"/>
-                    <text class="sn-tag" x="245" y="24.5" text-anchor="middle">alert</text>
-                </svg>
-                <p class="tap-note-text">The alert rides along with the next event: the tool call, the policy decision. <strong>Your policy decides.</strong></p>
-            </div>
-            <div class="hero-cta">
-                <a href="https://app.intrinsec.ai/login" class="btn-primary">Request access</a>
-                <a href="docs/index.html" class="text-link">Read the docs</a>
-            </div>
-        </div>
-    </section>
 
-    <section class="section" id="tessera">
-        <div class="container">
-            <header class="section-head">
-                <p class="kicker">What it keeps</p>
-                <h2>Tessera.<br><em>Surfaces unusual KV pages, wherever they live.</em></h2>
-                <p class="lede">Watch the KV you already keep. Unusual computations surface themselves. Batteries included, and customizable.</p>
-            </header>
-            <ul class="marks" aria-label="Where Tessera runs">
-                <li>LMCache</li>
-                <li>vLLM Production Stack</li>
-                <li>Dynamo</li>
-                <li>llm-d</li>
-            </ul>
-            <pre class="attach" tabindex="0"><code>lmcache server --l2-adapter '{
-  "type": "plugin",
-  "module_path": "tessera.taps.lmcache_l2",
-  "class_name": "TesseraL2Adapter"
-}'</code></pre>
-            <div class="tap-note is-tessera">
-                <p class="tap-note-label">Bottom-up discovery</p>
-                <svg class="tap-note-art" viewBox="0 0 410 72" role="img" aria-label="A firehose of agent events above a row of KV pages; two unusual pages point up to the events that matter" focusable="false">
-                    <g stroke="rgba(26,31,39,0.24)" stroke-width="3">
-                        <line x1="4.5" y1="8" x2="25.7" y2="8"/><line x1="33.4" y1="8" x2="52.7" y2="8"/><line x1="58.8" y1="8" x2="80.5" y2="8"/><line x1="85.2" y1="8" x2="105.5" y2="8"/><line x1="112" y1="8" x2="137.9" y2="8"/><line x1="142.2" y1="8" x2="158.3" y2="8"/><line x1="162.7" y1="8" x2="188.9" y2="8"/><line x1="195.6" y1="8" x2="206.5" y2="8"/><line x1="214.4" y1="8" x2="243.7" y2="8"/><line x1="250.3" y1="8" x2="272.6" y2="8"/><line x1="277.3" y1="8" x2="287.6" y2="8"/><line x1="293.7" y1="8" x2="304.9" y2="8"/><line x1="309.6" y1="8" x2="324.5" y2="8"/><line x1="328.6" y1="8" x2="347.9" y2="8"/><line x1="353.6" y1="8" x2="380.5" y2="8"/><line x1="386.5" y1="8" x2="409.4" y2="8"/>
-                        <line x1="6.6" y1="18" x2="25.8" y2="18"/><line x1="30.9" y1="18" x2="60.8" y2="18"/><line x1="68.8" y1="18" x2="95.6" y2="18"/><line x1="102.5" y1="18" x2="118.8" y2="18"/><line x1="123.7" y1="18" x2="139.5" y2="18"/><line x1="143.7" y1="18" x2="169.1" y2="18"/><line x1="174.7" y1="18" x2="201.6" y2="18"/><line x1="207.1" y1="18" x2="236.3" y2="18"/><line x1="243.7" y1="18" x2="253.7" y2="18"/><line x1="258.5" y1="18" x2="286.8" y2="18"/><line x1="292.6" y1="18" x2="322.2" y2="18"/><line x1="327.8" y1="18" x2="339.3" y2="18"/><line x1="345.8" y1="18" x2="371.4" y2="18"/><line x1="376.5" y1="18" x2="388.2" y2="18"/><line x1="393.5" y1="18" x2="410" y2="18"/>
-                        <line x1="1.2" y1="28" x2="16.1" y2="28"/><line x1="20.5" y1="28" x2="31.7" y2="28"/><line x1="38.9" y1="28" x2="52.5" y2="28"/><line x1="58.7" y1="28" x2="77.6" y2="28"/><line x1="82.4" y1="28" x2="107" y2="28"/><line x1="111.6" y1="28" x2="134.4" y2="28"/><line x1="138.9" y1="28" x2="157.3" y2="28"/><line x1="162.2" y1="28" x2="177.6" y2="28"/><line x1="185.4" y1="28" x2="211.5" y2="28"/><line x1="216.7" y1="28" x2="244.4" y2="28"/><line x1="249.3" y1="28" x2="267.2" y2="28"/><line x1="274.6" y1="28" x2="297.4" y2="28"/><line x1="301.8" y1="28" x2="331.6" y2="28"/><line x1="336.5" y1="28" x2="351.6" y2="28"/><line x1="358.7" y1="28" x2="375.3" y2="28"/><line x1="380.5" y1="28" x2="391.9" y2="28"/><line x1="396.3" y1="28" x2="410" y2="28"/>
-                        <line x1="6" y1="38" x2="23.4" y2="38"/><line x1="29.3" y1="38" x2="58.4" y2="38"/><line x1="64.4" y1="38" x2="85.9" y2="38"/><line x1="93.3" y1="38" x2="107" y2="38"/><line x1="111.6" y1="38" x2="139.8" y2="38"/><line x1="147" y1="38" x2="162" y2="38"/><line x1="166.8" y1="38" x2="191.6" y2="38"/><line x1="199.3" y1="38" x2="213.3" y2="38"/><line x1="221.1" y1="38" x2="248.7" y2="38"/><line x1="255.1" y1="38" x2="273.6" y2="38"/><line x1="278" y1="38" x2="288.8" y2="38"/><line x1="296.6" y1="38" x2="311.4" y2="38"/><line x1="318.2" y1="38" x2="333.3" y2="38"/><line x1="340.6" y1="38" x2="362.6" y2="38"/><line x1="367.7" y1="38" x2="381.2" y2="38"/><line x1="388.1" y1="38" x2="399.5" y2="38"/>
-                        <line x1="5.6" y1="48" x2="32.6" y2="48"/><line x1="39.1" y1="48" x2="54.7" y2="48"/><line x1="62.4" y1="48" x2="76.5" y2="48"/><line x1="80.5" y1="48" x2="95.9" y2="48"/><line x1="101.7" y1="48" x2="112.9" y2="48"/><line x1="117.6" y1="48" x2="135" y2="48"/><line x1="141.3" y1="48" x2="153.9" y2="48"/><line x1="159.3" y1="48" x2="187.2" y2="48"/><line x1="195.1" y1="48" x2="218.2" y2="48"/><line x1="225" y1="48" x2="246.7" y2="48"/><line x1="251.2" y1="48" x2="261.9" y2="48"/><line x1="266" y1="48" x2="294.2" y2="48"/><line x1="301" y1="48" x2="330.3" y2="48"/><line x1="334.4" y1="48" x2="357.1" y2="48"/><line x1="363" y1="48" x2="387.6" y2="48"/><line x1="392.9" y1="48" x2="410" y2="48"/>
-                    </g>
-                    <g fill="#f3efe4" stroke="rgba(26,31,39,0.45)">
-                        <rect x="1.5" y="56.5" width="12" height="15"/><rect x="37.4" y="56.5" width="12" height="15"/><rect x="73.3" y="56.5" width="12" height="15"/><rect x="145.1" y="56.5" width="12" height="15"/><rect x="181" y="56.5" width="12" height="15"/><rect x="217" y="56.5" width="12" height="15"/><rect x="252.9" y="56.5" width="12" height="15"/><rect x="324.7" y="56.5" width="12" height="15"/><rect x="360.6" y="56.5" width="12" height="15"/><rect x="396.5" y="56.5" width="12" height="15"/>
-                    </g>
-                    <g fill="#8c3a30" stroke="#8c3a30">
-                        <rect x="108.7" y="56" width="13" height="16" stroke="none"/>
-                        <rect x="288.3" y="56" width="13" height="16" stroke="none"/>
-                        <line x1="97.2" y1="18" x2="133.2" y2="18" stroke-width="4"/>
-                        <line x1="115.2" y1="54" x2="115.2" y2="25" stroke-width="1.5"/>
-                        <polygon points="110.7,28 115.2,21 119.7,28" stroke="none"/>
-                        <line x1="276.8" y1="38" x2="312.8" y2="38" stroke-width="4"/>
-                        <line x1="294.8" y1="54" x2="294.8" y2="45" stroke-width="1.5"/>
-                        <polygon points="290.3,48 294.8,41 299.3,48" stroke="none"/>
-                    </g>
-                </svg>
-                <p class="tap-note-text">Too many agent events to watch them all. So start from the computational anomalies, <strong>and work up.</strong></p>
-            </div>
-        </div>
-    </section>
 
-    <section class="section is-band" id="callosum">
+
+    <section class="section platform-products" id="products">
         <div class="container">
-            <header class="section-head">
-                <p class="kicker">What it does</p>
-                <h2>Callosum.<br><em>Binds what the model computed to what the machine did.</em></h2>
-                <p class="lede">A flagged verdict alone is a guess about intent. A sensitive effect alone is a guess about harm. Joined turn by turn, by id, they make an incident, and the verdict usually arrives before the call runs.</p>
-            </header>
-            <figure class="diagram bridge-figure">
-                <div role="img" aria-label="Today the inference engine, the agent loop and the sandbox are joined only by text: prompt and reply, command and output. Beneath them, Plato's verdict leaves the engine keyed by request id, the sandbox sensor reports effects keyed by turn, and Callosum joins the two by id. Callosum can snapshot, contain, hold or pause the sandbox.">
-                    <svg class="diagram-svg is-wide" viewBox="0 0 960 322" aria-hidden="true" focusable="false">
-                        <text class="dg-head" x="100" y="12" text-anchor="middle" fill="#5e6672">INFERENCE</text>
-                        <text class="dg-head" x="465" y="12" text-anchor="middle" fill="#5e6672">HARNESS</text>
-                        <text class="dg-head" x="830" y="12" text-anchor="middle" fill="#5e6672">EXECUTION</text>
-                        <rect x="0.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="100" y="62" text-anchor="middle" fill="#1a1f27">Inference engine</text>
-                        <text class="dg-label" x="100" y="86" text-anchor="middle" fill="#5e6672">vLLM · SGLang</text>
-                        <rect x="365.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="465" y="62" text-anchor="middle" fill="#1a1f27">Agent loop</text>
-                        <text class="dg-label" x="465" y="86" text-anchor="middle" fill="#5e6672">your harness</text>
-                        <rect x="730.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="830" y="62" text-anchor="middle" fill="#1a1f27">Sandbox</text>
-                        <text class="dg-label" x="830" y="86" text-anchor="middle" fill="#5e6672">E2B microVM</text>
-                        <line x1="209" y1="66" x2="356" y2="66" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
-                        <polygon points="210,61.5 201,66 210,70.5" fill="rgba(26,31,39,0.38)"/>
-                        <polygon points="355,61.5 364,66 355,70.5" fill="rgba(26,31,39,0.38)"/>
-                        <text class="dg-label" x="282.5" y="56" text-anchor="middle" fill="#5e6672">prompt, reply</text>
-                        <line x1="574" y1="66" x2="721" y2="66" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
-                        <polygon points="575,61.5 566,66 575,70.5" fill="rgba(26,31,39,0.38)"/>
-                        <polygon points="720,61.5 729,66 720,70.5" fill="rgba(26,31,39,0.38)"/>
-                        <text class="dg-label" x="647.5" y="56" text-anchor="middle" fill="#5e6672">command, output</text>
-                        <line x1="100" y1="104" x2="100" y2="187" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="95.5,186 100,195 104.5,186" fill="#1a1f27"/>
-                        <text class="dg-label" x="88" y="154.5" text-anchor="end" fill="#5e6672">KV, no text</text>
-                        <line x1="830" y1="104" x2="830" y2="187" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="825.5,186 830,195 834.5,186" fill="#1a1f27"/>
-                        <text class="dg-label" x="818" y="154.5" text-anchor="end" fill="#5e6672">files, network, processes</text>
-                        <rect x="0.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-product" x="100" y="230" text-anchor="middle" fill="#1a1f27">Plato</text>
-                        <text class="dg-label" x="100" y="254" text-anchor="middle" fill="#5e6672">verdict at the engine</text>
-                        <rect x="365.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-product" x="465" y="230" text-anchor="middle" fill="#1a1f27">Callosum</text>
-                        <text class="dg-label" x="465" y="254" text-anchor="middle" fill="#5e6672">joins the two, by id</text>
-                        <rect x="730.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="830" y="230" text-anchor="middle" fill="#1a1f27">Sensor</text>
-                        <text class="dg-label" x="830" y="254" text-anchor="middle" fill="#5e6672">in the sandbox</text>
-                        <line x1="200" y1="234" x2="356" y2="234" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="355,229.5 364,234 355,238.5" fill="#1a1f27"/>
-                        <text class="dg-label" x="282.5" y="224" text-anchor="middle" fill="#3a414c">verdict, by request id</text>
-                        <line x1="565" y1="222" x2="721" y2="222" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="720,217.5 729,222 720,226.5" fill="#1a1f27"/>
-                        <text class="dg-label" x="647.5" y="212" text-anchor="middle" fill="#3a414c">turn marker</text>
-                        <line x1="574" y1="246" x2="730" y2="246" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="575,241.5 566,246 575,250.5" fill="#1a1f27"/>
-                        <text class="dg-label" x="647.5" y="266" text-anchor="middle" fill="#3a414c">effects, by turn</text>
-                        <path d="M465 272 V296 H950 V66 H940" fill="none" stroke="#8c3a30" stroke-width="1.5" stroke-dasharray="5 4"/>
-                        <polygon points="940,61.5 931,66 940,70.5" fill="#8c3a30"/>
-                        <text class="dg-label" x="707" y="318" text-anchor="middle" fill="#8c3a30">snapshot, contain, hold, pause</text>
-                    </svg>
-                    <svg class="diagram-svg is-narrow" viewBox="0 0 360 384" aria-hidden="true" focusable="false">
-                        <text class="dg-head" x="78" y="12" text-anchor="middle" fill="#5e6672">INFERENCE</text>
-                        <text class="dg-head" x="282" y="12" text-anchor="middle" fill="#5e6672">EXECUTION</text>
-                        <rect x="0.5" y="24.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="78" y="51" text-anchor="middle" fill="#1a1f27">Inference engine</text>
-                        <text class="dg-label" x="78" y="71" text-anchor="middle" fill="#5e6672">vLLM · SGLang</text>
-                        <rect x="204.5" y="24.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="282" y="51" text-anchor="middle" fill="#1a1f27">Sandbox</text>
-                        <text class="dg-label" x="282" y="71" text-anchor="middle" fill="#5e6672">E2B microVM</text>
-                        <line x1="164" y1="54" x2="196" y2="54" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
-                        <polygon points="165,50 157,54 165,58" fill="rgba(26,31,39,0.38)"/>
-                        <polygon points="195,50 203,54 195,58" fill="rgba(26,31,39,0.38)"/>
-                        <text class="dg-label" x="180" y="45" text-anchor="middle" fill="#5e6672">text</text>
-                        <rect x="0.5" y="140.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-product" x="78" y="168" text-anchor="middle" fill="#1a1f27">Plato</text>
-                        <text class="dg-label" x="78" y="188" text-anchor="middle" fill="#5e6672">verdict, no text</text>
-                        <rect x="204.5" y="140.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-name" x="282" y="167" text-anchor="middle" fill="#1a1f27">Sensor</text>
-                        <text class="dg-label" x="282" y="187" text-anchor="middle" fill="#5e6672">effects, by turn</text>
-                        <line x1="78" y1="84" x2="78" y2="131" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="74,131 78,139 82,131" fill="#1a1f27"/>
-                        <line x1="282" y1="84" x2="282" y2="131" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="278,131 282,139 286,131" fill="#1a1f27"/>
-                        <rect x="90.5" y="278.5" width="179" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="dg-product" x="180" y="306" text-anchor="middle" fill="#1a1f27">Callosum</text>
-                        <text class="dg-label" x="180" y="326" text-anchor="middle" fill="#5e6672">joins the two, by id</text>
-                        <path d="M78 200 V308 H82" fill="none" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="81,304 89,308 81,312" fill="#1a1f27"/>
-                        <path d="M282 200 V308 H278" fill="none" stroke="#1a1f27" stroke-width="1.5"/>
-                        <polygon points="279,304 271,308 279,312" fill="#1a1f27"/>
-                        <text class="dg-label" x="88" y="228" fill="#3a414c">verdict,</text>
-                        <text class="dg-label" x="88" y="246" fill="#3a414c">by request id</text>
-                        <text class="dg-label" x="272" y="228" text-anchor="end" fill="#3a414c">effects,</text>
-                        <text class="dg-label" x="272" y="246" text-anchor="end" fill="#3a414c">by turn</text>
-                        <path d="M180 278 V112 H264 V93" fill="none" stroke="#8c3a30" stroke-width="1.5" stroke-dasharray="5 4"/>
-                        <polygon points="260,93 264,85 268,93" fill="#8c3a30"/>
-                        <text class="dg-label" x="180" y="360" text-anchor="middle" fill="#8c3a30">can hold the call before it runs</text>
-                    </svg>
+            <header class="platform-list-head">
+                <div>
+                    <p class="kicker">Choose a product</p>
+                    <h2>Three products. One platform.</h2>
                 </div>
-                <figcaption class="drawing-caption">
-                    <span>Today only text crosses between the two worlds.</span>
-                    <span>Callosum carries the engine's verdict across, by id.</span>
-                </figcaption>
-            </figure>
-            <ul class="marks" aria-label="Where Callosum runs">
-                <li>E2B sandboxes</li>
-                <li>vLLM</li>
-                <li>SGLang</li>
-                <li>OpenAI-compatible clients</li>
-                <li>OpenTelemetry</li>
-            </ul>
-            <pre class="attach" tabindex="0"><code>s = callosum.session(sbx, verdicts="https://api.intrinsec.ai", mode="protect")
-llm = s.openai(openai.OpenAI(base_url=ENGINE_URL))</code></pre>
+                <p>Start with the part of your stack you need to see. Each product runs beside infrastructure you already operate, under one account.</p>
+            </header>
+            <ol class="platform-rail" aria-label="Intrinsec AI products">
+                <li>
+                    <a href="plato.html">
+                        <span class="platform-index">01</span>
+                        <span class="platform-place">Model</span>
+                        <span class="platform-product">
+                            <strong>Plato</strong>
+                            <span>Learn, surface and act on what does not fit your inference traffic.</span>
+                        </span>
+                        <span class="platform-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="tessera.html">
+                        <span class="platform-index">02</span>
+                        <span class="platform-place">Memory</span>
+                        <span class="platform-product">
+                            <strong>Tessera</strong>
+                            <span>Surface unusual KV pages wherever they already live.</span>
+                        </span>
+                        <span class="platform-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="callosum.html">
+                        <span class="platform-index">03</span>
+                        <span class="platform-place">Machine</span>
+                        <span class="platform-product">
+                            <strong>Callosum</strong>
+                            <span>Bind what the model computed to what the machine did.</span>
+                        </span>
+                        <span class="platform-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            </ol>
         </div>
     </section>
 
@@ -670,9 +365,9 @@ llm = s.openai(openai.OpenAI(base_url=ENGINE_URL))</code></pre>
                 </div>
                 <div class="footer-col" aria-label="Platform">
                     <h2>Platform</h2>
-                    <a href="products.html#plato">Plato</a>
-                    <a href="products.html#tessera">Tessera</a>
-                    <a href="products.html#callosum">Callosum</a>
+                    <a href="plato.html">Plato</a>
+                    <a href="tessera.html">Tessera</a>
+                    <a href="callosum.html">Callosum</a>
                     <a href="docs/index.html">Docs</a>
                     <a href="https://app.intrinsec.ai/login">Sign in</a>
                 </div>
