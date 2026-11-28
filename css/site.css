@@ -1287,6 +1287,24 @@ ol.doc-list { list-style: decimal; }
 }
 
 /* ===== Research ===== */
+.talk {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 40px 56px;
+    align-items: center;
+    margin-bottom: 80px;
+    scroll-margin-top: 88px;
+}
+.talk-copy {
+    padding: 8px 0 8px 28px;
+    border-left: 2px solid var(--ink);
+}
+.talk h2 {
+    font-size: clamp(28px, 3vw, 38px);
+    margin-bottom: 16px;
+}
+.talk .lede { margin-top: 0; font-size: 18px; }
+
 .lead {
     max-width: 760px;
     padding: 8px 0 8px 28px;
@@ -1600,6 +1618,7 @@ ol.doc-list { list-style: decimal; }
     .pair,
     .pair.is-three,
     .split,
+    .talk,
     .footer-grid { grid-template-columns: 1fr; }
     .hero-split.is-compact .hero-figure { margin-top: 8px; max-width: 280px; }
     .kpis { grid-template-columns: 1fr 1fr; }
