@@ -63,7 +63,74 @@
             <article class="doc">
                 <section id="how-it-works">
                     <h2>How it works</h2>
-                    <p>Plato has two parts. <strong>platonic-tap</strong> is a small client that runs inside your inference engine, at the extension point the engine provides for it: a KV connector on vLLM, a plugin on SGLang. For each prompt, it reads the KV cache the engine has already computed, reduces each page of it to a compact vector, and sends those vectors to the <strong>scoring server</strong>, hosted at <code>api.intrinsec.ai</code> or on-prem in your own environment. The server learns what your traffic normally looks like and scores every request against it.</p>
+                    <figure class="doc-figure">
+                        <div role="img" aria-label="Plato attaches to the inference engine, Tessera to KV storage, and Callosum to the agent sandbox.">
+                            <svg class="doc-svg is-wide" viewBox="0 0 720 204" aria-hidden="true" focusable="false">
+                                <text class="ds-head" x="110" y="12" text-anchor="middle" fill="#5e6672">MODEL</text>
+                                <text class="ds-head" x="360" y="12" text-anchor="middle" fill="#5e6672">MEMORY</text>
+                                <text class="ds-head" x="610" y="12" text-anchor="middle" fill="#5e6672">MACHINE</text>
+                                <rect x="0.5" y="28.5" width="219" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="110" y="58" text-anchor="middle" fill="#1a1f27">Inference engine</text>
+                                <text class="ds-label" x="110" y="80" text-anchor="middle" fill="#5e6672">vLLM · SGLang</text>
+                                <rect x="250.5" y="28.5" width="219" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="360" y="58" text-anchor="middle" fill="#1a1f27">KV storage</text>
+                                <text class="ds-label" x="360" y="80" text-anchor="middle" fill="#5e6672">via LMCache</text>
+                                <rect x="500.5" y="28.5" width="219" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="610" y="58" text-anchor="middle" fill="#1a1f27">Agent sandbox</text>
+                                <text class="ds-label" x="610" y="80" text-anchor="middle" fill="#5e6672">where tool calls run</text>
+                                <line x1="220" y1="62" x2="242" y2="62" stroke="rgba(26,31,39,0.35)"/>
+                                <polygon points="241,58 249,62 241,66" fill="rgba(26,31,39,0.5)"/>
+                                <line x1="470" y1="62" x2="492" y2="62" stroke="rgba(26,31,39,0.35)"/>
+                                <polygon points="491,58 499,62 491,66" fill="rgba(26,31,39,0.5)"/>
+                                <line x1="110" y1="96" x2="110" y2="123" stroke="#1a1f27" stroke-width="1.4"/>
+                                <polygon points="106,122 110,130 114,122" fill="#1a1f27"/>
+                                <line x1="360" y1="96" x2="360" y2="123" stroke="#1a1f27" stroke-width="1.4"/>
+                                <polygon points="356,122 360,130 364,122" fill="#1a1f27"/>
+                                <line x1="610" y1="96" x2="610" y2="123" stroke="#1a1f27" stroke-width="1.4"/>
+                                <polygon points="606,122 610,130 614,122" fill="#1a1f27"/>
+                                <rect x="0.5" y="130.5" width="219" height="65" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-product" x="110" y="158" text-anchor="middle" fill="#1a1f27">Plato</text>
+                                <text class="ds-label" x="110" y="180" text-anchor="middle" fill="#5e6672">acts at the engine</text>
+                                <rect x="250.5" y="130.5" width="219" height="65" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-product" x="360" y="158" text-anchor="middle" fill="#1a1f27">Tessera</text>
+                                <text class="ds-label" x="360" y="180" text-anchor="middle" fill="#5e6672">surfaces in storage</text>
+                                <rect x="500.5" y="130.5" width="219" height="65" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-product" x="610" y="158" text-anchor="middle" fill="#1a1f27">Callosum</text>
+                                <text class="ds-label" x="610" y="180" text-anchor="middle" fill="#5e6672">binds verdict to effect</text>
+                            </svg>
+                            <svg class="doc-svg is-narrow" viewBox="0 0 360 320" aria-hidden="true" focusable="false">
+                                <text class="ds-head" x="0" y="12" fill="#5e6672">MODEL</text>
+                                <rect x="0.5" y="24.5" width="151" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="76" y="53" text-anchor="middle" fill="#1a1f27">Inference engine</text>
+                                <text class="ds-label" x="76" y="75" text-anchor="middle" fill="#5e6672">vLLM · SGLang</text>
+                                <line x1="152" y1="58" x2="199" y2="58" stroke="#1a1f27" stroke-width="1.4"/>
+                                <polygon points="198,54 206,58 198,62" fill="#1a1f27"/>
+                                <rect x="207.5" y="24.5" width="152" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-product" x="284" y="53" text-anchor="middle" fill="#1a1f27">Plato</text>
+                                <text class="ds-label" x="284" y="75" text-anchor="middle" fill="#5e6672">acts at the engine</text>
+                                <text class="ds-head" x="0" y="122" fill="#5e6672">MEMORY</text>
+                                <rect x="0.5" y="134.5" width="151" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="76" y="163" text-anchor="middle" fill="#1a1f27">KV storage</text>
+                                <text class="ds-label" x="76" y="185" text-anchor="middle" fill="#5e6672">via LMCache</text>
+                                <line x1="152" y1="168" x2="199" y2="168" stroke="#1a1f27" stroke-width="1.4"/>
+                                <polygon points="198,164 206,168 198,172" fill="#1a1f27"/>
+                                <rect x="207.5" y="134.5" width="152" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-product" x="284" y="163" text-anchor="middle" fill="#1a1f27">Tessera</text>
+                                <text class="ds-label" x="284" y="185" text-anchor="middle" fill="#5e6672">surfaces in storage</text>
+                                <text class="ds-head" x="0" y="232" fill="#5e6672">MACHINE</text>
+                                <rect x="0.5" y="244.5" width="151" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="76" y="273" text-anchor="middle" fill="#1a1f27">Agent sandbox</text>
+                                <text class="ds-label" x="76" y="295" text-anchor="middle" fill="#5e6672">tool calls run</text>
+                                <line x1="152" y1="278" x2="199" y2="278" stroke="#1a1f27" stroke-width="1.4"/>
+                                <polygon points="198,274 206,278 198,282" fill="#1a1f27"/>
+                                <rect x="207.5" y="244.5" width="152" height="67" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-product" x="284" y="273" text-anchor="middle" fill="#1a1f27">Callosum</text>
+                                <text class="ds-label" x="284" y="295" text-anchor="middle" fill="#5e6672">binds verdict to effect</text>
+                            </svg>
+                        </div>
+                        <figcaption class="drawing-caption"><span>Three taps. One platform.</span><span>Beside your stack.</span></figcaption>
+                    </figure>
+                    <p><strong>Plato</strong> runs inside your inference engine through its existing extension point: a KV connector on vLLM or a plugin on SGLang. It reduces each KV page in place and sends compact vectors to the scoring server, hosted at <code>api.intrinsec.ai</code> or on-prem. The server learns your baseline and returns verdicts by id.</p>
                     <p>The tap is read-only. It never changes what the engine computes, never writes into the cache, and never holds up a request. If the scoring server is slow or unreachable, you miss detections; you never lose latency or throughput. On a setup it can't read, the tap turns itself off with one log line and the engine keeps serving.</p>
                     <p><strong>Callosum</strong> wraps your OpenAI client and E2B sandbox, in your agent's own process. It reads Plato's verdicts and joins them, by id, to what each tool call did inside the sandbox.</p>
                     <p><strong>Tessera</strong> plugs into LMCache and surfaces unusual KV pages where you already keep them.</p>
@@ -71,6 +138,49 @@
 
                 <section id="privacy">
                     <h2>What leaves your machine</h2>
+                    <figure class="doc-figure is-flow">
+                        <div role="img" aria-label="KV pages stay in your engine. Plato reduces them in place and sends only pooled vectors and opaque ids to the scoring server. Verdicts return by request id.">
+                            <svg class="doc-svg is-wide" viewBox="0 0 720 196" aria-hidden="true" focusable="false">
+                                <rect x="0.5" y="26.5" width="219" height="119" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="110" y="58" text-anchor="middle" fill="#1a1f27">Your engine</text>
+                                <text class="ds-product" x="110" y="88" text-anchor="middle" fill="#1a1f27">KV pages</text>
+                                <text class="ds-label" x="110" y="119" text-anchor="middle" fill="#8c3a30">prompt and response stay here</text>
+                                <rect x="270.5" y="66.5" width="179" height="39" fill="#e7e1d2" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="360" y="91" text-anchor="middle" fill="#1a1f27">reduce each page</text>
+                                <line x1="220" y1="78" x2="262" y2="78" stroke="#0b6a72" stroke-width="1.5"/>
+                                <polygon points="261,74 269,78 261,82" fill="#0b6a72"/>
+                                <line x1="450" y1="78" x2="492" y2="78" stroke="#0b6a72" stroke-width="1.5"/>
+                                <polygon points="491,74 499,78 491,82" fill="#0b6a72"/>
+                                <text class="ds-note" x="360" y="48" text-anchor="middle" fill="#0b6a72">pooled vectors · opaque ids · no text</text>
+                                <line x1="499" y1="124" x2="228" y2="124" stroke="#1a1f27" stroke-width="1.3"/>
+                                <polygon points="229,120 221,124 229,128" fill="#1a1f27"/>
+                                <text class="ds-note" x="360" y="147" text-anchor="middle" fill="#5e6672">verdict, by request id</text>
+                                <rect x="500.5" y="26.5" width="219" height="119" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="610" y="69" text-anchor="middle" fill="#1a1f27">Scoring server</text>
+                                <text class="ds-label" x="610" y="96" text-anchor="middle" fill="#5e6672">hosted or on-prem</text>
+                                <text class="ds-label" x="610" y="120" text-anchor="middle" fill="#5e6672">learns your baseline</text>
+                            </svg>
+                            <svg class="doc-svg is-narrow" viewBox="0 0 360 314" aria-hidden="true" focusable="false">
+                                <rect x="0.5" y="0.5" width="359" height="79" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="180" y="29" text-anchor="middle" fill="#1a1f27">Your engine · KV pages</text>
+                                <text class="ds-label" x="180" y="56" text-anchor="middle" fill="#8c3a30">prompt and response stay here</text>
+                                <line x1="180" y1="80" x2="180" y2="111" stroke="#0b6a72" stroke-width="1.5"/>
+                                <polygon points="176,110 180,118 184,110" fill="#0b6a72"/>
+                                <text class="ds-note" x="194" y="102" fill="#0b6a72">pooled vectors · ids · no text</text>
+                                <rect x="90.5" y="118.5" width="179" height="43" fill="#e7e1d2" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="180" y="145" text-anchor="middle" fill="#1a1f27">reduce each page</text>
+                                <line x1="180" y1="162" x2="180" y2="193" stroke="#0b6a72" stroke-width="1.5"/>
+                                <polygon points="176,192 180,200 184,192" fill="#0b6a72"/>
+                                <rect x="0.5" y="200.5" width="359" height="79" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                                <text class="ds-name" x="180" y="230" text-anchor="middle" fill="#1a1f27">Scoring server</text>
+                                <text class="ds-label" x="180" y="256" text-anchor="middle" fill="#5e6672">hosted or on-prem · learns your baseline</text>
+                                <path d="M330 280 V302 H30 V88" fill="none" stroke="#1a1f27" stroke-width="1.3"/>
+                                <polygon points="26,89 30,81 34,89" fill="#1a1f27"/>
+                                <text class="ds-note" x="180" y="313" text-anchor="middle" fill="#5e6672">verdict, by request id</text>
+                            </svg>
+                        </div>
+                        <figcaption class="drawing-caption"><span>The computation is reduced in place.</span><span>The prompt never crosses.</span></figcaption>
+                    </figure>
                     <p>Plato's wire format has no field for prompt text. For each prompt, the tap sends:</p>
                     <ul class="doc-list">
                         <li>a pooled vector for each page of the prompt, at each tapped layer;</li>
@@ -99,8 +209,8 @@
                 </section>
 
                 <section id="connect">
-                    <h2>Connect your engine</h2>
-                    <p>The tap takes the same three settings on both engines: the scoring server, your ingest key and the model name.</p>
+                    <h2>Your first flagged request</h2>
+                    <p>Connect Plato with the same three settings on either engine: the scoring server, your ingest key and the model name.</p>
                     <div class="attach-tabs" data-tabs>
                         <div class="attach-tablist" role="tablist" aria-label="Inference engine">
                             <button type="button" role="tab" id="attach-tab-vllm" aria-controls="attach-vllm" aria-selected="true">vLLM</button>

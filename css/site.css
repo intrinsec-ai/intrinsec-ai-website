@@ -1233,6 +1233,39 @@ ol.doc-list { list-style: decimal; }
 .doc .note { margin-top: 32px; }
 .doc .note h3 { margin-top: 0; }
 .doc .note p { margin-top: 0; }
+.doc-figure { margin: 32px 0 36px; }
+.doc-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color-scheme: only light;
+}
+.doc-svg.is-narrow { display: none; }
+.doc-svg text { font-family: var(--sans); }
+.doc-svg .ds-head {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+}
+.doc-svg .ds-name { font-size: 15px; font-weight: 600; }
+.doc-svg .ds-product {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.doc-svg .ds-label {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+}
+.doc-svg .ds-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+}
+.doc-figure .drawing-caption { margin-top: 14px; font-size: 0.9rem; }
 
 /* ===== Notes / pair ===== */
 .note {
@@ -1811,6 +1844,14 @@ ol.doc-list { list-style: decimal; }
 }
 
 @media (max-width: 640px) {
+    .doc-svg.is-wide { display: none; }
+    .doc-svg.is-narrow { display: block; }
+    .doc-svg.is-narrow .ds-head { font-size: 9px; }
+    .doc-svg.is-narrow .ds-name { font-size: 13px; }
+    .doc-svg.is-narrow .ds-product { font-size: 17px; }
+    .doc-svg.is-narrow .ds-label { font-size: 11.5px; }
+    .doc-svg.is-narrow .ds-note { font-size: 8.5px; }
+
     .platform-rail a {
         grid-template-columns: 32px minmax(0, 1fr) 24px;
         gap: 6px 14px;
