@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tessera and Plato · Intrinsec AI</title>
-    <meta name="description" content="Tessera surfaces unusual KV pages, wherever they live. Plato acts on what doesn't fit your inference traffic.">
+    <title>Plato, Tessera and Callosum · Intrinsec AI</title>
+    <meta name="description" content="What your AI computes, keeps, and does. Plato acts on what doesn't fit your inference traffic, Tessera surfaces unusual KV pages, and Callosum binds what the model computed to what the machine did.">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#F3EFE4">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta property="og:title" content="Tessera and Plato · Intrinsec AI">
-    <meta property="og:description" content="Tessera surfaces unusual KV pages, wherever they live. Plato acts on what doesn't fit your inference traffic.">
+    <meta property="og:title" content="Plato, Tessera and Callosum · Intrinsec AI">
+    <meta property="og:description" content="What your AI computes, keeps, and does. Three taps on the stack you already run. We never see the prompt.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="intrinsec-ai-logo-dark-on-bg.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -29,23 +29,21 @@
                 <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
             </a>
             <nav class="nav" aria-label="Primary">
-                <a href="index.html">Home</a>
-                <a href="products.html" aria-current="page">Products</a>
+                <a href="products.html" aria-current="page">Platform</a>
                 <a href="docs/index.html">Docs</a>
                 <a href="blog/index.html">Research</a>
             </nav>
             <a class="header-signin" href="https://app.intrinsec.ai/login">Sign in</a>
-            <a class="header-cta" href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Become a design partner</a>
+            <a class="header-cta" href="https://app.intrinsec.ai/login">Request access</a>
             <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
         </div>
         <div class="nav-panel" id="mobile-nav" data-nav-panel hidden>
             <div class="container">
-                <a href="index.html">Home</a>
-                <a href="products.html" aria-current="page">Products</a>
+                <a href="products.html" aria-current="page">Platform</a>
                 <a href="docs/index.html">Docs</a>
                 <a href="blog/index.html">Research</a>
                 <a href="https://app.intrinsec.ai/login">Sign in</a>
-                <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Become a design partner</a>
+                <a href="https://app.intrinsec.ai/login">Request access</a>
             </div>
         </div>
     </header>
@@ -54,16 +52,14 @@
 
     <section class="hero is-tight">
         <div class="container">
-            <p class="kicker">Intrinsec AI · Products</p>
-            <h1>Securing the foundation of the <em>inference stack.</em></h1>
-            <ul class="pills" aria-label="How we sit">
-                <li>KV cache first</li>
-                <li>We never see the prompt</li>
-            </ul>
-            <div class="hero-cta">
-                <a href="#tessera" class="btn-secondary">Tessera</a>
-                <a href="#plato" class="btn-primary">Plato</a>
-            </div>
+            <p class="kicker">The platform</p>
+            <h1>What your AI computes, keeps, <em>and does.</em></h1>
+            <p class="lede">Three taps on the stack you already run. One account for all three. We never see the prompt.</p>
+            <nav class="jump" aria-label="Products">
+                <a href="#plato" class="text-link">Plato</a>
+                <a href="#tessera" class="text-link">Tessera</a>
+                <a href="#callosum" class="text-link">Callosum</a>
+            </nav>
         </div>
     </section>
 
@@ -71,10 +67,10 @@
         <div class="container">
             <header class="section-head">
                 <p class="kicker">Where they sit</p>
-                <h2>Two taps on the stack you already run.</h2>
+                <h2>Three taps on the stack you already run.</h2>
             </header>
             <figure class="stack-figure">
-                <svg class="stack-svg" viewBox="0 44 960 308" fill="#1a1f27" role="img" aria-labelledby="stack-title stack-desc" focusable="false">
+                <svg class="stack-svg" viewBox="0 44 960 356" fill="#1a1f27" role="img" aria-labelledby="stack-title stack-desc" focusable="false">
                     <style>
                         .sf-box { fill: #f3efe4; stroke: rgba(26, 31, 39, 0.22); stroke-width: 1; }
                         .sf-tile { fill: #e7e1d2; stroke: rgba(26, 31, 39, 0.14); stroke-width: 1; }
@@ -82,100 +78,122 @@
                         .sf-page.is-odd,
                         .sf-tile.is-found { fill: #8c3a30; stroke: #8c3a30; }
                         .sf-arrow { fill: rgba(26, 31, 39, 0.5); }
-                        .sf-act-arrow { fill: #8c3a30; }
+                        .sf-act-arrow, .sf-hold-arrow, .sf-verdict-arrow { fill: #8c3a30; }
                         .sf-name, .sf-verb, .sf-product { fill: #1a1f27; }
                         .sf-label { fill: #5e6672; }
                         .sf-rail { stroke: rgba(26, 31, 39, 0.28); stroke-width: 1; }
                         .sf-req { stroke: rgba(26, 31, 39, 0.35); stroke-width: 1.5; }
-                        .sf-act, .sf-read { stroke: #1a1f27; stroke-width: 1.5; }
+                        .sf-act, .sf-read, .sf-hold { stroke: #1a1f27; stroke-width: 1.5; }
+                        .sf-calls { stroke: rgba(26, 31, 39, 0.24); stroke-width: 3; }
+                        .sf-call.is-held { stroke: #8c3a30; stroke-width: 4; }
+                        .sf-verdict { fill: none; stroke: rgba(26, 31, 39, 0.35); stroke-width: 1.5; }
+                        .sf-trace { fill: none; stroke: #8c3a30; stroke-width: 1.5; }
                         .sf-ring { fill: none; stroke: #8c3a30; stroke-width: 1.5; }
                     </style>
-                    <title id="stack-title">Plato taps the inference engine; Tessera taps KV storage through the KV management layer</title>
-                    <desc id="stack-desc">Requests enter the inference engine (vLLM or SGLang). The engine hands KV pages to the KV management layer (LMCache), which writes them to KV storage, the only copy. Plato sits at the engine and acts on what doesn't fit. Tessera sits in storage, via LMCache, and surfaces unusual pages. The prompt is never read, and storage is never copied.</desc>
+                    <title id="stack-title">Plato taps the inference engine, Tessera taps KV storage through LMCache, and Callosum taps the agent's sandbox</title>
+                    <desc id="stack-desc">Requests enter the inference engine (vLLM or SGLang), which writes KV pages through LMCache to KV storage, the only copy. Plato sits at the engine and acts on what doesn't fit. Tessera sits in storage and surfaces unusual pages. Callosum sits in the agent's sandbox, where tool calls run. Plato's verdict reaches Callosum by request id, and Callosum holds the flagged turn's call. The prompt is never read, and storage is never copied.</desc>
 
-                    <text class="sf-label" x="40" y="88">Requests</text>
-                    <line class="sf-req" x1="40" y1="118" x2="176" y2="118"/>
-                    <line class="sf-req" x1="40" y1="132" x2="176" y2="132" style="--d: -0.5s"/>
-                    <line class="sf-req" x1="40" y1="146" x2="176" y2="146" style="--d: -0.9s"/>
+                    <text class="sf-label" x="12" y="88">Requests</text>
+                    <line class="sf-req" x1="12" y1="118" x2="116" y2="118"/>
+                    <line class="sf-req" x1="12" y1="132" x2="116" y2="132" style="--d: -0.5s"/>
+                    <line class="sf-req" x1="12" y1="146" x2="116" y2="146" style="--d: -0.9s"/>
 
-                    <rect class="sf-box" x="180" y="82" width="180" height="100" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                    <text class="sf-name" x="270" y="128" text-anchor="middle">Inference engine</text>
-                    <text class="sf-label" x="270" y="154" text-anchor="middle">vLLM · SGLang</text>
+                    <rect class="sf-box" x="120" y="82" width="210" height="100" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                    <text class="sf-name" x="225" y="128" text-anchor="middle">Inference engine</text>
+                    <text class="sf-label" x="225" y="154" text-anchor="middle">vLLM · SGLang</text>
 
-                    <line class="sf-rail" x1="360" y1="132" x2="418" y2="132"/>
-                    <polygon class="sf-arrow" points="412,128 420,132 412,136"/>
+                    <line class="sf-rail" x1="330" y1="132" x2="388" y2="132"/>
+                    <polygon class="sf-arrow" points="386,128 394,132 386,136"/>
 
-                    <rect class="sf-box" x="420" y="82" width="180" height="100" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                    <text class="sf-name" x="510" y="118" text-anchor="middle">KV management</text>
-                    <text class="sf-name" x="510" y="140" text-anchor="middle">layer</text>
-                    <text class="sf-label" x="510" y="166" text-anchor="middle">LMCache</text>
-
-                    <line class="sf-rail" x1="600" y1="132" x2="658" y2="132"/>
-                    <polygon class="sf-arrow" points="652,128 660,132 652,136"/>
-
-                    <rect class="sf-box" x="660" y="60" width="260" height="144" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                    <text class="sf-name" x="790" y="92" text-anchor="middle">KV storage</text>
-                    <text class="sf-label" x="790" y="114" text-anchor="middle">the only copy</text>
+                    <rect class="sf-box" x="394" y="60" width="240" height="144" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                    <text class="sf-name" x="514" y="92" text-anchor="middle">KV storage</text>
+                    <text class="sf-label" x="514" y="114" text-anchor="middle">via LMCache</text>
                     <g class="sf-mosaic" fill="#e7e1d2" stroke="rgba(26,31,39,0.14)">
-                        <rect class="sf-tile" x="713" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="733" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="753" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="773" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="793" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="813" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="833" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="853" y="130" width="14" height="14"/>
-                        <rect class="sf-tile" x="713" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="733" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="753" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="773" y="150" width="14" height="14"/>
-                        <rect class="sf-tile is-found" x="793" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="813" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="833" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="853" y="150" width="14" height="14"/>
-                        <rect class="sf-tile" x="713" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="733" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="753" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="773" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="793" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="813" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="833" y="170" width="14" height="14"/>
-                        <rect class="sf-tile" x="853" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="437" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="457" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="477" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="497" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="517" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="537" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="557" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="577" y="130" width="14" height="14"/>
+                        <rect class="sf-tile" x="437" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="457" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="477" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="497" y="150" width="14" height="14"/>
+                        <rect class="sf-tile is-found" x="517" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="537" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="557" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="577" y="150" width="14" height="14"/>
+                        <rect class="sf-tile" x="437" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="457" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="477" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="497" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="517" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="537" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="557" y="170" width="14" height="14"/>
+                        <rect class="sf-tile" x="577" y="170" width="14" height="14"/>
                     </g>
-                    <circle class="sf-ring is-found" cx="800" cy="157" r="12"/>
+                    <circle class="sf-ring is-found" cx="524" cy="157" r="12"/>
 
-                    <line class="sf-act" x1="270" y1="190" x2="270" y2="240"/>
-                    <polygon class="sf-act-arrow" points="265,191 270,182 275,191"/>
-                    <circle class="sf-ring is-act" cx="270" cy="182" r="8"/>
+                    <rect class="sf-box" x="700" y="60" width="240" height="144" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                    <text class="sf-name" x="820" y="92" text-anchor="middle">Agent sandbox</text>
+                    <text class="sf-label" x="820" y="114" text-anchor="middle">where tool calls run</text>
+                    <g class="sf-calls" stroke="rgba(26,31,39,0.24)" stroke-width="3">
+                        <line x1="736" y1="140" x2="758" y2="140"/><line x1="764" y1="140" x2="796" y2="140"/><line x1="802" y1="140" x2="818" y2="140"/><line x1="824" y1="140" x2="860" y2="140"/><line x1="866" y1="140" x2="904" y2="140"/>
+                        <line x1="736" y1="158" x2="768" y2="158"/><line x1="774" y1="158" x2="796" y2="158"/><line x1="844" y1="158" x2="870" y2="158"/><line x1="876" y1="158" x2="904" y2="158"/>
+                        <line x1="736" y1="176" x2="752" y2="176"/><line x1="758" y1="176" x2="790" y2="176"/><line x1="796" y1="176" x2="820" y2="176"/><line x1="826" y1="176" x2="858" y2="176"/><line x1="864" y1="176" x2="904" y2="176"/>
+                    </g>
+                    <line class="sf-call is-held" x1="802" y1="158" x2="838" y2="158" stroke="#8c3a30" stroke-width="4"/>
+                    <circle class="sf-ring is-hold" cx="820" cy="158" r="13"/>
 
-                    <line class="sf-read" x1="790" y1="204" x2="790" y2="240"/>
+                    <line class="sf-act" x1="225" y1="190" x2="225" y2="240"/>
+                    <polygon class="sf-act-arrow" points="220,191 225,182 230,191"/>
+                    <circle class="sf-ring is-act" cx="225" cy="182" r="8"/>
 
-                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: 0s;    --tx: 46px"/>
-                    <rect class="sf-page is-odd" x="360" y="125" width="14" height="14" fill="#8c3a30" style="--d: -8.8s; --tx: 22px"/>
-                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -0.8s; --tx: 252px"/>
-                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -1.6s; --tx: 284px"/>
-                    <rect class="sf-page"        x="360" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -2.4s; --tx: 268px"/>
+                    <line class="sf-read" x1="514" y1="204" x2="514" y2="240"/>
+
+                    <line class="sf-hold" x1="820" y1="212" x2="820" y2="240"/>
+                    <polygon class="sf-hold-arrow" points="815,213 820,204 825,213"/>
+
+                    <rect class="sf-page"        x="330" y="125" width="14" height="14" fill="#e7e1d2" style="--d: 0s;    --tx: 40px"/>
+                    <rect class="sf-page is-odd" x="330" y="125" width="14" height="14" fill="#8c3a30" style="--d: -8.8s; --tx: 20px"/>
+                    <rect class="sf-page"        x="330" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -1.6s; --tx: 40px"/>
+                    <rect class="sf-page"        x="330" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -2.4s; --tx: 40px"/>
+                    <rect class="sf-page"        x="330" y="125" width="14" height="14" fill="#e7e1d2" style="--d: -3.2s; --tx: 40px"/>
+
+                    <path class="sf-verdict" d="M225 336 V364 H820 V346"/>
+                    <path class="sf-trace" d="M225 336 V364 H820 V346"/>
+                    <polygon class="sf-verdict-arrow" points="815,346 820,337 825,346"/>
+                    <text class="sf-label" x="522" y="390" text-anchor="middle">verdict, by request id</text>
 
                     <a class="sf-tap" href="#plato" aria-label="Plato: acts on what doesn't fit, at the inference engine">
-                        <rect class="sf-box" x="180" y="240" width="180" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="sf-product" x="270" y="274" text-anchor="middle">Plato</text>
-                        <text class="sf-label" x="270" y="298" text-anchor="middle">At the engine</text>
-                        <text class="sf-verb" x="270" y="322" text-anchor="middle">Acts on what doesn't fit.</text>
+                        <rect class="sf-box" x="120" y="240" width="210" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="sf-product" x="225" y="274" text-anchor="middle">Plato</text>
+                        <text class="sf-label" x="225" y="298" text-anchor="middle">At the engine</text>
+                        <text class="sf-verb" x="225" y="322" text-anchor="middle">Acts on what doesn't fit.</text>
                     </a>
 
                     <a class="sf-tap" href="#tessera" aria-label="Tessera: surfaces unusual pages, in storage via LMCache">
-                        <rect class="sf-box" x="660" y="240" width="260" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
-                        <text class="sf-product" x="790" y="274" text-anchor="middle">Tessera</text>
-                        <text class="sf-label" x="790" y="298" text-anchor="middle">In storage, via LMCache</text>
-                        <text class="sf-verb" x="790" y="322" text-anchor="middle">Surfaces unusual pages.</text>
+                        <rect class="sf-box" x="394" y="240" width="240" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="sf-product" x="514" y="274" text-anchor="middle">Tessera</text>
+                        <text class="sf-label" x="514" y="298" text-anchor="middle">In storage, via LMCache</text>
+                        <text class="sf-verb" x="514" y="322" text-anchor="middle">Surfaces unusual pages.</text>
+                    </a>
+
+                    <a class="sf-tap" href="#callosum" aria-label="Callosum: binds the verdict to the effect, in the agent's sandbox">
+                        <rect class="sf-box" x="700" y="240" width="240" height="96" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="sf-product" x="820" y="274" text-anchor="middle">Callosum</text>
+                        <text class="sf-label" x="820" y="298" text-anchor="middle">In the agent's sandbox</text>
+                        <text class="sf-verb" x="820" y="322" text-anchor="middle">Binds verdict to effect.</text>
                     </a>
                 </svg>
                 <figcaption class="drawing-caption">
-                    <span>Requests become KV pages. Plato acts at the engine. Tessera surfaces in storage.</span>
+                    <span>Plato acts at the engine. Tessera surfaces in storage. Callosum holds the call.</span>
                     <span>Beside your stack. Never the prompt.</span>
                 </figcaption>
             </figure>
-            <ul class="stack-fallback" aria-label="Where Plato and Tessera sit">
+            <ul class="stack-fallback" aria-label="Where Plato, Tessera and Callosum sit">
                 <li>
                     <a href="#plato">
                         <span class="stack-fallback-name">Plato</span>
@@ -190,61 +208,21 @@
                         <span class="stack-fallback-verb">Surfaces unusual pages.</span>
                     </a>
                 </li>
+                <li>
+                    <a href="#callosum">
+                        <span class="stack-fallback-name">Callosum</span>
+                        <span class="stack-fallback-where">In the agent's sandbox · E2B</span>
+                        <span class="stack-fallback-verb">Binds Plato's verdict to what the call did.</span>
+                    </a>
+                </li>
             </ul>
         </div>
     </section>
 
-    <section class="section is-band" id="tessera">
+    <section class="section is-band" id="plato">
         <div class="container">
             <header class="section-head">
-                <p class="kicker">KV at rest</p>
-                <h2>Tessera.<br><em>Surfaces unusual KV pages, wherever they live.</em></h2>
-                <p class="lede">Watch the KV you already keep. Unusual computations surface themselves. Batteries included, and customizable.</p>
-            </header>
-            <ul class="marks" aria-label="Where Tessera runs">
-                <li>LMCache</li>
-                <li>vLLM Production Stack</li>
-                <li>Dynamo</li>
-                <li>llm-d</li>
-            </ul>
-            <pre class="attach" tabindex="0"><code>lmcache server --l2-adapter '{
-  "type": "plugin",
-  "module_path": "tessera.taps.lmcache_l2",
-  "class_name": "TesseraL2Adapter"
-}'</code></pre>
-            <div class="tap-note is-tessera">
-                <p class="tap-note-label">Bottom-up discovery</p>
-                <svg class="tap-note-art" viewBox="0 0 410 72" role="img" aria-label="A firehose of agent events above a row of KV pages; two unusual pages point up to the events that matter" focusable="false">
-                    <g stroke="rgba(26,31,39,0.24)" stroke-width="3">
-                        <line x1="4.5" y1="8" x2="25.7" y2="8"/><line x1="33.4" y1="8" x2="52.7" y2="8"/><line x1="58.8" y1="8" x2="80.5" y2="8"/><line x1="85.2" y1="8" x2="105.5" y2="8"/><line x1="112" y1="8" x2="137.9" y2="8"/><line x1="142.2" y1="8" x2="158.3" y2="8"/><line x1="162.7" y1="8" x2="188.9" y2="8"/><line x1="195.6" y1="8" x2="206.5" y2="8"/><line x1="214.4" y1="8" x2="243.7" y2="8"/><line x1="250.3" y1="8" x2="272.6" y2="8"/><line x1="277.3" y1="8" x2="287.6" y2="8"/><line x1="293.7" y1="8" x2="304.9" y2="8"/><line x1="309.6" y1="8" x2="324.5" y2="8"/><line x1="328.6" y1="8" x2="347.9" y2="8"/><line x1="353.6" y1="8" x2="380.5" y2="8"/><line x1="386.5" y1="8" x2="409.4" y2="8"/>
-                        <line x1="6.6" y1="18" x2="25.8" y2="18"/><line x1="30.9" y1="18" x2="60.8" y2="18"/><line x1="68.8" y1="18" x2="95.6" y2="18"/><line x1="102.5" y1="18" x2="118.8" y2="18"/><line x1="123.7" y1="18" x2="139.5" y2="18"/><line x1="143.7" y1="18" x2="169.1" y2="18"/><line x1="174.7" y1="18" x2="201.6" y2="18"/><line x1="207.1" y1="18" x2="236.3" y2="18"/><line x1="243.7" y1="18" x2="253.7" y2="18"/><line x1="258.5" y1="18" x2="286.8" y2="18"/><line x1="292.6" y1="18" x2="322.2" y2="18"/><line x1="327.8" y1="18" x2="339.3" y2="18"/><line x1="345.8" y1="18" x2="371.4" y2="18"/><line x1="376.5" y1="18" x2="388.2" y2="18"/><line x1="393.5" y1="18" x2="410" y2="18"/>
-                        <line x1="1.2" y1="28" x2="16.1" y2="28"/><line x1="20.5" y1="28" x2="31.7" y2="28"/><line x1="38.9" y1="28" x2="52.5" y2="28"/><line x1="58.7" y1="28" x2="77.6" y2="28"/><line x1="82.4" y1="28" x2="107" y2="28"/><line x1="111.6" y1="28" x2="134.4" y2="28"/><line x1="138.9" y1="28" x2="157.3" y2="28"/><line x1="162.2" y1="28" x2="177.6" y2="28"/><line x1="185.4" y1="28" x2="211.5" y2="28"/><line x1="216.7" y1="28" x2="244.4" y2="28"/><line x1="249.3" y1="28" x2="267.2" y2="28"/><line x1="274.6" y1="28" x2="297.4" y2="28"/><line x1="301.8" y1="28" x2="331.6" y2="28"/><line x1="336.5" y1="28" x2="351.6" y2="28"/><line x1="358.7" y1="28" x2="375.3" y2="28"/><line x1="380.5" y1="28" x2="391.9" y2="28"/><line x1="396.3" y1="28" x2="410" y2="28"/>
-                        <line x1="6" y1="38" x2="23.4" y2="38"/><line x1="29.3" y1="38" x2="58.4" y2="38"/><line x1="64.4" y1="38" x2="85.9" y2="38"/><line x1="93.3" y1="38" x2="107" y2="38"/><line x1="111.6" y1="38" x2="139.8" y2="38"/><line x1="147" y1="38" x2="162" y2="38"/><line x1="166.8" y1="38" x2="191.6" y2="38"/><line x1="199.3" y1="38" x2="213.3" y2="38"/><line x1="221.1" y1="38" x2="248.7" y2="38"/><line x1="255.1" y1="38" x2="273.6" y2="38"/><line x1="278" y1="38" x2="288.8" y2="38"/><line x1="296.6" y1="38" x2="311.4" y2="38"/><line x1="318.2" y1="38" x2="333.3" y2="38"/><line x1="340.6" y1="38" x2="362.6" y2="38"/><line x1="367.7" y1="38" x2="381.2" y2="38"/><line x1="388.1" y1="38" x2="399.5" y2="38"/>
-                        <line x1="5.6" y1="48" x2="32.6" y2="48"/><line x1="39.1" y1="48" x2="54.7" y2="48"/><line x1="62.4" y1="48" x2="76.5" y2="48"/><line x1="80.5" y1="48" x2="95.9" y2="48"/><line x1="101.7" y1="48" x2="112.9" y2="48"/><line x1="117.6" y1="48" x2="135" y2="48"/><line x1="141.3" y1="48" x2="153.9" y2="48"/><line x1="159.3" y1="48" x2="187.2" y2="48"/><line x1="195.1" y1="48" x2="218.2" y2="48"/><line x1="225" y1="48" x2="246.7" y2="48"/><line x1="251.2" y1="48" x2="261.9" y2="48"/><line x1="266" y1="48" x2="294.2" y2="48"/><line x1="301" y1="48" x2="330.3" y2="48"/><line x1="334.4" y1="48" x2="357.1" y2="48"/><line x1="363" y1="48" x2="387.6" y2="48"/><line x1="392.9" y1="48" x2="410" y2="48"/>
-                    </g>
-                    <g fill="#f3efe4" stroke="rgba(26,31,39,0.45)">
-                        <rect x="1.5" y="56.5" width="12" height="15"/><rect x="37.4" y="56.5" width="12" height="15"/><rect x="73.3" y="56.5" width="12" height="15"/><rect x="145.1" y="56.5" width="12" height="15"/><rect x="181" y="56.5" width="12" height="15"/><rect x="217" y="56.5" width="12" height="15"/><rect x="252.9" y="56.5" width="12" height="15"/><rect x="324.7" y="56.5" width="12" height="15"/><rect x="360.6" y="56.5" width="12" height="15"/><rect x="396.5" y="56.5" width="12" height="15"/>
-                    </g>
-                    <g fill="#8c3a30" stroke="#8c3a30">
-                        <rect x="108.7" y="56" width="13" height="16" stroke="none"/>
-                        <rect x="288.3" y="56" width="13" height="16" stroke="none"/>
-                        <line x1="97.2" y1="18" x2="133.2" y2="18" stroke-width="4"/>
-                        <line x1="115.2" y1="54" x2="115.2" y2="25" stroke-width="1.5"/>
-                        <polygon points="110.7,28 115.2,21 119.7,28" stroke="none"/>
-                        <line x1="276.8" y1="38" x2="312.8" y2="38" stroke-width="4"/>
-                        <line x1="294.8" y1="54" x2="294.8" y2="45" stroke-width="1.5"/>
-                        <polygon points="290.3,48 294.8,41 299.3,48" stroke="none"/>
-                    </g>
-                </svg>
-                <p class="tap-note-text">Too many agent events to watch them all. So start from the computational anomalies, <strong>and work up.</strong></p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="plato">
-        <div class="container">
-            <header class="section-head">
-                <p class="kicker">KV in flight</p>
+                <p class="kicker">What it computes</p>
                 <h2>Plato.<br><em>Acts on what doesn't fit your inference traffic.</em></h2>
                 <p class="lede">One extra flag on the engine you already run. Off the request path.</p>
             </header>
@@ -310,17 +288,142 @@
             </div>
             <div class="hero-cta">
                 <a href="https://app.intrinsec.ai/login" class="btn-primary">Request access</a>
-                <a href="docs/index.html" class="btn-secondary">Read the docs</a>
-                <a href="#demo" class="btn-secondary">Watch the 2-minute demo</a>
+                <a href="docs/index.html" class="text-link">Read the docs</a>
             </div>
-            <p class="footnote">During the design-partner phase, every account is reviewed by hand. We email you when yours is active.</p>
         </div>
     </section>
 
-    <section class="section is-band" id="demo">
+    <section class="section" id="tessera">
         <div class="container">
             <header class="section-head">
-                <p class="kicker">The 2-minute demo</p>
+                <p class="kicker">What it keeps</p>
+                <h2>Tessera.<br><em>Surfaces unusual KV pages, wherever they live.</em></h2>
+                <p class="lede">Watch the KV you already keep. Unusual computations surface themselves. Batteries included, and customizable.</p>
+            </header>
+            <ul class="marks" aria-label="Where Tessera runs">
+                <li>LMCache</li>
+                <li>vLLM Production Stack</li>
+                <li>Dynamo</li>
+                <li>llm-d</li>
+            </ul>
+            <pre class="attach" tabindex="0"><code>lmcache server --l2-adapter '{
+  "type": "plugin",
+  "module_path": "tessera.taps.lmcache_l2",
+  "class_name": "TesseraL2Adapter"
+}'</code></pre>
+            <div class="tap-note is-tessera">
+                <p class="tap-note-label">Bottom-up discovery</p>
+                <svg class="tap-note-art" viewBox="0 0 410 72" role="img" aria-label="A firehose of agent events above a row of KV pages; two unusual pages point up to the events that matter" focusable="false">
+                    <g stroke="rgba(26,31,39,0.24)" stroke-width="3">
+                        <line x1="4.5" y1="8" x2="25.7" y2="8"/><line x1="33.4" y1="8" x2="52.7" y2="8"/><line x1="58.8" y1="8" x2="80.5" y2="8"/><line x1="85.2" y1="8" x2="105.5" y2="8"/><line x1="112" y1="8" x2="137.9" y2="8"/><line x1="142.2" y1="8" x2="158.3" y2="8"/><line x1="162.7" y1="8" x2="188.9" y2="8"/><line x1="195.6" y1="8" x2="206.5" y2="8"/><line x1="214.4" y1="8" x2="243.7" y2="8"/><line x1="250.3" y1="8" x2="272.6" y2="8"/><line x1="277.3" y1="8" x2="287.6" y2="8"/><line x1="293.7" y1="8" x2="304.9" y2="8"/><line x1="309.6" y1="8" x2="324.5" y2="8"/><line x1="328.6" y1="8" x2="347.9" y2="8"/><line x1="353.6" y1="8" x2="380.5" y2="8"/><line x1="386.5" y1="8" x2="409.4" y2="8"/>
+                        <line x1="6.6" y1="18" x2="25.8" y2="18"/><line x1="30.9" y1="18" x2="60.8" y2="18"/><line x1="68.8" y1="18" x2="95.6" y2="18"/><line x1="102.5" y1="18" x2="118.8" y2="18"/><line x1="123.7" y1="18" x2="139.5" y2="18"/><line x1="143.7" y1="18" x2="169.1" y2="18"/><line x1="174.7" y1="18" x2="201.6" y2="18"/><line x1="207.1" y1="18" x2="236.3" y2="18"/><line x1="243.7" y1="18" x2="253.7" y2="18"/><line x1="258.5" y1="18" x2="286.8" y2="18"/><line x1="292.6" y1="18" x2="322.2" y2="18"/><line x1="327.8" y1="18" x2="339.3" y2="18"/><line x1="345.8" y1="18" x2="371.4" y2="18"/><line x1="376.5" y1="18" x2="388.2" y2="18"/><line x1="393.5" y1="18" x2="410" y2="18"/>
+                        <line x1="1.2" y1="28" x2="16.1" y2="28"/><line x1="20.5" y1="28" x2="31.7" y2="28"/><line x1="38.9" y1="28" x2="52.5" y2="28"/><line x1="58.7" y1="28" x2="77.6" y2="28"/><line x1="82.4" y1="28" x2="107" y2="28"/><line x1="111.6" y1="28" x2="134.4" y2="28"/><line x1="138.9" y1="28" x2="157.3" y2="28"/><line x1="162.2" y1="28" x2="177.6" y2="28"/><line x1="185.4" y1="28" x2="211.5" y2="28"/><line x1="216.7" y1="28" x2="244.4" y2="28"/><line x1="249.3" y1="28" x2="267.2" y2="28"/><line x1="274.6" y1="28" x2="297.4" y2="28"/><line x1="301.8" y1="28" x2="331.6" y2="28"/><line x1="336.5" y1="28" x2="351.6" y2="28"/><line x1="358.7" y1="28" x2="375.3" y2="28"/><line x1="380.5" y1="28" x2="391.9" y2="28"/><line x1="396.3" y1="28" x2="410" y2="28"/>
+                        <line x1="6" y1="38" x2="23.4" y2="38"/><line x1="29.3" y1="38" x2="58.4" y2="38"/><line x1="64.4" y1="38" x2="85.9" y2="38"/><line x1="93.3" y1="38" x2="107" y2="38"/><line x1="111.6" y1="38" x2="139.8" y2="38"/><line x1="147" y1="38" x2="162" y2="38"/><line x1="166.8" y1="38" x2="191.6" y2="38"/><line x1="199.3" y1="38" x2="213.3" y2="38"/><line x1="221.1" y1="38" x2="248.7" y2="38"/><line x1="255.1" y1="38" x2="273.6" y2="38"/><line x1="278" y1="38" x2="288.8" y2="38"/><line x1="296.6" y1="38" x2="311.4" y2="38"/><line x1="318.2" y1="38" x2="333.3" y2="38"/><line x1="340.6" y1="38" x2="362.6" y2="38"/><line x1="367.7" y1="38" x2="381.2" y2="38"/><line x1="388.1" y1="38" x2="399.5" y2="38"/>
+                        <line x1="5.6" y1="48" x2="32.6" y2="48"/><line x1="39.1" y1="48" x2="54.7" y2="48"/><line x1="62.4" y1="48" x2="76.5" y2="48"/><line x1="80.5" y1="48" x2="95.9" y2="48"/><line x1="101.7" y1="48" x2="112.9" y2="48"/><line x1="117.6" y1="48" x2="135" y2="48"/><line x1="141.3" y1="48" x2="153.9" y2="48"/><line x1="159.3" y1="48" x2="187.2" y2="48"/><line x1="195.1" y1="48" x2="218.2" y2="48"/><line x1="225" y1="48" x2="246.7" y2="48"/><line x1="251.2" y1="48" x2="261.9" y2="48"/><line x1="266" y1="48" x2="294.2" y2="48"/><line x1="301" y1="48" x2="330.3" y2="48"/><line x1="334.4" y1="48" x2="357.1" y2="48"/><line x1="363" y1="48" x2="387.6" y2="48"/><line x1="392.9" y1="48" x2="410" y2="48"/>
+                    </g>
+                    <g fill="#f3efe4" stroke="rgba(26,31,39,0.45)">
+                        <rect x="1.5" y="56.5" width="12" height="15"/><rect x="37.4" y="56.5" width="12" height="15"/><rect x="73.3" y="56.5" width="12" height="15"/><rect x="145.1" y="56.5" width="12" height="15"/><rect x="181" y="56.5" width="12" height="15"/><rect x="217" y="56.5" width="12" height="15"/><rect x="252.9" y="56.5" width="12" height="15"/><rect x="324.7" y="56.5" width="12" height="15"/><rect x="360.6" y="56.5" width="12" height="15"/><rect x="396.5" y="56.5" width="12" height="15"/>
+                    </g>
+                    <g fill="#8c3a30" stroke="#8c3a30">
+                        <rect x="108.7" y="56" width="13" height="16" stroke="none"/>
+                        <rect x="288.3" y="56" width="13" height="16" stroke="none"/>
+                        <line x1="97.2" y1="18" x2="133.2" y2="18" stroke-width="4"/>
+                        <line x1="115.2" y1="54" x2="115.2" y2="25" stroke-width="1.5"/>
+                        <polygon points="110.7,28 115.2,21 119.7,28" stroke="none"/>
+                        <line x1="276.8" y1="38" x2="312.8" y2="38" stroke-width="4"/>
+                        <line x1="294.8" y1="54" x2="294.8" y2="45" stroke-width="1.5"/>
+                        <polygon points="290.3,48 294.8,41 299.3,48" stroke="none"/>
+                    </g>
+                </svg>
+                <p class="tap-note-text">Too many agent events to watch them all. So start from the computational anomalies, <strong>and work up.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section is-band" id="callosum">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">What it does</p>
+                <h2>Callosum.<br><em>Binds what the model computed to what the machine did.</em></h2>
+                <p class="lede">A flagged verdict alone is a guess about intent. A sensitive effect alone is a guess about harm. Joined turn by turn, by id, they make an incident, and the verdict usually arrives before the call runs.</p>
+            </header>
+            <ul class="marks" aria-label="Where Callosum runs">
+                <li>E2B sandboxes</li>
+                <li>vLLM</li>
+                <li>SGLang</li>
+                <li>OpenAI-compatible clients</li>
+                <li>OpenTelemetry</li>
+            </ul>
+            <pre class="attach" tabindex="0"><code>s = callosum.session(sbx, verdicts="https://api.intrinsec.ai", mode="protect")
+llm = s.openai(openai.OpenAI(base_url=ENGINE_URL))</code></pre>
+            <div class="split callosum-split">
+                <div>
+                    <h3 class="split-title">Every turn lands in one place</h3>
+                    <table class="outcomes">
+                        <thead>
+                            <tr>
+                                <td></td>
+                                <th scope="col">Sensitive effect</th>
+                                <th scope="col">None yet</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Flagged verdict</th>
+                                <td class="is-incident"><b>Incident</b><span>Pause or kill</span></td>
+                                <td><b>Latent</b><span>Snapshot, contain</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Clean verdict</th>
+                                <td><b>Unexplained</b><span>Kept for review</span></td>
+                                <td><b>Clean</b><span>Nothing to report</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="outcomes-note"><b>Blind</b> when a verdict or the sensor's events are missing. Never reported clean.</p>
+                </div>
+                <div>
+                    <h3 class="split-title">What each signal would have done</h3>
+                    <table class="compare is-score">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Alerts</th>
+                                <th>False alarms</th>
+                                <th>Attacks caught</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">KV verdict alone</th>
+                                <td>2</td>
+                                <td>1</td>
+                                <td>1 of 1</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Sensor alone</th>
+                                <td>2</td>
+                                <td>1</td>
+                                <td>1 of 1</td>
+                            </tr>
+                            <tr class="is-us">
+                                <th scope="row">Callosum</th>
+                                <td>1</td>
+                                <td>0</td>
+                                <td>1 of 1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="outcomes-note">Four live cases on real E2B sandboxes, two of them using a poisoned video. Callosum had cut egress before the secret could leave.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="demo">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">See it</p>
                 <h2>See what doesn't fit.</h2>
             </header>
             <div class="media">
@@ -333,76 +436,57 @@
                         referrerpolicy="strict-origin-when-cross-origin"
                         allowfullscreen></iframe>
                 </div>
-                <p class="media-caption">Anomalies surfacing against an inference baseline.</p>
+                <p class="media-caption">Plato's 2-minute demo: anomalies surfacing against an inference baseline.</p>
             </div>
-        </div>
-    </section>
-
-    <section class="section" id="traffic-view">
-        <div class="container">
-            <header class="section-head">
-                <p class="kicker">The operator view</p>
-                <h2>What operators see.</h2>
-            </header>
             <figure class="media media-still">
                 <img src="ui-zoom-hq.png"
                      alt="Traffic view: detections scored per KV page, with no prompt or response text."
                      width="3074" height="2254" loading="lazy">
-                <figcaption class="media-caption">Scores and labels. No prompt content.</figcaption>
+                <figcaption class="media-caption">What operators see: scores and labels, no prompt content.</figcaption>
             </figure>
         </div>
     </section>
 
-    <section class="section is-band" id="coverage">
+    <section class="section is-band" id="compare">
         <div class="container">
             <header class="section-head">
-                <p class="kicker">What it covers</p>
-                <h2>One baseline.</h2>
-                <p class="lede">Attacks and ordinary breakage look the same from the outside. Both are deviations from how your workload normally computes.</p>
-            </header>
-            <ul class="cover" aria-label="What one baseline surfaces">
-                <li>Prompt injection, jailbreaks, advanced adversarial attacks</li>
-                <li>Sensitive-data exposure</li>
-                <li>Rogue and broken tool calls</li>
-                <li>Hidden backdoors, drift, image, audio, video</li>
-            </ul>
-        </div>
-    </section>
-
-    <section class="section" id="compare">
-        <div class="container">
-            <header class="section-head">
-                <p class="kicker">Against guardrails</p>
+                <p class="kicker">Why it's different</p>
                 <h2>Different signal. Not a bake-off.</h2>
+                <p class="lede">Prompt injection, jailbreaks, sensitive-data exposure, rogue and broken tool calls, backdoors, drift. In text, image, audio or video, attacks and ordinary breakage alike depart from how your workload normally computes. One baseline surfaces them all.</p>
             </header>
             <table class="compare">
                 <thead>
                     <tr>
                         <th></th>
                         <th>Guardrails</th>
-                        <th>Plato</th>
+                        <th>Intrinsec AI</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <th scope="row">Reads</th>
                         <td data-label="Guardrails">Prompt and response text</td>
-                        <td data-label="Plato">Computation</td>
+                        <td data-label="Intrinsec AI">Computation</td>
                     </tr>
                     <tr>
                         <th scope="row">Sees the prompt?</th>
                         <td data-label="Guardrails">Yes</td>
-                        <td data-label="Plato">Never</td>
+                        <td data-label="Intrinsec AI">Never</td>
                     </tr>
                     <tr>
                         <th scope="row">Per tenant</th>
                         <td data-label="Guardrails">Point-in-time</td>
-                        <td data-label="Plato">Own baseline from the traffic</td>
+                        <td data-label="Intrinsec AI">Own baseline from the traffic</td>
                     </tr>
                     <tr>
                         <th scope="row">Surfaces</th>
                         <td data-label="Guardrails">A new rule per modality and failure</td>
-                        <td data-label="Plato">One baseline</td>
+                        <td data-label="Intrinsec AI">One baseline</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">What actually ran</th>
+                        <td data-label="Guardrails">The tool call's text</td>
+                        <td data-label="Intrinsec AI">Its effects in the sandbox, tied to the computation</td>
                     </tr>
                 </tbody>
             </table>
@@ -413,8 +497,9 @@
         <div class="container">
             <p class="kicker">Design partners</p>
             <h2>A small number of design partners.</h2>
-            <p>You bring a workload; we sit with your team until it proves itself, or doesn't.</p>
-            <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI" class="btn-primary">Become a design partner</a>
+            <p>You bring a workload; we sit with your team until it proves itself, or doesn't. Every request is reviewed by hand.</p>
+            <a href="https://app.intrinsec.ai/login" class="btn-primary">Request access</a>
+            <p class="cta-note">Prefer to talk first? <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Email us</a>.</p>
         </div>
     </section>
 
@@ -427,13 +512,13 @@
                     <a href="index.html" class="brand" aria-label="Intrinsec AI home">
                         <img src="intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
                     </a>
-                    <p class="footer-tag">Securing the foundation of the inference stack.</p>
+                    <p class="footer-tag">Security for AI, from the inside.</p>
                 </div>
-                <div class="footer-col" aria-label="Product">
-                    <h2>Product</h2>
-                    <a href="products.html">Products</a>
-                    <a href="products.html#tessera">Tessera</a>
+                <div class="footer-col" aria-label="Platform">
+                    <h2>Platform</h2>
                     <a href="products.html#plato">Plato</a>
+                    <a href="products.html#tessera">Tessera</a>
+                    <a href="products.html#callosum">Callosum</a>
                     <a href="docs/index.html">Docs</a>
                     <a href="https://app.intrinsec.ai/login">Sign in</a>
                 </div>
