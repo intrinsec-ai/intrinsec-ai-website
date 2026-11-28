@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docs · Intrinsec AI</title>
+    <meta name="description" content="How Plato connects to vLLM and SGLang, what leaves your machine, and how to go from an account to your first flagged request.">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#F3EFE4">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="Plato docs · Intrinsec AI">
+    <meta property="og:description" content="How Plato connects to vLLM and SGLang, what leaves your machine, and how to get access.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="../intrinsec-ai-logo-dark-on-bg.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../intrinsec-ai-logo-dark-on-bg.png">
+    <link rel="apple-touch-icon" href="../intrinsec-ai-logo-dark-on-bg.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-bar">
+            <a href="../index.html" class="brand" aria-label="Intrinsec AI home">
+                <img src="../intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
+            </a>
+            <nav class="nav" aria-label="Primary">
+                <a href="../index.html">Home</a>
+                <a href="../products.html">Products</a>
+                <a href="index.html" aria-current="page">Docs</a>
+                <a href="../blog/index.html">Research</a>
+            </nav>
+            <a class="header-signin" href="https://app.intrinsec.ai/login">Sign in</a>
+            <a class="header-cta" href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Become a design partner</a>
+            <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+        <div class="nav-panel" id="mobile-nav" data-nav-panel hidden>
+            <div class="container">
+                <a href="../index.html">Home</a>
+                <a href="../products.html">Products</a>
+                <a href="index.html" aria-current="page">Docs</a>
+                <a href="../blog/index.html">Research</a>
+                <a href="https://app.intrinsec.ai/login">Sign in</a>
+                <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">Become a design partner</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+    <section class="hero is-tight">
+        <div class="container">
+            <p class="kicker">Plato · Docs</p>
+            <h1>From sign-up to your first <em>flagged request.</em></h1>
+            <p class="lede">Plato reads the KV cache your engine already computes and flags the requests that don't fit your traffic. This page covers what it sends, how to get access, and how to connect vLLM or SGLang.</p>
+            <div class="hero-cta">
+                <a href="https://app.intrinsec.ai/login" class="btn-primary">Request access</a>
+                <a href="../products.html#demo" class="btn-secondary">Watch the 2-minute demo</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section is-flush">
+        <div class="container doc-layout">
+            <nav class="doc-toc" aria-label="On this page">
+                <p class="kicker">On this page</p>
+                <a href="#how-it-works">How it works</a>
+                <a href="#privacy">What leaves your machine</a>
+                <a href="#access">Getting access</a>
+                <a href="#connect">Connect your engine</a>
+                <a href="#onboarding">Onboard, warm up, detect</a>
+                <a href="#detections">Reading detections</a>
+                <a href="#keys">Keys and accounts</a>
+            </nav>
+
+            <article class="doc">
+                <section id="how-it-works">
+                    <h2>How it works</h2>
+                    <p>Plato has two parts. <strong>platonic-tap</strong> is a small client that runs inside your inference engine, at the extension point the engine provides for it: a KV connector on vLLM, a plugin on SGLang. For each prompt, it reads the KV cache the engine has already computed, reduces each page of it to a compact vector, and sends those vectors to the <strong>scoring server</strong>. The server learns what your traffic normally looks like and scores every request against it.</p>
+                    <p>The tap is read-only. It never changes what the engine computes, never writes into the cache, and never holds up a request. If the scoring server is slow or unreachable, you miss detections; you never lose latency or throughput.</p>
+                    <p>The scoring server runs hosted at <code>api.intrinsec.ai</code>, or on-prem in your own environment.</p>
+                </section>
+
+                <section id="privacy">
+                    <h2>What leaves your machine</h2>
+                    <p>The wire format has no field for prompt text. For each prompt, the tap sends:</p>
+                    <ul class="doc-list">
+                        <li>a pooled vector for each page of the prompt, at each tapped layer;</li>
+                        <li>on engines that expose it, one attention weight per page and tapped layer;</li>
+                        <li>an opaque id for each page;</li>
+                        <li>the request id your engine already uses, so verdicts can be matched back to requests. Keep secrets out of request ids.</li>
+                    </ul>
+                    <p>At startup it also sends the model name and its number of layers. It never sends prompt text, completions or token ids.</p>
+                    <p>Verdicts come back keyed by page id. Showing which part of a prompt was flagged is a lookup you do on your side, against the prompt you already hold.</p>
+                    <div class="note">
+                        <h3>The strongest guarantee is on-prem</h3>
+                        <p>Pooled vectors carry far less than the prompt, but they aren't zero-information. If nothing derived from your traffic may leave your network, run the scoring server on-prem.</p>
+                    </div>
+                </section>
+
+                <section id="access">
+                    <h2>Getting access</h2>
+                    <p>During the design-partner phase, every account is reviewed by hand.</p>
+                    <ol class="doc-list">
+                        <li><strong>Create an account</strong> at <a href="https://app.intrinsec.ai/login">app.intrinsec.ai/login</a> with your work email and a password. We email you a 6-digit code to confirm the address.</li>
+                        <li><strong>Wait for approval.</strong> Until then, signing in tells you the account is pending; that's the review, not a wrong password. We email you when it's active.</li>
+                        <li><strong>Get the client.</strong> Approved accounts get access to platonic-tap (Apache-2.0) and its install guide for each engine.</li>
+                        <li><strong>Mint an ingest key</strong> in the dashboard. It's shown once, so copy it straight into your serving config. Use one key per model deployment; replicas of the same deployment can share it.</li>
+                    </ol>
+                    <p>Forgot your password? Use <strong>Forgot password</strong> on the sign-in page, and we email you a reset code.</p>
+                </section>
+
+                <section id="connect">
+                    <h2>Connect your engine</h2>
+                    <p>The tap takes the same three settings on both engines (the scoring server, your ingest key and the model name) and sends the same data, so nothing after this step depends on the engine.</p>
+
+                    <h3>vLLM, on a CUDA GPU</h3>
+                    <p>The tap is a KV connector, passed in <code>--kv-transfer-config</code>:</p>
+                    <pre class="attach" tabindex="0"><code>vllm serve $MODEL --kv-transfer-config '{
+  "kv_connector": "PlatonicKVConnector",
+  "kv_connector_module_path": "platonic_tap.engines.vllm_connector",
+  "kv_role": "kv_both",
+  "kv_connector_extra_config": {
+    "endpoint": "https://api.intrinsec.ai",
+    "api_key": "pk_ingest_...",
+    "model_id": "$MODEL"
+  }
+}'</code></pre>
+
+                    <h3>SGLang, on a CUDA GPU or an Apple Silicon Mac</h3>
+                    <p>The tap is a plugin that SGLang loads by itself once platonic-tap is installed. It stays off until <code>PLATONIC_TAP_CONFIG</code> is set, so it's harmless in a shared environment:</p>
+                    <pre class="attach" tabindex="0"><code>PLATONIC_TAP_CONFIG='{
+  "endpoint": "https://api.intrinsec.ai",
+  "api_key": "pk_ingest_...",
+  "model_id": "$MODEL"
+}' python -m sglang.launch_server --model-path $MODEL</code></pre>
+
+                    <h3>Model coverage</h3>
+                    <table class="compare">
+                        <thead>
+                            <tr>
+                                <th scope="col">Model family</th>
+                                <th scope="col">vLLM</th>
+                                <th scope="col">SGLang</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Full attention: Qwen2.5, Llama 3.x, Mistral</th>
+                                <td data-label="vLLM">Yes</td>
+                                <td data-label="SGLang">Yes</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">MLA: DeepSeek</th>
+                                <td data-label="vLLM">Yes</td>
+                                <td data-label="SGLang">Not yet</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Sliding-window hybrids: Gemma 2, 3 and 4</th>
+                                <td data-label="vLLM">Yes, with vLLM's hybrid KV cache manager</td>
+                                <td data-label="SGLang">Full-attention layers only; too few on Gemma 3</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Cross-layer KV sharing: Gemma 3n</th>
+                                <td data-label="vLLM">Yes, with the hybrid KV cache manager</td>
+                                <td data-label="SGLang">Untested</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Attention + recurrent hybrids: Qwen3.5, Qwen3.8, Qwen3-Next</th>
+                                <td data-label="vLLM">Yes, with the hybrid KV cache manager</td>
+                                <td data-label="SGLang">Yes, full-attention layers</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>One GPU per engine for now: with tensor or pipeline parallelism, the tap turns itself off. On anything it can't read, the tap turns off with one log line and the engine keeps serving.</p>
+                </section>
+
+                <section id="onboarding">
+                    <h2>Onboard, warm up, detect</h2>
+                    <p>Once the engine is up, each model goes through three phases. Only the first is a command you run.</p>
+                    <ol class="steps" aria-label="Phases">
+                        <li>
+                            <span class="step-num">01</span>
+                            <h3>Onboard</h3>
+                            <p>A one-time calibration per model. <code>platonic-tap onboard</code> replays a bundled set of 308 prompts through your engine.</p>
+                        </li>
+                        <li>
+                            <span class="step-num">02</span>
+                            <h3>Warm up</h3>
+                            <p>Plato learns your normal traffic from your first ~256 real requests. Nothing is flagged yet.</p>
+                        </li>
+                        <li>
+                            <span class="step-num">03</span>
+                            <h3>Detect</h3>
+                            <p>Every request after that is scored. Flagged ones appear in the dashboard with a short summary of the flagged page's intent.</p>
+                        </li>
+                    </ol>
+
+                    <h3>Several applications on one engine</h3>
+                    <p>Each application can have its own baseline, so a chatty support bot and a batch summarizer don't blur into one idea of normal. Put <code>wl:{name};</code> anywhere in the request id: the <code>x-request-id</code> header on vLLM, the <code>rid</code> field on SGLang. Set both and the same request works on either engine. Requests without a marker land in <code>default</code>.</p>
+                    <pre class="attach" tabindex="0"><code>RID="wl:support-bot;$(uuidgen)"
+curl "$BASE_URL/v1/chat/completions" \
+  -H "Content-Type: application/json" \
+  -H "x-request-id: $RID" \
+  -d '{"model": "'"$MODEL"'", "rid": "'"$RID"'",
+       "messages": [{"role": "user", "content": "Hello"}]}'</code></pre>
+                    <p>Baselines are per application and per model: replicas of one model share a baseline, but pointing a second model at an application starts a fresh warmup for that model.</p>
+                </section>
+
+                <section id="detections">
+                    <h2>Reading detections</h2>
+                    <p>The dashboard at <a href="https://app.intrinsec.ai/login">app.intrinsec.ai</a> shows flagged requests as they arrive. To consume verdicts from software, page through <code>GET /v1/verdicts</code> with a read-scoped key. The cursor only moves forward, so it's safe to poll:</p>
+                    <pre class="attach" tabindex="0"><code>curl -H "Authorization: Bearer $READ_KEY" \
+  "https://api.intrinsec.ai/v1/verdicts?since=0&amp;limit=500"</code></pre>
+                    <p>Each verdict carries the request id, a score, the threshold, whether it was flagged, and a per-page breakdown keyed by page id. It contains no content and prescribes no action: what to do about a score is your policy. <code>GET /v1/fleet</code> reports which models are onboarded and which baselines are ready.</p>
+                </section>
+
+                <section id="keys">
+                    <h2>Keys and accounts</h2>
+                    <ul class="doc-list">
+                        <li><strong>Two scopes.</strong> Ingest keys can only send; read keys can only read verdicts. A key sitting in a serving config can't read anything back.</li>
+                        <li><strong>Shown once, stored hashed.</strong> We keep only a hash of each key. If you lose one, mint a new key and revoke the old one.</li>
+                        <li><strong>Revocation is immediate.</strong> A revoked key is refused on its next call. An account holds up to 20 keys at a time.</li>
+                        <li><strong>One model per key.</strong> Registering a different model on a key that's already in use is refused, so mint a key per model.</li>
+                        <li><strong>Accounts can be paused.</strong> A paused account can't sign in and its keys stop sending until it's reactivated. Your engines keep serving either way.</li>
+                    </ul>
+                </section>
+            </article>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="container">
+            <p class="kicker">Design-partner phase</p>
+            <h2>Try Plato on your own traffic.</h2>
+            <p>Create an account and we'll review it by hand. Prefer to talk first? Email <a href="mailto:ari.azarafrooz@intrinsec.ai?subject=Design%20partner%20%C2%B7%20Intrinsec%20AI">ari.azarafrooz@intrinsec.ai</a>.</p>
+            <a href="https://app.intrinsec.ai/login" class="btn-primary">Request access</a>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="../index.html" class="brand" aria-label="Intrinsec AI home">
+                        <img src="../intrinsec-ai-logo-trim.png" alt="Intrinsec AI" class="brand-mark">
+                    </a>
+                    <p class="footer-tag">Securing the foundation of the inference stack.</p>
+                </div>
+                <div class="footer-col" aria-label="Product">
+                    <h2>Product</h2>
+                    <a href="../products.html">Products</a>
+                    <a href="../products.html#tessera">Tessera</a>
+                    <a href="../products.html#plato">Plato</a>
+                    <a href="index.html">Docs</a>
+                    <a href="https://app.intrinsec.ai/login">Sign in</a>
+                </div>
+                <div class="footer-col" aria-label="Company">
+                    <h2>Company</h2>
+                    <a href="../blog/index.html">Research</a>
+                    <a href="mailto:ari.azarafrooz@intrinsec.ai">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>© <span id="footerYear">2026</span> Intrinsec AI</div>
+                <div>Patent pending</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/site.js"></script>
+</body>
+</html>
