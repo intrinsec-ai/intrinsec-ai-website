@@ -293,6 +293,7 @@ body.nav-open { overflow: hidden; }
 .hero { padding: 72px 0 88px; }
 .hero.is-tight { padding-bottom: 40px; }
 .hero.is-tight > .container > h1 { max-width: 22ch; }
+.hero.is-tight > .container > h1.is-statement { max-width: none; }
 
 .hero-split {
     display: grid;
