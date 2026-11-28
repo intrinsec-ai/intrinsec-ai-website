@@ -594,30 +594,39 @@ body.nav-open { overflow: hidden; }
 .catalog dd h3 { margin-bottom: 10px; color: var(--ink); }
 .catalog dd p { font-size: 16px; }
 
-/* ===== Steps ===== */
-.steps {
-    margin-top: 52px;
+/* ===== Diagrams (products: Plato's learn, surface, act; Callosum's bridge) =====
+   A wide drawing above 900px and a narrow one below, so labels stay
+   readable. Paints are literal on the elements, as with the stack figure. */
+.diagram { margin: 52px 0 0; }
+.diagram-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color-scheme: only light;
+}
+.diagram-svg.is-narrow { display: none; }
+.diagram-svg text { font-family: var(--sans); }
+.diagram-svg .dg-num { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.12em; }
+.diagram-svg .dg-step { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.diagram-svg .dg-head { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; }
+.diagram-svg .dg-name { font-size: 17px; font-weight: 600; }
+.diagram-svg .dg-product { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
+.diagram-svg .dg-label { font-family: var(--serif); font-style: italic; font-size: 16px; }
+.diagram-svg .dg-chip { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; }
+.diagram-svg.is-narrow .dg-num { font-size: 10px; }
+.diagram-svg.is-narrow .dg-head { font-size: 9.5px; letter-spacing: 0.12em; }
+.diagram-svg.is-narrow .dg-name { font-size: 14px; }
+.diagram-svg.is-narrow .dg-product { font-size: 19px; }
+.diagram-svg.is-narrow .dg-label { font-size: 13px; }
+.diagram-svg.is-narrow .dg-chip { font-size: 10px; }
+.diagram .drawing-caption { margin-top: 20px; }
+.drawing-caption.is-steps {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 48px;
+    column-gap: 3.125%;
 }
-.steps > li {
-    padding-top: 18px;
-    border-top: 2px solid var(--ink);
-}
-
-.step-num {
-    display: block;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    letter-spacing: 0.12em;
-    color: var(--teal);
-    margin-bottom: 12px;
-}
-
-.steps h3 { margin-bottom: 8px; }
-.steps p { font-size: 17px; max-width: 30ch; }
-.steps + .marks { margin-top: 64px; }
+.diagram + .marks { margin-top: 56px; }
 .tap-note + .hero-cta { margin-top: 48px; }
 
 /* ===== Flow ===== */
@@ -1112,69 +1121,6 @@ pre.attach {
     font-weight: 500;
 }
 
-/* Callosum: the four outcomes beside the demo's scorecard. */
-.split.callosum-split {
-    margin-top: 56px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px 56px;
-}
-.split-title { font-size: 1.2rem; margin-bottom: 18px; }
-
-.outcomes {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-}
-.outcomes th {
-    text-align: left;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-}
-.outcomes thead td { width: 28%; }
-.outcomes thead th { padding: 0 14px 10px; }
-.outcomes tbody th { padding-right: 14px; vertical-align: middle; }
-.outcomes tbody td {
-    padding: 16px 14px 18px;
-    vertical-align: top;
-    background: var(--paper);
-    border: 1px solid rgba(26, 31, 39, 0.16);
-}
-.outcomes b {
-    display: block;
-    font-family: var(--serif);
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-}
-.outcomes span {
-    display: block;
-    margin-top: 4px;
-    font-size: 14.5px;
-    line-height: 1.45;
-    color: var(--ink-soft);
-}
-.outcomes .is-incident { box-shadow: inset 3px 0 0 var(--brick); }
-.outcomes .is-incident b { color: var(--brick); }
-.outcomes-note {
-    margin-top: 16px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ink-muted);
-}
-.outcomes-note b { color: var(--ink); font-weight: 600; }
-
-.compare.is-score { margin-top: 0; font-variant-numeric: tabular-nums; }
-.compare.is-score thead th:first-child,
-.compare.is-score tbody th { width: 40%; }
-.compare.is-score thead th:last-child { color: var(--ink-muted); }
-.compare.is-score tbody td:last-child { color: var(--ink-soft); font-weight: 400; }
-.compare.is-score tr.is-us th,
-.compare.is-score tr.is-us td { color: var(--ink); font-weight: 600; }
-
 /* ===== Docs ===== */
 .doc { max-width: 720px; }
 .doc > section { scroll-margin-top: 104px; }
@@ -1649,13 +1595,11 @@ ol.doc-list { list-style: decimal; }
     .hero-split,
     .hero-split.is-compact,
     .catalog,
-    .steps,
     .flow-row,
     .flow-row.is-two,
     .pair,
     .pair.is-three,
     .split,
-    .split.callosum-split,
     .footer-grid { grid-template-columns: 1fr; }
     .hero-split.is-compact .hero-figure { margin-top: 8px; max-width: 280px; }
     .kpis { grid-template-columns: 1fr 1fr; }
@@ -1664,8 +1608,6 @@ ol.doc-list { list-style: decimal; }
     .names { font-size: 1.2rem; }
     .flow-row { gap: 22px; }
     .flow-row > li:not(:last-child)::after { display: none; }
-    .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-    .steps + .marks { margin-top: 48px; }
     .index li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
     .nav, .header-signin, .header-cta { display: none; }
     .nav-toggle { display: inline-flex; align-items: center; justify-content: flex-end; }
@@ -1686,13 +1628,17 @@ ol.doc-list { list-style: decimal; }
     }
     .tap-note-art { max-width: 460px; }
     .tap-note-text { font-size: 17px; }
+    .diagram { margin-top: 40px; }
+    .diagram-svg.is-wide { display: none; }
+    .diagram-svg.is-narrow { display: block; max-width: 520px; }
+    .diagram .drawing-caption { max-width: 520px; flex-direction: column; gap: 6px; }
+    .drawing-caption.is-steps { grid-template-columns: minmax(0, 1fr); }
+    .diagram + .marks { margin-top: 48px; }
     .article-head { padding-top: 40px; }
     .prose { padding: 40px 0 64px; }
 }
 
 @media (max-width: 640px) {
-    .steps { grid-template-columns: 1fr; gap: 24px; }
-    .steps > li { border-top-width: 1px; }
     .stack-figure { display: none; }
     .stack-fallback { display: block; margin-top: 8px; }
     .stack-fallback li + li { box-shadow: inset 0 1px 0 var(--hairline); }
@@ -1742,27 +1688,25 @@ ol.doc-list { list-style: decimal; }
     .hero-cta .text-link { align-self: center; margin-left: 0; }
     .btn-primary,
     .btn-secondary { min-height: 48px; width: 100%; }
-    .compare:not(.is-score),
-    .compare:not(.is-score) tbody,
-    .compare:not(.is-score) tr,
-    .compare:not(.is-score) th,
-    .compare:not(.is-score) td { display: block; width: 100%; }
+    .compare,
+    .compare tbody,
+    .compare tr,
+    .compare th,
+    .compare td { display: block; width: 100%; }
     .compare { font-size: 15px; }
-    .compare:not(.is-score) thead { display: none; }
-    .compare:not(.is-score) tbody th {
+    .compare thead { display: none; }
+    .compare tbody th {
         border-bottom: 0;
         padding: 18px 0 6px;
         width: 100%;
     }
-    .compare:not(.is-score) tbody td {
+    .compare tbody td {
         border-bottom: 0;
         padding: 4px 0 8px;
     }
-    .compare:not(.is-score) tbody tr { box-shadow: inset 0 1px 0 var(--hairline); }
-    .compare:not(.is-score) tbody tr:first-child th { padding-top: 8px; }
-    .compare.is-score th,
-    .compare.is-score td { padding-right: 10px; }
-    .compare:not(.is-score) td::before {
+    .compare tbody tr { box-shadow: inset 0 1px 0 var(--hairline); }
+    .compare tbody tr:first-child th { padding-top: 8px; }
+    .compare td::before {
         content: attr(data-label);
         display: block;
         font-size: 11px;

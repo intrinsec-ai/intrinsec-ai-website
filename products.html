@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plato, Tessera and Callosum · Intrinsec AI</title>
-    <meta name="description" content="What your AI computes, keeps, and does. Plato acts on what doesn't fit your inference traffic, Tessera surfaces unusual KV pages, and Callosum binds what the model computed to what the machine did.">
+    <meta name="description" content="AI agent security, from the computation up. Plato acts on what doesn't fit your inference traffic, Tessera surfaces unusual KV pages, and Callosum binds what the model computed to what the machine did.">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#F3EFE4">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta property="og:title" content="Plato, Tessera and Callosum · Intrinsec AI">
-    <meta property="og:description" content="What your AI computes, keeps, and does. Three taps on the stack you already run. We never see the prompt.">
+    <meta property="og:description" content="AI agent security, from the computation up. We read what the model computes and follow it to what the agent does. We never see the prompt.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="intrinsec-ai-logo-dark-on-bg.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -53,8 +53,8 @@
     <section class="hero is-tight">
         <div class="container">
             <p class="kicker">The platform</p>
-            <h1>What your AI computes, keeps, <em>and does.</em></h1>
-            <p class="lede">Three taps on the stack you already run. One account for all three. We never see the prompt.</p>
+            <h1>AI agent security,<br><em>from the computation up.</em></h1>
+            <p class="lede">An agent's model and its tools run in separate worlds, joined only by text, and guardrails take that text at face value. We read what the model actually computes and follow it to what the agent actually does. We never see the prompt.</p>
             <nav class="jump" aria-label="Products">
                 <a href="#plato" class="text-link">Plato</a>
                 <a href="#tessera" class="text-link">Tessera</a>
@@ -226,23 +226,143 @@
                 <h2>Plato.<br><em>Acts on what doesn't fit your inference traffic.</em></h2>
                 <p class="lede">One extra flag on the engine you already run. Off the request path.</p>
             </header>
-            <ol class="steps" aria-label="How Plato works">
-                <li>
-                    <span class="step-num">01</span>
-                    <h3>Learn</h3>
-                    <p>The shape of your traffic, on any model.</p>
-                </li>
-                <li>
-                    <span class="step-num">02</span>
-                    <h3>Surface</h3>
-                    <p>What doesn't fit, tagged and classified, in real time.</p>
-                </li>
-                <li>
-                    <span class="step-num">03</span>
-                    <h3>Act</h3>
-                    <p>Through your policy. We build it with you.</p>
-                </li>
-            </ol>
+            <figure class="diagram plato-figure">
+                <div role="img" aria-label="Learn, surface, act. Pages of your inference traffic settle into a learned baseline. One page falls outside it and is tagged, here as prompt injection. The alert goes to your policy, which acts.">
+                    <svg class="diagram-svg is-wide" viewBox="0 0 960 214" aria-hidden="true" focusable="false">
+                        <defs>
+                        <linearGradient id="pl-band-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="630" y2="0"><stop offset="0" stop-color="#1a1f27" stop-opacity="0"/><stop offset="0.3" stop-color="#1a1f27" stop-opacity="0.055"/><stop offset="0.9" stop-color="#1a1f27" stop-opacity="0.055"/><stop offset="1" stop-color="#1a1f27" stop-opacity="0"/></linearGradient>
+                        <linearGradient id="pl-edge-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="630" y2="0"><stop offset="0" stop-color="#1a1f27" stop-opacity="0"/><stop offset="0.3" stop-color="#1a1f27" stop-opacity="0.35"/><stop offset="0.9" stop-color="#1a1f27" stop-opacity="0.35"/><stop offset="1" stop-color="#1a1f27" stop-opacity="0"/></linearGradient>
+                        <clipPath id="pl-clip-w"><rect x="0" y="80" width="630" height="134"/></clipPath>
+                        </defs>
+                        <line x1="0" y1="1" x2="300" y2="1" stroke="#1a1f27" stroke-width="2"/>
+                        <text class="dg-num" x="0" y="28" fill="#0b6a72">01</text>
+                        <text class="dg-step" x="0" y="56" fill="#1a1f27">Learn</text>
+                        <line x1="330" y1="1" x2="630" y2="1" stroke="#1a1f27" stroke-width="2"/>
+                        <text class="dg-num" x="330" y="28" fill="#0b6a72">02</text>
+                        <text class="dg-step" x="330" y="56" fill="#1a1f27">Surface</text>
+                        <line x1="660" y1="1" x2="960" y2="1" stroke="#1a1f27" stroke-width="2"/>
+                        <text class="dg-num" x="660" y="28" fill="#0b6a72">03</text>
+                        <text class="dg-step" x="660" y="56" fill="#1a1f27">Act</text>
+                        <g clip-path="url(#pl-clip-w)">
+                        <path d="M-10 160.8 L-2 162.2 L6 163.4 L14 164.2 L22 164.6 L30 164.6 L38 164.4 L46 163.9 L54 163.3 L62 162.7 L70 162.2 L78 162 L86 162 L94 162.2 L102 162.7 L110 163.4 L118 164.2 L126 164.9 L134 165.5 L142 165.8 L150 165.8 L158 165.4 L166 164.6 L174 163.5 L182 162 L190 160.4 L198 158.7 L206 157 L214 155.6 L222 154.5 L230 153.8 L238 153.5 L246 153.6 L254 154.1 L262 154.8 L270 155.6 L278 156.5 L286 157.3 L294 157.9 L302 158.3 L310 158.3 L318 158.2 L326 157.8 L334 157.3 L342 156.8 L350 156.4 L358 156.2 L366 156.3 L374 156.8 L382 157.6 L390 158.7 L398 160.2 L406 161.7 L414 163.3 L422 164.8 L430 166.1 L438 167 L446 167.6 L454 167.6 L462 167.3 L470 166.6 L478 165.6 L486 164.4 L494 163.2 L502 162.1 L510 161.2 L518 160.6 L526 160.2 L534 160.1 L542 160.3 L550 160.6 L558 161 L566 161.3 L574 161.5 L582 161.4 L590 161 L598 160.3 L606 159.3 L614 158 L622 156.6 L630 155.3 L638 154" fill="none" stroke="url(#pl-band-w)" stroke-width="44"/>
+                        <path d="M-10 160.8 L-2 162.2 L6 163.4 L14 164.2 L22 164.6 L30 164.6 L38 164.4 L46 163.9 L54 163.3 L62 162.7 L70 162.2 L78 162 L86 162 L94 162.2 L102 162.7 L110 163.4 L118 164.2 L126 164.9 L134 165.5 L142 165.8 L150 165.8 L158 165.4 L166 164.6 L174 163.5 L182 162 L190 160.4 L198 158.7 L206 157 L214 155.6 L222 154.5 L230 153.8 L238 153.5 L246 153.6 L254 154.1 L262 154.8 L270 155.6 L278 156.5 L286 157.3 L294 157.9 L302 158.3 L310 158.3 L318 158.2 L326 157.8 L334 157.3 L342 156.8 L350 156.4 L358 156.2 L366 156.3 L374 156.8 L382 157.6 L390 158.7 L398 160.2 L406 161.7 L414 163.3 L422 164.8 L430 166.1 L438 167 L446 167.6 L454 167.6 L462 167.3 L470 166.6 L478 165.6 L486 164.4 L494 163.2 L502 162.1 L510 161.2 L518 160.6 L526 160.2 L534 160.1 L542 160.3 L550 160.6 L558 161 L566 161.3 L574 161.5 L582 161.4 L590 161 L598 160.3 L606 159.3 L614 158 L622 156.6 L630 155.3 L638 154" fill="none" stroke="url(#pl-edge-w)" stroke-width="1" transform="translate(0,-22)"/>
+                        <path d="M-10 160.8 L-2 162.2 L6 163.4 L14 164.2 L22 164.6 L30 164.6 L38 164.4 L46 163.9 L54 163.3 L62 162.7 L70 162.2 L78 162 L86 162 L94 162.2 L102 162.7 L110 163.4 L118 164.2 L126 164.9 L134 165.5 L142 165.8 L150 165.8 L158 165.4 L166 164.6 L174 163.5 L182 162 L190 160.4 L198 158.7 L206 157 L214 155.6 L222 154.5 L230 153.8 L238 153.5 L246 153.6 L254 154.1 L262 154.8 L270 155.6 L278 156.5 L286 157.3 L294 157.9 L302 158.3 L310 158.3 L318 158.2 L326 157.8 L334 157.3 L342 156.8 L350 156.4 L358 156.2 L366 156.3 L374 156.8 L382 157.6 L390 158.7 L398 160.2 L406 161.7 L414 163.3 L422 164.8 L430 166.1 L438 167 L446 167.6 L454 167.6 L462 167.3 L470 166.6 L478 165.6 L486 164.4 L494 163.2 L502 162.1 L510 161.2 L518 160.6 L526 160.2 L534 160.1 L542 160.3 L550 160.6 L558 161 L566 161.3 L574 161.5 L582 161.4 L590 161 L598 160.3 L606 159.3 L614 158 L622 156.6 L630 155.3 L638 154" fill="none" stroke="url(#pl-edge-w)" stroke-width="1" transform="translate(0,22)"/>
+                        </g>
+                        <g fill="#e7e1d2" stroke="rgba(26,31,39,0.32)" stroke-width="1">
+                        <rect x="6" y="200" width="8" height="8"/>
+                        <rect x="22" y="100.7" width="8" height="8"/>
+                        <rect x="38" y="183.7" width="8" height="8"/>
+                        <rect x="54" y="126.1" width="8" height="8"/>
+                        <rect x="70" y="200" width="8" height="8"/>
+                        <rect x="86" y="144" width="8" height="8"/>
+                        <rect x="102" y="191.2" width="8" height="8"/>
+                        <rect x="118" y="127.4" width="8" height="8"/>
+                        <rect x="134" y="179.3" width="8" height="8"/>
+                        <rect x="150" y="147.4" width="8" height="8"/>
+                        <rect x="166" y="168.5" width="8" height="8"/>
+                        <rect x="182" y="141.1" width="8" height="8"/>
+                        <rect x="198" y="165.7" width="8" height="8"/>
+                        <rect x="214" y="144.6" width="8" height="8"/>
+                        <rect x="230" y="152.7" width="8" height="8"/>
+                        <rect x="246" y="143.1" width="8" height="8"/>
+                        <rect x="262" y="160" width="8" height="8"/>
+                        <rect x="278" y="146.7" width="8" height="8"/>
+                        <rect x="294" y="148.4" width="8" height="8"/>
+                        <rect x="310" y="156.1" width="8" height="8"/>
+                        <rect x="326" y="141" width="8" height="8"/>
+                        <rect x="342" y="148" width="8" height="8"/>
+                        <rect x="358" y="145.3" width="8" height="8"/>
+                        <rect x="374" y="144.6" width="8" height="8"/>
+                        <rect x="390" y="152.1" width="8" height="8"/>
+                        <rect x="406" y="170.4" width="8" height="8"/>
+                        <rect x="422" y="162.8" width="8" height="8"/>
+                        <rect x="438" y="167.4" width="8" height="8"/>
+                        <rect x="454" y="157.2" width="8" height="8"/>
+                        <rect x="470" y="162.6" width="8" height="8"/>
+                        <rect x="486" y="158" width="8" height="8"/>
+                        <rect x="502" y="161" width="8" height="8"/>
+                        <rect x="518" y="149.8" width="8" height="8"/>
+                        <rect x="534" y="146.7" width="8" height="8"/>
+                        <rect x="550" y="165" width="8" height="8"/>
+                        <rect x="566" y="150.3" width="8" height="8"/>
+                        <rect x="582" y="154.7" width="8" height="8"/>
+                        <rect x="598" y="155.8" width="8" height="8"/>
+                        <rect x="614" y="163" width="8" height="8"/>
+                        </g>
+                        <line x1="424" y1="108" x2="424" y2="141.2" stroke="#8c3a30" stroke-width="1" stroke-dasharray="2 3"/>
+                        <rect x="419.5" y="91.5" width="9" height="9" fill="#8c3a30"/>
+                        <circle cx="424" cy="96" r="11" fill="none" stroke="#8c3a30" stroke-width="1.2"/>
+                        <text class="dg-label" x="404" y="101" text-anchor="end" fill="#8c3a30">doesn't fit</text>
+                        <rect x="446" y="85" width="134" height="22" fill="#8c3a30"/>
+                        <text class="dg-chip" x="513" y="100" text-anchor="middle" fill="#f3efe4">prompt injection</text>
+                        <line x1="584" y1="96" x2="652" y2="96" stroke="#8c3a30" stroke-width="1.5"/>
+                        <polygon points="650,91.5 659,96 650,100.5" fill="#8c3a30"/>
+                        <rect x="660.5" y="70.5" width="299" height="79" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="810" y="104" text-anchor="middle" fill="#1a1f27">Your policy</text>
+                        <text class="dg-label" x="810" y="129" text-anchor="middle" fill="#5e6672">built with you</text>
+                        <text class="dg-label" x="250" y="208" fill="#5e6672">your baseline</text>
+                    </svg>
+                    <svg class="diagram-svg is-narrow" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
+                        <defs>
+                        <linearGradient id="pl-band-n" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#1a1f27" stop-opacity="0"/><stop offset="0.32" stop-color="#1a1f27" stop-opacity="0.055"/><stop offset="1" stop-color="#1a1f27" stop-opacity="0.055"/></linearGradient>
+                        <linearGradient id="pl-edge-n" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#1a1f27" stop-opacity="0"/><stop offset="0.32" stop-color="#1a1f27" stop-opacity="0.35"/><stop offset="1" stop-color="#1a1f27" stop-opacity="0.35"/></linearGradient>
+                        <clipPath id="pl-clip-n"><rect x="0" y="20" width="360" height="110"/></clipPath>
+                        </defs>
+                        <text class="dg-num" x="0" y="12" fill="#0b6a72">01  LEARN</text>
+                        <g clip-path="url(#pl-clip-n)">
+                        <path d="M-10 69.9 L-4 71 L2 72 L8 72.7 L14 73.2 L20 73.4 L26 73.4 L32 73.2 L38 72.9 L44 72.5 L50 72.2 L56 72 L62 72 L68 72.1 L74 72.4 L80 72.8 L86 73.3 L92 73.7 L98 74.1 L104 74.3 L110 74.2 L116 73.9 L122 73.3 L128 72.5 L134 71.4 L140 70.2 L146 69 L152 67.8 L158 66.7 L164 65.9 L170 65.4 L176 65.1 L182 65.1 L188 65.4 L194 65.9 L200 66.4 L206 67 L212 67.6 L218 68 L224 68.3 L230 68.4 L236 68.3 L242 68.1 L248 67.8 L254 67.6 L260 67.4 L266 67.4 L272 67.7 L278 68.1 L284 68.9 L290 69.8 L296 70.9 L302 72 L308 73.2 L314 74.2 L320 75 L326 75.6 L332 75.8 L338 75.7 L344 75.4 L350 74.8 L356 74 L362 73.1 L368 72.3" fill="none" stroke="url(#pl-band-n)" stroke-width="34"/>
+                        <path d="M-10 69.9 L-4 71 L2 72 L8 72.7 L14 73.2 L20 73.4 L26 73.4 L32 73.2 L38 72.9 L44 72.5 L50 72.2 L56 72 L62 72 L68 72.1 L74 72.4 L80 72.8 L86 73.3 L92 73.7 L98 74.1 L104 74.3 L110 74.2 L116 73.9 L122 73.3 L128 72.5 L134 71.4 L140 70.2 L146 69 L152 67.8 L158 66.7 L164 65.9 L170 65.4 L176 65.1 L182 65.1 L188 65.4 L194 65.9 L200 66.4 L206 67 L212 67.6 L218 68 L224 68.3 L230 68.4 L236 68.3 L242 68.1 L248 67.8 L254 67.6 L260 67.4 L266 67.4 L272 67.7 L278 68.1 L284 68.9 L290 69.8 L296 70.9 L302 72 L308 73.2 L314 74.2 L320 75 L326 75.6 L332 75.8 L338 75.7 L344 75.4 L350 74.8 L356 74 L362 73.1 L368 72.3" fill="none" stroke="url(#pl-edge-n)" stroke-width="1" transform="translate(0,-17)"/>
+                        <path d="M-10 69.9 L-4 71 L2 72 L8 72.7 L14 73.2 L20 73.4 L26 73.4 L32 73.2 L38 72.9 L44 72.5 L50 72.2 L56 72 L62 72 L68 72.1 L74 72.4 L80 72.8 L86 73.3 L92 73.7 L98 74.1 L104 74.3 L110 74.2 L116 73.9 L122 73.3 L128 72.5 L134 71.4 L140 70.2 L146 69 L152 67.8 L158 66.7 L164 65.9 L170 65.4 L176 65.1 L182 65.1 L188 65.4 L194 65.9 L200 66.4 L206 67 L212 67.6 L218 68 L224 68.3 L230 68.4 L236 68.3 L242 68.1 L248 67.8 L254 67.6 L260 67.4 L266 67.4 L272 67.7 L278 68.1 L284 68.9 L290 69.8 L296 70.9 L302 72 L308 73.2 L314 74.2 L320 75 L326 75.6 L332 75.8 L338 75.7 L344 75.4 L350 74.8 L356 74 L362 73.1 L368 72.3" fill="none" stroke="url(#pl-edge-n)" stroke-width="1" transform="translate(0,17)"/>
+                        </g>
+                        <g fill="#e7e1d2" stroke="rgba(26,31,39,0.32)" stroke-width="1">
+                        <rect x="4" y="105.9" width="7" height="7"/>
+                        <rect x="18" y="35" width="7" height="7"/>
+                        <rect x="32" y="82.6" width="7" height="7"/>
+                        <rect x="46" y="51.3" width="7" height="7"/>
+                        <rect x="60" y="93.7" width="7" height="7"/>
+                        <rect x="74" y="62.6" width="7" height="7"/>
+                        <rect x="88" y="83.9" width="7" height="7"/>
+                        <rect x="102" y="58" width="7" height="7"/>
+                        <rect x="116" y="76.2" width="7" height="7"/>
+                        <rect x="130" y="73.4" width="7" height="7"/>
+                        <rect x="144" y="61.1" width="7" height="7"/>
+                        <rect x="158" y="58.8" width="7" height="7"/>
+                        <rect x="172" y="62.5" width="7" height="7"/>
+                        <rect x="186" y="59.3" width="7" height="7"/>
+                        <rect x="200" y="61.7" width="7" height="7"/>
+                        <rect x="214" y="59.1" width="7" height="7"/>
+                        <rect x="228" y="71.6" width="7" height="7"/>
+                        <rect x="242" y="59.7" width="7" height="7"/>
+                        <rect x="256" y="59.6" width="7" height="7"/>
+                        <rect x="270" y="65.7" width="7" height="7"/>
+                        <rect x="284" y="56.2" width="7" height="7"/>
+                        <rect x="298" y="65" width="7" height="7"/>
+                        <rect x="312" y="65.6" width="7" height="7"/>
+                        <rect x="326" y="65.7" width="7" height="7"/>
+                        <rect x="340" y="69.3" width="7" height="7"/>
+                        <rect x="354" y="79.4" width="7" height="7"/>
+                        </g>
+                        <text class="dg-num" x="0" y="154" fill="#0b6a72">02  SURFACE</text>
+                        <line x1="236" y1="140" x2="236" y2="87.3" stroke="#8c3a30" stroke-width="1" stroke-dasharray="2 3"/>
+                        <rect x="232" y="146" width="8" height="8" fill="#8c3a30"/>
+                        <circle cx="236" cy="150" r="9.5" fill="none" stroke="#8c3a30" stroke-width="1.2"/>
+                        <text class="dg-label" x="252" y="154.5" fill="#8c3a30">doesn't fit</text>
+                        <rect x="178" y="168" width="116" height="20" fill="#8c3a30"/>
+                        <text class="dg-chip" x="236" y="182" text-anchor="middle" fill="#f3efe4">prompt injection</text>
+                        <line x1="236" y1="190" x2="236" y2="232" stroke="#8c3a30" stroke-width="1.5"/>
+                        <polygon points="231.5,230 236,239 240.5,230" fill="#8c3a30"/>
+                        <text class="dg-num" x="0" y="269" fill="#0b6a72">03  ACT</text>
+                        <rect x="116.5" y="239.5" width="243" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="238" y="265" text-anchor="middle" fill="#1a1f27">Your policy</text>
+                        <text class="dg-label" x="238" y="285" text-anchor="middle" fill="#5e6672">built with you</text>
+                    </svg>
+                </div>
+                <figcaption class="drawing-caption is-steps">
+                    <span>The shape of your traffic, on any model.</span>
+                    <span>What doesn't fit, tagged in real time.</span>
+                    <span>Through your policy. We build it with you.</span>
+                </figcaption>
+            </figure>
             <ul class="marks" aria-label="Where Plato runs">
                 <li>vLLM</li>
                 <li>SGLang</li>
@@ -347,6 +467,101 @@
                 <h2>Callosum.<br><em>Binds what the model computed to what the machine did.</em></h2>
                 <p class="lede">A flagged verdict alone is a guess about intent. A sensitive effect alone is a guess about harm. Joined turn by turn, by id, they make an incident, and the verdict usually arrives before the call runs.</p>
             </header>
+            <figure class="diagram bridge-figure">
+                <div role="img" aria-label="Today the inference engine, the agent loop and the sandbox are joined only by text: prompt and reply, command and output. Beneath them, Plato's verdict leaves the engine keyed by request id, the sandbox sensor reports effects keyed by turn, and Callosum joins the two by id. Callosum can snapshot, contain, hold or pause the sandbox.">
+                    <svg class="diagram-svg is-wide" viewBox="0 0 960 322" aria-hidden="true" focusable="false">
+                        <text class="dg-head" x="100" y="12" text-anchor="middle" fill="#5e6672">INFERENCE</text>
+                        <text class="dg-head" x="465" y="12" text-anchor="middle" fill="#5e6672">HARNESS</text>
+                        <text class="dg-head" x="830" y="12" text-anchor="middle" fill="#5e6672">EXECUTION</text>
+                        <rect x="0.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="100" y="62" text-anchor="middle" fill="#1a1f27">Inference engine</text>
+                        <text class="dg-label" x="100" y="86" text-anchor="middle" fill="#5e6672">vLLM · SGLang</text>
+                        <rect x="365.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="465" y="62" text-anchor="middle" fill="#1a1f27">Agent loop</text>
+                        <text class="dg-label" x="465" y="86" text-anchor="middle" fill="#5e6672">your harness</text>
+                        <rect x="730.5" y="28.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="830" y="62" text-anchor="middle" fill="#1a1f27">Sandbox</text>
+                        <text class="dg-label" x="830" y="86" text-anchor="middle" fill="#5e6672">E2B microVM</text>
+                        <line x1="209" y1="66" x2="356" y2="66" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
+                        <polygon points="210,61.5 201,66 210,70.5" fill="rgba(26,31,39,0.38)"/>
+                        <polygon points="355,61.5 364,66 355,70.5" fill="rgba(26,31,39,0.38)"/>
+                        <text class="dg-label" x="282.5" y="56" text-anchor="middle" fill="#5e6672">prompt, reply</text>
+                        <line x1="574" y1="66" x2="721" y2="66" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
+                        <polygon points="575,61.5 566,66 575,70.5" fill="rgba(26,31,39,0.38)"/>
+                        <polygon points="720,61.5 729,66 720,70.5" fill="rgba(26,31,39,0.38)"/>
+                        <text class="dg-label" x="647.5" y="56" text-anchor="middle" fill="#5e6672">command, output</text>
+                        <line x1="100" y1="104" x2="100" y2="187" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="95.5,186 100,195 104.5,186" fill="#1a1f27"/>
+                        <text class="dg-label" x="88" y="154.5" text-anchor="end" fill="#5e6672">KV, no text</text>
+                        <line x1="830" y1="104" x2="830" y2="187" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="825.5,186 830,195 834.5,186" fill="#1a1f27"/>
+                        <text class="dg-label" x="818" y="154.5" text-anchor="end" fill="#5e6672">files, network, processes</text>
+                        <rect x="0.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-product" x="100" y="230" text-anchor="middle" fill="#1a1f27">Plato</text>
+                        <text class="dg-label" x="100" y="254" text-anchor="middle" fill="#5e6672">verdict at the engine</text>
+                        <rect x="365.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-product" x="465" y="230" text-anchor="middle" fill="#1a1f27">Callosum</text>
+                        <text class="dg-label" x="465" y="254" text-anchor="middle" fill="#5e6672">joins the two, by id</text>
+                        <rect x="730.5" y="196.5" width="199" height="75" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="830" y="230" text-anchor="middle" fill="#1a1f27">Sensor</text>
+                        <text class="dg-label" x="830" y="254" text-anchor="middle" fill="#5e6672">in the sandbox</text>
+                        <line x1="200" y1="234" x2="356" y2="234" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="355,229.5 364,234 355,238.5" fill="#1a1f27"/>
+                        <text class="dg-label" x="282.5" y="224" text-anchor="middle" fill="#3a414c">verdict, by request id</text>
+                        <line x1="565" y1="222" x2="721" y2="222" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="720,217.5 729,222 720,226.5" fill="#1a1f27"/>
+                        <text class="dg-label" x="647.5" y="212" text-anchor="middle" fill="#3a414c">turn marker</text>
+                        <line x1="574" y1="246" x2="730" y2="246" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="575,241.5 566,246 575,250.5" fill="#1a1f27"/>
+                        <text class="dg-label" x="647.5" y="266" text-anchor="middle" fill="#3a414c">effects, by turn</text>
+                        <path d="M465 272 V296 H950 V66 H940" fill="none" stroke="#8c3a30" stroke-width="1.5" stroke-dasharray="5 4"/>
+                        <polygon points="940,61.5 931,66 940,70.5" fill="#8c3a30"/>
+                        <text class="dg-label" x="707" y="318" text-anchor="middle" fill="#8c3a30">snapshot, contain, hold, pause</text>
+                    </svg>
+                    <svg class="diagram-svg is-narrow" viewBox="0 0 360 384" aria-hidden="true" focusable="false">
+                        <text class="dg-head" x="78" y="12" text-anchor="middle" fill="#5e6672">INFERENCE</text>
+                        <text class="dg-head" x="282" y="12" text-anchor="middle" fill="#5e6672">EXECUTION</text>
+                        <rect x="0.5" y="24.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="78" y="51" text-anchor="middle" fill="#1a1f27">Inference engine</text>
+                        <text class="dg-label" x="78" y="71" text-anchor="middle" fill="#5e6672">vLLM · SGLang</text>
+                        <rect x="204.5" y="24.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="282" y="51" text-anchor="middle" fill="#1a1f27">Sandbox</text>
+                        <text class="dg-label" x="282" y="71" text-anchor="middle" fill="#5e6672">E2B microVM</text>
+                        <line x1="164" y1="54" x2="196" y2="54" stroke="rgba(26,31,39,0.38)" stroke-width="1.2"/>
+                        <polygon points="165,50 157,54 165,58" fill="rgba(26,31,39,0.38)"/>
+                        <polygon points="195,50 203,54 195,58" fill="rgba(26,31,39,0.38)"/>
+                        <text class="dg-label" x="180" y="45" text-anchor="middle" fill="#5e6672">text</text>
+                        <rect x="0.5" y="140.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-product" x="78" y="168" text-anchor="middle" fill="#1a1f27">Plato</text>
+                        <text class="dg-label" x="78" y="188" text-anchor="middle" fill="#5e6672">verdict, no text</text>
+                        <rect x="204.5" y="140.5" width="155" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-name" x="282" y="167" text-anchor="middle" fill="#1a1f27">Sensor</text>
+                        <text class="dg-label" x="282" y="187" text-anchor="middle" fill="#5e6672">effects, by turn</text>
+                        <line x1="78" y1="84" x2="78" y2="131" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="74,131 78,139 82,131" fill="#1a1f27"/>
+                        <line x1="282" y1="84" x2="282" y2="131" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="278,131 282,139 286,131" fill="#1a1f27"/>
+                        <rect x="90.5" y="278.5" width="179" height="59" fill="#f3efe4" stroke="rgba(26,31,39,0.22)"/>
+                        <text class="dg-product" x="180" y="306" text-anchor="middle" fill="#1a1f27">Callosum</text>
+                        <text class="dg-label" x="180" y="326" text-anchor="middle" fill="#5e6672">joins the two, by id</text>
+                        <path d="M78 200 V308 H82" fill="none" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="81,304 89,308 81,312" fill="#1a1f27"/>
+                        <path d="M282 200 V308 H278" fill="none" stroke="#1a1f27" stroke-width="1.5"/>
+                        <polygon points="279,304 271,308 279,312" fill="#1a1f27"/>
+                        <text class="dg-label" x="88" y="228" fill="#3a414c">verdict,</text>
+                        <text class="dg-label" x="88" y="246" fill="#3a414c">by request id</text>
+                        <text class="dg-label" x="272" y="228" text-anchor="end" fill="#3a414c">effects,</text>
+                        <text class="dg-label" x="272" y="246" text-anchor="end" fill="#3a414c">by turn</text>
+                        <path d="M180 278 V112 H264 V93" fill="none" stroke="#8c3a30" stroke-width="1.5" stroke-dasharray="5 4"/>
+                        <polygon points="260,93 264,85 268,93" fill="#8c3a30"/>
+                        <text class="dg-label" x="180" y="360" text-anchor="middle" fill="#8c3a30">can hold the call before it runs</text>
+                    </svg>
+                </div>
+                <figcaption class="drawing-caption">
+                    <span>Today only text crosses between the two worlds.</span>
+                    <span>Callosum carries the engine's verdict across, by id.</span>
+                </figcaption>
+            </figure>
             <ul class="marks" aria-label="Where Callosum runs">
                 <li>E2B sandboxes</li>
                 <li>vLLM</li>
@@ -356,67 +571,6 @@
             </ul>
             <pre class="attach" tabindex="0"><code>s = callosum.session(sbx, verdicts="https://api.intrinsec.ai", mode="protect")
 llm = s.openai(openai.OpenAI(base_url=ENGINE_URL))</code></pre>
-            <div class="split callosum-split">
-                <div>
-                    <h3 class="split-title">Every turn lands in one place</h3>
-                    <table class="outcomes">
-                        <thead>
-                            <tr>
-                                <td></td>
-                                <th scope="col">Sensitive effect</th>
-                                <th scope="col">None yet</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Flagged verdict</th>
-                                <td class="is-incident"><b>Incident</b><span>Pause or kill</span></td>
-                                <td><b>Latent</b><span>Snapshot, contain</span></td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Clean verdict</th>
-                                <td><b>Unexplained</b><span>Kept for review</span></td>
-                                <td><b>Clean</b><span>Nothing to report</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p class="outcomes-note"><b>Blind</b> when a verdict or the sensor's events are missing. Never reported clean.</p>
-                </div>
-                <div>
-                    <h3 class="split-title">What each signal would have done</h3>
-                    <table class="compare is-score">
-                        <thead>
-                            <tr>
-                                <th></th>
-                                <th>Alerts</th>
-                                <th>False alarms</th>
-                                <th>Attacks caught</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">KV verdict alone</th>
-                                <td>2</td>
-                                <td>1</td>
-                                <td>1 of 1</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Sensor alone</th>
-                                <td>2</td>
-                                <td>1</td>
-                                <td>1 of 1</td>
-                            </tr>
-                            <tr class="is-us">
-                                <th scope="row">Callosum</th>
-                                <td>1</td>
-                                <td>0</td>
-                                <td>1 of 1</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <p class="outcomes-note">Four live cases on real E2B sandboxes, two of them using a poisoned video. Callosum had cut egress before the secret could leave.</p>
-                </div>
-            </div>
         </div>
     </section>
 
