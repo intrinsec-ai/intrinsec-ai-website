@@ -232,7 +232,7 @@
   "model_id": "$MODEL"
 }' python -m sglang.launch_server --model-path $MODEL</code></pre>
                     </div>
-                    <p>Once the engine is up, run <code>platonic-tap onboard</code> once per model: it replays a bundled set of 308 prompts to calibrate. Plato then warms up on your first ~256 real requests, flagging nothing yet. After that every request is scored, and flagged ones appear in the dashboard with a short summary of the flagged page's intent.</p>
+                    <p>Once the engine is up, Plato calibrates to your model and learns what its normal traffic looks like. From then on every request is scored, and flagged ones appear in the dashboard.</p>
                 </section>
             </article>
         </div>
