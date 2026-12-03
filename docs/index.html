@@ -131,7 +131,7 @@
                         <figcaption class="drawing-caption"><span>Three taps. One platform.</span><span>Beside your stack.</span></figcaption>
                     </figure>
                     <p><strong>Plato</strong> runs inside your inference engine through its existing extension point: a KV connector on vLLM or a plugin on SGLang. It reduces each KV page in place and sends compact vectors to the scoring server, hosted at <code>api.intrinsec.ai</code> or on-prem. The server learns your baseline and returns verdicts by id.</p>
-                    <p>The tap is read-only. It never changes what the engine computes, never writes into the cache, and never holds up a request. If the scoring server is slow or unreachable, you miss detections; you never lose latency or throughput. On a setup it can't read, the tap turns itself off with one log line and the engine keeps serving.</p>
+                    <p>The tap is read-only. It never changes what the engine computes, never writes into the cache, and never holds up a request.</p>
                     <p><strong>Callosum</strong> wraps your OpenAI client and E2B sandbox, in your agent's own process. It reads Plato's verdicts and joins them, by id, to what each tool call did inside the sandbox.</p>
                     <p><strong>Tessera</strong> plugs into LMCache and surfaces unusual KV pages where you already keep them.</p>
                 </section>
@@ -205,7 +205,6 @@
                         <li><strong>Get the clients.</strong> On approval you get the ones you need, platonic-tap, Callosum or Tessera, each with its install guide.</li>
                         <li><strong>Mint a key</strong> in the dashboard. It's shown once, so copy it straight into your config. Use one ingest key per model deployment; replicas of the same deployment can share it.</li>
                     </ol>
-                    <p>Ingest keys can only send and read keys can only read verdicts. We store only a hash of each key, and a revoked key is refused on its next call.</p>
                 </section>
 
                 <section id="connect">
